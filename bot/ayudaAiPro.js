@@ -34,7 +34,7 @@
 .aip-mascot:hover,.aip-mascot:focus-visible{filter:drop-shadow(0 8px 18px rgba(56,189,248,.42))}
 .aip-stage{width:100%;height:100%;transform-style:preserve-3d;transform-origin:50% 88%;will-change:transform;overflow:visible}
 .aip-mascot svg{width:100%;height:100%;overflow:visible;display:block}
-.aip-mascot::before{content:"Coach IA";position:absolute;right:50%;top:-24px;transform:translateX(50%) translateY(4px);font-size:.63rem;font-weight:600;letter-spacing:.25px;padding:2.5px 8px;border-radius:999px;background:rgba(10,18,32,.94);color:#7dd3fc;border:1px solid rgba(56,189,248,.42);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.16,1,.3,1);box-shadow:0 6px 14px rgba(0,0,0,.38)}
+.aip-mascot::before{content:"Coach";position:absolute;right:50%;top:-24px;transform:translateX(50%) translateY(4px);font-size:.63rem;font-weight:600;letter-spacing:.25px;padding:2.5px 8px;border-radius:999px;background:rgba(10,18,32,.94);color:#7dd3fc;border:1px solid rgba(56,189,248,.42);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s cubic-bezier(.16,1,.3,1);box-shadow:0 6px 14px rgba(0,0,0,.38)}
 .aip-mascot:hover::before,.aip-mascot:focus-visible::before{opacity:1;transform:translateX(50%) translateY(0)}
 
 .aip-bubble{position:fixed;right:90px;bottom:54px;max-width:198px;z-index:9999;background:rgba(11,19,33,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ecf4fc;border:1px solid rgba(56,189,248,.48);border-radius:13px;padding:7px 11px;font-size:.76rem;line-height:1.36;opacity:0;transform:translateY(6px) scale(.95);transition:opacity .28s ease,transform .28s cubic-bezier(.16,1,.3,1);pointer-events:none;box-shadow:0 12px 28px rgba(0,0,0,.46),0 0 0 1px rgba(56,189,248,.12) inset}
@@ -2022,12 +2022,359 @@
     return { sessionId, hydrate, saveMessage, saveProfile, isRemote: () => remoteAvailable };
   }
 
-  /* --------------------------------------------------- conexión con motor IA */
+  /* ------------------------------------------- puente con el motor de Prime OS */
+  /*
+   * Usa las funciones que app.js ya expone en el ámbito global (generateRoutine, trainingEngine,
+   * EXERCISE_LIBRARY, state, saveState, renderAll, go). No modifica app.js: si la app no está
+   * cargada, el puente se declara no disponible y el bot sigue funcionando en modo local.
+   */
+  const AIP_BACKUP_KEY = 'aip_rutina_previa_v1';
+  const DIAS_ES = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const SALUD_APP = ['Hipertensión', 'Diabetes', 'Resistencia a la insulina', 'Colesterol/triglicéridos altos', 'Enfermedad cardiovascular', 'Enfermedad renal', 'Asma/EPOC', 'Embarazo/postparto'];
+  const ZONAS_APP = ['Hombro', 'Codo/muñeca', 'Columna cervical', 'Columna lumbar', 'Cadera', 'Rodilla', 'Tobillo'];
+
+  /* Equipamiento declarado en el chat -> etiquetas internas. */
+  const TAG_EQUIPO = {
+    'Mancuernas': 'M', 'Barra y discos': 'B', 'Banco': 'Bn', 'Bandas elásticas': 'Bd',
+    'Barra de dominadas': 'D', 'Máquina multifunción': 'MF', 'TRX / suspensión': 'TRX'
+  };
+
+  /*
+   * Alternativas para casa por patrón de movimiento. Cada una indica qué equipamiento necesita
+   * (cualquiera de las combinaciones de `req`; [] = solo peso corporal o un mueble firme).
+   */
+  const ALTERNATIVAS_CASA = {
+    rodilla: [
+      ['Sentadilla goblet', 'Mancuerna o kettlebell', [['M']]],
+      ['Sentadilla frontal', 'Barra', [['B']]],
+      ['Sentadilla búlgara', 'Banco o silla + mancuernas', [['M']]],
+      ['Zancadas', 'Peso corporal o mancuernas', [[]]],
+      ['Sentadilla búlgara con peso corporal', 'Silla o banco firme', [[]]],
+      ['Subida al cajón', 'Escalón o cajón firme', [[]]],
+      ['Sentadilla con peso corporal', 'Peso corporal', [[]]]
+    ],
+    flexionRodilla: [
+      ['Curl femoral con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Curl femoral deslizante en suelo', 'Toalla o deslizador', [[]]]
+    ],
+    bisagra: [
+      ['Peso muerto rumano con mancuernas', 'Mancuernas', [['M']]],
+      ['Peso muerto rumano', 'Barra', [['B']]],
+      ['Buenos días con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Peso muerto rumano a una pierna', 'Peso corporal o mancuerna', [[]]]
+    ],
+    cadera: [
+      ['Hip thrust con barra', 'Banco + barra', [['B', 'Bn']]],
+      ['Hip thrust con mancuerna', 'Banco o sofá + mancuerna', [['M']]],
+      ['Abducción de cadera con banda', 'Banda elástica', [['Bd']]],
+      ['Puente de glúteo a una pierna', 'Peso corporal', [[]]],
+      ['Puente de glúteo', 'Peso corporal', [[]]]
+    ],
+    empujeH: [
+      ['Press con mancuernas plano', 'Banco + mancuernas', [['M', 'Bn']]],
+      ['Press banca', 'Barra + banco', [['B', 'Bn']]],
+      ['Press de pecho en suelo con mancuernas', 'Mancuernas', [['M']]],
+      ['Press de pecho con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Flexiones', 'Peso corporal', [[]]]
+    ],
+    empujeInclinado: [
+      ['Press inclinado con mancuernas', 'Banco inclinable + mancuernas', [['M', 'Bn']]],
+      ['Flexiones con pies elevados', 'Peso corporal', [[]]]
+    ],
+    aperturas: [
+      ['Aperturas con mancuernas', 'Banco + mancuernas', [['M', 'Bn']]],
+      ['Aperturas con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Flexiones con pausa abajo', 'Peso corporal', [[]]]
+    ],
+    tironV: [
+      ['Dominadas', 'Barra de dominadas', [['D']]],
+      ['Jalón en polea de la multifunción', 'Máquina multifunción', [['MF']]],
+      ['Jalón con banda elástica anclada arriba', 'Banda elástica', [['Bd']]],
+      ['Remo invertido bajo mesa resistente', 'Mesa firme', [[]]],
+      ['Remo con toalla en el marco de una puerta', 'Toalla + marco de puerta firme', [[]]]
+    ],
+    tironH: [
+      ['Remo con mancuerna', 'Mancuerna + apoyo en banco o silla', [['M']]],
+      ['Remo con barra', 'Barra', [['B']]],
+      ['Remo en TRX', 'TRX o anillas', [['TRX']]],
+      ['Remo con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Remo invertido bajo mesa resistente', 'Mesa firme', [[]]],
+      ['Remo con toalla en el marco de una puerta', 'Toalla + marco de puerta firme', [[]]]
+    ],
+    hombroPosterior: [
+      ['Face pull con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Pájaros con mancuernas', 'Mancuernas', [['M']]],
+      ['Elevaciones Y-T boca abajo', 'Peso corporal', [[]]]
+    ],
+    empujeV: [
+      ['Press hombro con mancuernas', 'Mancuernas', [['M']]],
+      ['Press militar con barra', 'Barra', [['B']]],
+      ['Press de hombro con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Flexiones pica', 'Peso corporal', [[]]]
+    ],
+    lateral: [
+      ['Elevaciones laterales con mancuernas', 'Mancuernas', [['M']]],
+      ['Elevaciones laterales con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Elevaciones Y-T boca abajo', 'Peso corporal', [[]]]
+    ],
+    biceps: [
+      ['Curl bíceps con mancuernas', 'Mancuernas', [['M']]],
+      ['Curl martillo', 'Mancuernas', [['M']]],
+      ['Curl con barra', 'Barra', [['B']]],
+      ['Curl de bíceps con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Remo invertido con agarre supino', 'Mesa firme', [[]]]
+    ],
+    triceps: [
+      ['Extensión sobre cabeza con mancuerna', 'Mancuerna', [['M']]],
+      ['Extensión de tríceps con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Fondos en silla o banco', 'Silla o banco firme', [[]]],
+      ['Flexiones diamante', 'Peso corporal', [[]]]
+    ],
+    gemelos: [
+      ['Gemelos unilateral', 'Escalón o mancuerna', [[]]],
+      ['Gemelos de pie en escalón', 'Escalón', [[]]]
+    ],
+    core: [
+      ['Pallof press con banda elástica', 'Banda elástica', [['Bd']]],
+      ['Plancha', 'Colchoneta', [[]]],
+      ['Dead bug', 'Colchoneta', [[]]],
+      ['Crunch', 'Colchoneta', [[]]],
+      ['Elevación de piernas en suelo', 'Colchoneta', [[]]]
+    ]
+  };
+
+  /** Patrón de movimiento de un ejercicio de la biblioteca de Prime OS. */
+  function patronDe(nombre, grupo) {
+    const n = String(nombre || '').toLowerCase();
+    if (grupo === 'Abdomen') return 'core';
+    if (grupo === 'Gemelos') return 'gemelos';
+    if (grupo === 'Bíceps') return 'biceps';
+    if (grupo === 'Tríceps') return 'triceps';
+    if (/face pull|pájaros|posterior/.test(n)) return 'hombroPosterior';
+    if (grupo === 'Hombro') return /lateral/.test(n) ? 'lateral' : (/encogimiento/.test(n) ? 'lateral' : 'empujeV');
+    if (grupo === 'Pecho') return /apertura/.test(n) ? 'aperturas' : (/inclinad/.test(n) ? 'empujeInclinado' : 'empujeH');
+    if (grupo === 'Espalda') return /jalón|jalon|dominada|pullover/.test(n) ? 'tironV' : 'tironH';
+    if (grupo === 'Pierna anterior') return 'rodilla';
+    if (grupo === 'Pierna posterior/glúteo') {
+      if (/curl femoral/.test(n)) return 'flexionRodilla';
+      if (/peso muerto|rack pull/.test(n)) return 'bisagra';
+      return 'cadera';
+    }
+    return null;
+  }
+
+  /** ¿Se puede hacer en casa con este equipamiento? Lee el texto de equipo de la biblioteca. */
+  function factibleEnCasa(ex, tags) {
+    const nombre = String(ex.name || '').toLowerCase();
+    const equipo = String(ex.equipment || '').toLowerCase();
+    if (!equipo || /a definir/.test(equipo)) return true;
+    const necesitaBanco = /press banca|press con mancuernas plano|press inclinado|aperturas con mancuernas/.test(nombre);
+    if (necesitaBanco && !tags.has('Bn')) return false;
+    return equipo.split(/\s+o\s+/).some(alt => alt.split(/\s*\+\s*/).every(parte => {
+      if (/peso corporal|sin equipo|colchoneta|escalón|escalon|cajón|cajon|silla/.test(parte)) return true;
+      if (/mancuerna|kettlebell/.test(parte)) return tags.has('M');
+      if (/banda/.test(parte)) return tags.has('Bd');
+      if (/banco/.test(parte)) return tags.has('Bn') || /remo con mancuerna/.test(nombre);
+      if (/disco|barra/.test(parte)) return tags.has('B');
+      if (/polea/.test(parte)) return tags.has('MF');
+      return false; // máquinas, Smith, rack, prensa, cinta, etc.
+    }));
+  }
+
+  /** Reemplaza lo que no se puede hacer en casa por el mismo patrón de movimiento, sin repetir ejercicio en el día. */
+  function adaptarDiaACasa(ejercicios, tags, soloNota) {
+    const usados = new Set(ejercicios.filter(e => factibleEnCasa(e, tags)).map(e => e.name));
+    const patronesDia = new Set(ejercicios.map(e => patronDe(e.name, e.group)));
+    const resultado = ejercicios.map(e => {
+      if (factibleEnCasa(e, tags)) return e;
+      const patron = patronDe(e.name, e.group);
+      const cumple = alt => alt[2].some(req => req.every(t => tags.has(t)));
+      let elegido = null;
+      for (const alt of (ALTERNATIVAS_CASA[patron] || [])) {
+        if (!usados.has(alt[0]) && cumple(alt)) { elegido = alt; break; }
+      }
+      if (!elegido && patron === 'flexionRodilla') {
+        // Sin banda ni deslizador: otro patrón de cadera que no esté ya en el día.
+        for (const alt of [...ALTERNATIVAS_CASA.bisagra, ...ALTERNATIVAS_CASA.cadera]) {
+          if (!usados.has(alt[0]) && cumple(alt)) { elegido = alt; break; }
+        }
+      }
+      if (!elegido) return soloNota ? e : null;
+      usados.add(elegido[0]);
+      patronesDia.add(patron);
+      if (soloNota) {
+        return { ...e, homeAlternative: elegido[0], recommendation: `${e.recommendation || ''} En casa: ${elegido[0]} (${elegido[1].toLowerCase()}).`.trim() };
+      }
+      return {
+        ...e,
+        name: elegido[0],
+        equipment: elegido[1],
+        substitutedFrom: e.name,
+        how: `Variante para casa del patrón de "${e.name}": mismo objetivo muscular, misma dosis y mismo RIR objetivo. Controla la técnica en todo el recorrido.`,
+        objective: e.objective,
+        restrictionNote: [e.restrictionNote, `Adaptado a casa (sustituye a "${e.name}").`].filter(Boolean).join(' ')
+      };
+    }).filter(Boolean);
+    // Si un ejercicio no tuvo alternativa distinta, sus series pasan al ejercicio del mismo grupo
+    // muscular ya presente en el día: se conserva el volumen semanal sin repetir el movimiento.
+    const finales = new Set(resultado.map(e => e.name));
+    ejercicios.forEach(e => {
+      if (finales.has(e.name) || resultado.some(r => r.substitutedFrom === e.name)) return;
+      const destino = resultado.find(r => r.group === e.group);
+      if (destino) {
+        const extra = Math.min(Number(e.sets) || 0, 2);
+        const total = (Number(destino.sets) || 0) + extra;
+        destino.sets = typeof destino.sets === "number" ? total : String(total);
+        destino.restrictionNote = [destino.restrictionNote, `Suma ${extra} series de "${e.name}" para mantener el volumen semanal en casa.`].filter(Boolean).join(' ');
+      }
+    });
+    return resultado;
+  }
+
+  function crearPuentePrimeOS() {
+    /* global generateRoutine, trainingEngine, EXERCISE_LIBRARY, saveState, renderAll, go, evaluateRisk, validateGeneratedRoutineObject, normalizeStateShape */
+    const app = () => {
+      try {
+        return typeof generateRoutine === 'function' && typeof trainingEngine === 'function' &&
+          typeof saveState === 'function' && typeof state !== 'undefined' && state && typeof state === 'object';
+      } catch { return false; }
+    };
+
+    function perfilApp(p, lugarMotor) {
+      const actual = state.profile || {};
+      const health = (p.health || []).filter(h => SALUD_APP.includes(h));
+      return {
+        ...actual,
+        age: p.edad ? String(p.edad) : actual.age,
+        weight: p.pesoKg ? `${p.pesoKg} kg` : actual.weight,
+        height: p.alturaM ? `${p.alturaM} m` : actual.height,
+        goal: p.objetivo,
+        level: p.nivel,
+        days: String(p.dias),
+        time: p.tiempo,
+        place: lugarMotor,
+        focus: p.focus,
+        distribution: p.distribution,
+        weekdaySchedule: p.agenda.slice(),
+        health: health.length ? health : ['Ninguna'],
+        alarms: ['Ninguno'],
+        painZone: ZONAS_APP.includes(p.painZone) ? p.painZone : 'Ninguna',
+        painLevel: Number(p.painLevel) || 0
+      };
+    }
+
+    function tagsDe(p) {
+      return new Set((p.equipo || []).map(x => TAG_EQUIPO[x]).filter(Boolean));
+    }
+
+    function adaptarPlan(dias, p) {
+      if (p.lugar !== 'Casa' && p.lugar !== 'Mixto') return dias;
+      const tags = tagsDe(p);
+      return dias.map(d => ({ ...d, exercises: adaptarDiaACasa(d.exercises || [], tags, p.lugar === 'Mixto') }));
+    }
+
+    return {
+      disponible: app,
+      tieneRutina() {
+        if (!app()) return false;
+        return Object.values(state.routine || {}).some(w => Object.values(w || {}).some(d => (d && d.exercises || []).length));
+      },
+      vistaPrevia(p) {
+        if (!app()) return null;
+        const prof = perfilApp(p, 'Gimnasio');
+        const plan = adaptarPlan(trainingEngine(p.dias, p.nivel, p.objetivo, p.focus, prof, 0, p.distribution), p);
+        const nombres = { 'Upper Focus': 'Torso', 'Lower Focus': 'Pierna' };
+        return plan.map((d, i) => ({
+          titulo: nombres[d.title] || d.title,
+          dia: DIAS_ES[p.agenda[i]] || `Día ${i + 1}`,
+          ejercicios: (d.exercises || []).map(e => ({
+            nombre: e.name, grupo: e.group, series: e.sets, reps: e.reps, rir: e.targetRir, descanso: e.rest,
+            nota: [e.substitutedFrom ? `en casa, en lugar de ${e.substitutedFrom}` : '', e.homeAlternative ? `en casa: ${e.homeAlternative}` : '', e.restrictionNote && !e.substitutedFrom ? e.restrictionNote : ''].filter(Boolean).join(' · ')
+          }))
+        }));
+      },
+      insertar(p) {
+        if (!app()) return { ok: false, mensaje: 'Prime OS no está cargado' };
+        const previo = JSON.parse(JSON.stringify({
+          profile: state.profile, planMeta: state.planMeta, weeks: state.weeks, routine: state.routine,
+          selectedWeek: state.selectedWeek, selectedDay: state.selectedDay, generator: state.ui && state.ui.generator
+        }));
+        const restaurarPrevio = () => {
+          state.profile = previo.profile; state.planMeta = previo.planMeta; state.weeks = previo.weeks; state.routine = previo.routine;
+          state.selectedWeek = previo.selectedWeek; state.selectedDay = previo.selectedDay;
+          if (state.ui) state.ui.generator = previo.generator;
+        };
+        try {
+          if (this.tieneRutina()) global.localStorage.setItem(AIP_BACKUP_KEY, JSON.stringify(previo));
+        } catch { /* sin espacio: se continúa sin copia */ }
+        // El motor genera con la biblioteca completa y después se adapta al equipamiento de casa,
+        // así se conserva el reparto de volumen semanal y la trazabilidad de evidencia.
+        state.profile = perfilApp(p, 'Gimnasio');
+        state.ui = state.ui || {};
+        state.ui.generator = { ...(state.ui.generator || {}), weekdaySchedule: p.agenda.slice(), distribution: p.distribution };
+        let ok = false;
+        try {
+          ok = generateRoutine(p.dias, p.nivel, p.objetivo, p.focus, p.distribution, p.agenda.slice());
+        } catch (err) {
+          restaurarPrevio();
+          return { ok: false, mensaje: err && err.message ? err.message : 'error del motor' };
+        }
+        if (!ok) {
+          restaurarPrevio();
+          saveState();
+          return { ok: false, mensaje: 'generación cancelada' };
+        }
+        if (p.lugar === 'Casa' || p.lugar === 'Mixto') {
+          for (const w of Object.keys(state.routine)) {
+            for (const d of Object.keys(state.routine[w])) {
+              state.routine[w][d].exercises = adaptarDiaACasa(state.routine[w][d].exercises || [], tagsDe(p), p.lugar === 'Mixto');
+            }
+          }
+          if (typeof validateGeneratedRoutineObject === 'function' && !validateGeneratedRoutineObject(state.routine, p.dias, state.weeks)) {
+            restaurarPrevio();
+            saveState();
+            return { ok: false, mensaje: 'la adaptación a casa no superó la validación' };
+          }
+        }
+        state.profile.place = p.lugar;
+        if (typeof evaluateRisk === 'function') state.profile.risk = evaluateRisk(state.profile).level;
+        saveState();
+        try { if (typeof renderAll === 'function') renderAll(); } catch (err) { if (global.console) console.warn('[ayudaAiPro] renderAll', err); }
+        return { ok: true };
+      },
+      deshacer() {
+        if (!app()) return false;
+        let previo = null;
+        try { previo = JSON.parse(global.localStorage.getItem(AIP_BACKUP_KEY) || 'null'); } catch { previo = null; }
+        if (!previo || !previo.routine) return false;
+        state.profile = previo.profile; state.planMeta = previo.planMeta; state.weeks = previo.weeks; state.routine = previo.routine;
+        state.selectedWeek = previo.selectedWeek; state.selectedDay = previo.selectedDay;
+        state.ui = state.ui || {};
+        if (previo.generator) state.ui.generator = previo.generator;
+        saveState();
+        try { global.localStorage.removeItem(AIP_BACKUP_KEY); } catch { /* ignore */ }
+        try { if (typeof renderAll === 'function') renderAll(); } catch { /* ignore */ }
+        return true;
+      },
+      ir(vista) {
+        try {
+          if (typeof go !== 'function') return false;
+          go(vista);
+          if (global.AyudaAiProApi && typeof global.AyudaAiProApi.cerrar === 'function' && global.innerWidth < 760) global.AyudaAiProApi.cerrar();
+          return true;
+        } catch { return false; }
+      }
+    };
+  }
+
+  /* ------------------------------------------- conexión con el motor local */
   function resolverMotor(opts) {
     if (typeof opts.onMensaje === 'function') return { fn: opts.onMensaje, bot: null };
     if (global.IaWorkoutBot && typeof global.IaWorkoutBot.createBot === 'function') {
       try {
-        const bot = global.IaWorkoutBot.createBot(opts.botOpts || {});
+        const botOpts = { ...(opts.botOpts || {}) };
+        if (!botOpts.bridge) botOpts.bridge = crearPuentePrimeOS();
+        const bot = global.IaWorkoutBot.createBot(botOpts);
         const fn = (msg) => {
           if (typeof bot === 'function') return bot(msg);
           if (bot && typeof bot.responder === 'function') return bot.responder(msg);
@@ -2078,12 +2425,12 @@
       panel.innerHTML = `
         <div class="aip-panel">
           <h3 class="aip-title"><span class="aip-dot"></span>ayudaAiPro</h3>
-          <p class="aip-sub">Asistente de planificación entrenado con la evidencia de Prime OS.
-          Responde sobre series, descansos, esfuerzo y rutinas, y pregunta antes por tu salud.</p>
+          <p class="aip-sub">Asistente de planificación basado en las reglas y la evidencia de Prime OS.
+          Arma tu rutina paso a paso, te propone opciones, la inserta en la app y responde dudas; antes pregunta por tu salud.</p>
           <button class="aip-launch" id="aip-open" type="button">
             <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#38bdf8" opacity=".18"/><rect x="8" y="10.5" width="14" height="10" rx="4" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="12.2" cy="15.5" r="1.5" fill="#38bdf8"/><circle cx="17.8" cy="15.5" r="1.5" fill="#38bdf8"/><path d="M12 20.5v2.2l3-2.2" fill="#38bdf8"/></svg>
             <span class="aip-launch-txt">Hablar con el asistente<small>Un solo chat · funciona sin conexión</small></span>
-            <span class="aip-badge">en línea</span>
+            <span class="aip-badge">modo local</span>
           </button>
         </div>`;
       const destino = opts.montarEn ? document.querySelector(opts.montarEn) : document.body;
@@ -2098,13 +2445,13 @@
         <div class="aip-chat" id="aip-chat" role="dialog" aria-label="ayudaAiPro">
           <div class="aip-head">
             <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#38bdf8" opacity=".2"/><rect x="8" y="10.5" width="14" height="10" rx="4" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="12.2" cy="15.5" r="1.4" fill="#38bdf8"/><circle cx="17.8" cy="15.5" r="1.4" fill="#38bdf8"/></svg>
-            <div><strong>ayudaAiPro</strong><small>entrenado con las 18 fuentes de Prime OS</small></div>
+            <div><strong>ayudaAiPro</strong><small>asistente local · 18 fuentes de Prime OS</small></div>
             <button class="aip-x" id="aip-close" type="button" aria-label="Cerrar">×</button>
           </div>
           <div class="aip-log" id="aip-log"></div>
           <div class="aip-quick" id="aip-quick"></div>
           <form class="aip-form" id="aip-form" autocomplete="off">
-            <input id="aip-input" placeholder="Escribe aquí… da igual si hay erratas" aria-label="Mensaje"/>
+            <input id="aip-input" placeholder="Escribe aquí o el número de una opción…" aria-label="Mensaje"/>
             <button type="submit" aria-label="Enviar">➤</button>
           </form>
         </div>`;
@@ -2189,11 +2536,15 @@
         if (!historialCargado) {
           historialCargado = true;
           const saved = await store.hydrate();
+          // Recupera la memoria de la conversación (no solo el historial visible).
+          if (saved && saved.perfil && motor.bot && typeof motor.bot.restaurar === 'function') {
+            try { motor.bot.restaurar(saved.perfil); } catch { /* perfil dañado: se empieza de cero */ }
+          }
           if (saved && Array.isArray(saved.messages) && saved.messages.length) {
             saved.messages.forEach(m => {
               pinta(m.mensaje || '', m.rol === 'user' ? 'user' : 'bot', m.fuente || '', Boolean(m.alerta));
             });
-            sugerencias([]);
+            responder({ texto: '__bienvenida__' }, false);
           } else if (!log.children.length) {
             responder({ texto: '__bienvenida__' }, false);
           }
@@ -2251,10 +2602,11 @@
           return;
         }
         q.style.display = '';
-        lista.forEach(s => {
+        lista.forEach((s, i) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.textContent = s;
+          b.textContent = `${i + 1}. ${s}`;
+          b.title = `Toca o escribe ${i + 1}`;
           b.addEventListener('click', () => {
             sugerencias([]);
             const input = root.querySelector('#aip-input');
