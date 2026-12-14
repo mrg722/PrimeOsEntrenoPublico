@@ -194,7 +194,7 @@ const precargadas = {
   '¿Para qué sirve el formulario inicial?': 'uso_app', '¿Cómo creo una rutina?': 'uso_app', '¿Cómo registro mi entreno?': 'uso_app', '¿Dónde veo mi progreso?': 'uso_app',
   '¿Cómo hago backup JSON?': 'uso_app', '¿Cómo exporto a Excel o Word?': 'uso_app', '¿Cómo importo una rutina?': 'uso_app', '¿Cómo contacto a Martin?': 'uso_app',
   '¿Qué fuentes usa Prime OS?': 'evidencia', 'Evidencia sobre volumen semanal': 'evidencia', 'Evidencia sobre RIR y fallo': 'evidencia',
-  'Evidencia sobre descanso entre series': 'evidencia', 'Evidencia sobre Full Body vs Split': 'evidencia', 'Evidencia sobre cardio y pesas': 'evidencia', 'Evidencia sobre periodización': 'evidencia'
+  'Evidencia sobre descanso entre series': 'evidencia', 'Evidencia sobre Full Body vs Split': 'evidencia', 'Evidencia sobre cardio y pesas': 'evidencia', 'Evidencia sobre selección de ejercicios': 'evidencia', 'Evidencia sobre periodización': 'evidencia'
 };
 for (const [q, intent] of Object.entries(precargadas)) caso(`precargada: "${q}"`, [q], r => check(r.intent === intent, `intent ${r.intent}`));
 for (const q of ['Me duele el hombro', 'Me duele la rodilla', 'Me duele la espalda baja', 'Tengo hipertensión', 'Tengo diabetes', 'Tengo asma', 'Estoy embarazada', 'Tuve un problema al corazón']) {
@@ -204,11 +204,55 @@ for (const q of ['Me duele el hombro', 'Me duele la rodilla', 'Me duele la espal
 /* ======================= Evidencia real ======================= */
 caso('las citas usan solo fuentes del registro', [...completo], r => {
   const keys = (plano(r.fuente).match(/[a-zA-Z]+\d{4}/g) || []);
-  const validas = ['acsm2026', 'dose2026', 'bjsm2023', 'rir2024', 'failure2023', 'failure2022', 'rest2024', 'periodization2022', 'fullbody2024', 'load2021', 'order2021', 'concurrent2026', 'screening2015', 'volumeModel2024', 'autoregulation2022', 'volumeProgression2025', 'setProgression2025', 'individualDose2026'];
+  const validas = ['acsm2026', 'dose2026', 'bjsm2023', 'rir2024', 'failure2023', 'failure2022', 'rest2024', 'periodization2022', 'fullbody2024', 'load2021', 'order2021', 'concurrent2026', 'screening2015', 'volumeModel2024', 'autoregulation2022', 'volumeProgression2025', 'setProgression2025', 'individualDose2026',
+    'perSession2026', 'volumeReview2022', 'variation2022', 'regionalVar2021', 'rectusFemoris2021', 'squatDepth2019', 'hamstringsLength2021', 'tricepsOverhead2023', 'calvesLength2023', 'inclineBench2020', 'gluteHipThrust2023', 'deltoidEmg2020'];
   return check(keys.length && keys.every(k => validas.includes(k)), `citas ${keys}`);
 });
 caso('no hay fuentes marcadas como pendientes', ['¿Cuántas series hago?'], r => check(!/pendiente de contrastar/.test(plano(r.fuente)), 'aviso de fuente no verificada'));
 caso('el bot no dice estar entrenado con los estudios', ['__bienvenida__'], r => check(!/entrenad[oa] con/i.test(plano(r.texto)), 'afirma estar entrenado con las fuentes'));
+
+/* ======================= Comprensión de datos en lenguaje real ======================= */
+const ent = Bot.extractEntities;
+function entCaso(texto, esperado) {
+  caso(`entidades: "${texto}"`, [], () => {
+    const e = ent(texto);
+    const malos = Object.entries(esperado).filter(([k, v]) => JSON.stringify(e[k]) !== JSON.stringify(v));
+    return check(!malos.length, `obtenido ${JSON.stringify(e)}`);
+  });
+}
+entCaso('hace como 40 años que no hago deporte', { edad: undefined });
+entCaso('no 25 años, tengo 35', { edad: 35 });
+entCaso('19, 58kg', { edad: 19, pesoKg: 58 });
+entCaso('1 vez x semana', { dias: 1 });
+entCaso('una vez a la semana', { dias: 1 });
+entCaso('de lunes a viernes', { dias: 5 });
+entCaso('lunes a sábado', { dias: 6 });
+entCaso('juego fútbol 3 veces por semana y quiero ir al gym 2 dias', { dias: 2 });
+entCaso('mueve el lunes al martes', { dias: undefined });
+entCaso('1h15', { minutosSesion: 75 });
+entCaso('1:15', { minutosSesion: 75 });
+entCaso('una hora', { minutosSesion: 60 });
+entCaso('1h', { minutosSesion: 60 });
+entCaso('fui al gym hace 20 años, ahora nada', { nivel: 'Principiante' });
+entCaso('soy avanzado no principiante', { nivel: 'Avanzado' });
+entCaso('peso muerto 210 kg', { pesoKg: undefined });
+entCaso('peso 80kg y hago peso muerto 210 kg', { pesoKg: 80 });
+entCaso('quiero estar más en forma', { objetivo: 'Salud general' });
+entCaso('quiero estar mamado', { objetivo: 'Ganar masa muscular' });
+entCaso('quiero sacar más poto', { prioridades: ['Glúteos'] });
+entCaso('priorizar la guata', { prioridades: ['Abdomen'] });
+
+const inicioFlujo = ['quiero una rutina', 'ganar masa', '3 dias', '60 min', 'gym'];
+caso('"sin prioridad" antes de su paso se anota y no se toma como salud', [...inicioFlujo, 'sin prioridad'], (r, p) =>
+  check(r.intent === 'flujo_rutina' && Array.isArray(p.prioridades) && !p.prioridades.length && /sin grupo muscular prioritario/.test(plano(r.texto)), `intent ${r.intent} prioridades ${JSON.stringify(p.prioridades)}`));
+caso('respuesta de salud en el paso de prioridad se anota', [...inicioFlujo, '1', 'no tengo lesiones'], (r, p) =>
+  check(r.intent === 'flujo_rutina' && p.cribadoSaludHecho && /sin lesiones/.test(plano(r.texto)), `intent ${r.intent}`));
+
+/* ======================= Evidencia de selección de ejercicios ======================= */
+for (const [q, key] of [['evidencia sobre el tríceps sobre la cabeza', 'tricepsOverhead2023'], ['qué dice la evidencia de hip thrust vs sentadilla para glúteo', 'gluteHipThrust2023'], ['estudio de gemelos', 'calvesLength2023'], ['Evidencia sobre selección de ejercicios', 'variation2022']]) {
+  caso(`evidencia nueva: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
+}
+caso('el bot habla de 30 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/30 fuentes/.test(plano(r.texto)), 'no menciona 30 fuentes'));
 
 /* ======================= Robustez ======================= */
 for (const m of ['', '   ', 'asdfghjkl', '???', '1234567', 'a'.repeat(3000), '<script>alert(1)</script>', 'hola', 'gracias', 'chao']) {

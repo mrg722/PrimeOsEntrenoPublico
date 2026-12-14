@@ -1,9 +1,10 @@
-const CACHE_NAME = "prime-os-v3.5";
+const CACHE_NAME = "prime-os-v3.6";
 
 const STATIC_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./motor-biomecanico.js",
   "./app.js",
   "./evidence-ui.js",
   "./manifest.json",

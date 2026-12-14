@@ -19,7 +19,8 @@
     cardio: "Cardio",
     seguridad: "Seguridad",
     autorregulacion: "Autorregulación",
-    progresion: "Progresión"
+    progresion: "Progresión",
+    seleccion: "Selección de ejercicios"
   };
 
   const CERTAINTY_META = {

@@ -22,7 +22,19 @@ const EVIDENCE_REGISTRY=[
 ,{source:"PubMed / Sports Medicine - Open",type:"Systematic review + meta-analysis",year:2022,title:"The Effect of Load and Volume Autoregulation on Muscular Strength and Hypertrophy: A Systematic Review and Meta-Analysis",id:"PMID 35038063",url:"https://pubmed.ncbi.nlm.nih.gov/35038063/",use:"Sustenta la autorregulación de carga y volumen y el ajuste según rendimiento en lugar de porcentajes fijos universales."}
 ,{source:"PubMed / J Appl Physiol",type:"Randomized trial",year:2025,title:"Training volume increases or maintenance based on previous volume: the effects on muscular adaptations in trained males",id:"PMID 39665246",url:"https://pubmed.ncbi.nlm.nih.gov/39665246/",use:"Aporta evidencia experimental para progresar series respecto al volumen previo sin asumir aumentos obligatorios."}
 ,{source:"PubMed / J Sports Sci",type:"Randomized trial",year:2025,title:"Does increasing the resistance-training volume lead to greater gains? The effects of weekly set progressions on muscular adaptations in females",id:"PMID 39869076",url:"https://pubmed.ncbi.nlm.nih.gov/39869076/",use:"Aporta evidencia experimental sobre progresión de series cada dos semanas frente a mantener volumen."}
-,{source:"PubMed / Sports Medicine",type:"Systematic review + meta-analysis",year:2026,title:"The Influence of Individual Resistance Training Variables on Muscle Strength: A Systematic Review and Meta-analysis",id:"PMCID PMC13457492",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13457492/",use:"Comprueba relaciones no lineales y posibles mesetas de volumen/intensidad para fuerza; no se convierte en límites fisiológicos universales."}
+,{source:"PubMed / Sports Medicine",type:"Systematic review + meta-analysis",year:2026,title:"The Influence of Individual Resistance Training Variables on Muscle Strength: A Systematic Review and Meta-analysis",id:"PMCID PMC13457492",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13457492/",use:"Comprueba relaciones no lineales y posibles mesetas de volumen/intensidad para fuerza; no se convierte en límites fisiológicos universales."},
+{source:"PubMed / Sports Medicine",type:"Systematic review + meta-regresión",year:2026,title:"Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review",id:"PMID 43155272 · DOI 10.1007/s40279-026-02590-6",url:"https://pubmed.ncbi.nlm.nih.gov/43155272/",use:"Muestra rendimientos decrecientes del volumen por sesión (punto sin superioridad detectable ~11 series fraccionales/sesión para hipertrofia y ~2 series directas/sesión para fuerza; los autores piden interpretarlo con cautela). Prime OS lo traduce, como decisión de diseño propia, en repartir el volumen de cada músculo en 2-4 series por ejercicio y ejercicios complementarios."},
+{source:"PubMed / J Hum Kinet",type:"Systematic review + meta-analysis",year:2022,title:"A Systematic Review of the Effects of Different Resistance Training Volumes on Muscle Hypertrophy",id:"PMID 35291645 · PMCID PMC8884877 · DOI 10.2478/hukin-2022-0017",url:"https://pubmed.ncbi.nlm.nih.gov/35291645/",use:"En hombres jóvenes entrenados no hubo diferencias entre 12-20 y >20 series semanales en cuádriceps ni bíceps (sí a favor de más volumen en tríceps); respalda bandas moderadas y recortar excesos automáticos en rutinas de 5-6 días."},
+{source:"PubMed / J Strength Cond Res",type:"Systematic review",year:2022,title:"Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",id:"PMID 35438660 · DOI 10.1519/JSC.0000000000004258",url:"https://pubmed.ncbi.nlm.nih.gov/35438660/",use:"Cierta variación sistemática de ejercicios favorece la hipertrofia regional y la fuerza dinámica; la variación excesiva o aleatoria y los ejercicios redundantes pueden perjudicar las adaptaciones."},
+{source:"PubMed / Int J Sports Med",type:"Randomized controlled trial",year:2021,title:"Does Performing Different Resistance Exercises for the Same Muscle Group Induce Non-Homogeneous Hypertrophy?",id:"PMID 33440446 · DOI 10.1055/a-1308-3674",url:"https://pubmed.ncbi.nlm.nih.gov/33440446/",use:"Variar ejercicios complementarios por grupo muscular produjo crecimiento significativo en todas las regiones medidas del muslo y los brazos, frente a zonas sin crecimiento al repetir siempre el mismo ejercicio."},
+{source:"PubMed / J Sports Sci",type:"Randomized controlled trial",year:2021,title:"The role of exercise selection in regional Muscle Hypertrophy: A randomized controlled trial",id:"PMID 34743671 · DOI 10.1080/02640414.2021.1929736",url:"https://pubmed.ncbi.nlm.nih.gov/34743671/",use:"La extensión de piernas generó hipertrofia significativa en las 3 regiones del recto femoral (biarticular), mientras la sentadilla en Smith enfatizó el vasto lateral; justifica incluir extensión de rodilla semanalmente."},
+{source:"PubMed / Eur J Appl Physiol",type:"Randomized controlled trial (MRI)",year:2019,title:"Effects of squat training with different depths on lower limb muscle volumes",id:"PMID 31230110 · DOI 10.1007/s00421-019-04181-y",url:"https://pubmed.ncbi.nlm.nih.gov/31230110/",use:"La sentadilla profunda superó a media sentadilla en aductores (+6.2% vs +2.7%) y glúteo mayor (+6.7% vs +2.2%), pero ninguna profundidad aumentó significativamente el recto femoral ni los isquiosurales."},
+{source:"PubMed / Med Sci Sports Exerc",type:"Randomized controlled trial (MRI)",year:2021,title:"Greater Hamstrings Muscle Hypertrophy but Similar Damage Protection after Training at Long versus Short Muscle Lengths",id:"PMID 33009197 · PMCID PMC7969179 · DOI 10.1249/MSS.0000000000002523",url:"https://pubmed.ncbi.nlm.nih.gov/33009197/",use:"El curl femoral sentado (isquios biarticulares estirados por flexión de cadera) produjo mayor hipertrofia total (~14% vs ~9%) que el curl acostado; se prioriza sentado y se complementa con bisagra de cadera."},
+{source:"PubMed / Eur J Sport Sci",type:"Randomized controlled trial (MRI)",year:2023,title:"Triceps brachii hypertrophy is substantially greater after elbow extension training performed in the overhead versus neutral arm position",id:"PMID 35819335 · DOI 10.1080/17461391.2022.2100279",url:"https://pubmed.ncbi.nlm.nih.gov/35819335/",use:"La extensión de tríceps sobre cabeza superó a brazo neutro en cabeza larga (+28.5% vs +19.6%) y tríceps total (+19.9% vs +13.9%); se incorpora sistemáticamente salvo restricción de hombro."},
+{source:"PubMed / Front Physiol",type:"Randomized controlled trial (MRI)",year:2023,title:"Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",id:"PMID 38156065 · DOI 10.3389/fphys.2023.1272106",url:"https://pubmed.ncbi.nlm.nih.gov/38156065/",use:"Gemelos con rodilla extendida superó ampliamente a sentado en gastrocnemio lateral (+12.4% vs +1.7%) y medial (+9.2% vs +0.6%) con sóleo similar; se prioriza rodilla extendida como base semanal."},
+{source:"PubMed / Int J Exerc Sci",type:"Randomized controlled trial",year:2020,title:"Effects of Horizontal and Incline Bench Press on Neuromuscular Adaptations in Untrained Young Men",id:"PMID 32922646 · PMCID PMC7449336 · DOI 10.70252/FDNB1158",url:"https://pubmed.ncbi.nlm.nih.gov/32922646/",use:"En hombres no entrenados, la fuerza mejoró igual con press plano, inclinado o ambos; el inclinado aumentó más el grosor en la zona superior del pectoral (2.º espacio intercostal). Sustenta mantener empuje inclinado junto al plano."},
+{source:"PubMed / Front Physiol",type:"Randomized controlled trial (MRI)",year:2023,title:"Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift",id:"PMID 37877099 · PMCID PMC10593473 · DOI 10.3389/fphys.2023.1279170",url:"https://pubmed.ncbi.nlm.nih.gov/37877099/",use:"Hip thrust y sentadilla lograron hipertrofia de glúteo similar; la sentadilla hipertrofió más cuádriceps y aductores, y el glúteo medio/menor creció poco con ambos. Apoya sumar trabajo específico de abductores."},
+{source:"PubMed / J Hum Kinet & IJERPH",type:"Estudios EMG de porciones del deltoides",year:2020,title:"Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals / An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",id:"PMID 33312291 · DOI 10.2478/hukin-2020-0033 · PMID 32824894 · DOI 10.3390/ijerph17176015",url:"https://pubmed.ncbi.nlm.nih.gov/33312291/",use:"Estudios de activación (EMG): el press de hombro activa más el deltoide anterior y las elevaciones laterales el medio, mientras press banca y aperturas activan poco el medio y el posterior. Guía cubrir el deltoide lateral y posterior con trabajo directo."}
 ];
 const EVIDENCE_DATABASES=[
 {name:"PubMed / MEDLINE",url:"https://pubmed.ncbi.nlm.nih.gov/",role:"Búsqueda principal de literatura biomédica, ensayos, revisiones y meta-análisis."},
@@ -41,7 +53,8 @@ const EVIDENCE_DATABASES=[
 const EVIDENCE_KEYS={
  acsm2026:"PMID 41843416",dose2026:"PMID 41343037",bjsm2023:"PMID 37414459",rir2024:"PMID 38970765",
  failure2023:"PMID 36334240",failure2022:"PMID 33497853",rest2024:"PMID 39205815",periodization2022:"PMID 35044672",
- fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246"
+ fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246",
+ perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291 · PMID 32824894"
 };
 const EVIDENCE_IMPACT={
  marcoGeneral:{fuentes:["acsm2026","bjsm2023"],porQue:"Marco general de prescripción de fuerza en adultos sanos y validez de múltiples configuraciones."},
@@ -55,7 +68,11 @@ const EVIDENCE_IMPACT={
  progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022"],porQue:"Progresión condicional de +1 serie en semanas 3 y 5 solo si el rendimiento y RIR previo lo permiten."},
  descargaFatiga:{fuentes:["autoregulation2022","periodization2022","failure2022"],porQue:"Reducción de dosis (×0.65) y RIR conservador en Semana 6 para disipar fatiga sin fallo."},
  cardioConcurrente:{fuentes:["concurrent2026"],porQue:"Cardio de bajo impacto con modalidad, volumen semanal y separación respecto a fuerza."},
- cribado:{fuentes:["screening2015"],porQue:"Cribado orientativo de salud y síntomas previos; no constituye autorización médica."}
+ cribado:{fuentes:["screening2015"],porQue:"Cribado orientativo de salud y síntomas previos; no constituye autorización médica."},
+ variedadRegional:{fuentes:["variation2022", "regionalVar2021", "inclineBench2020", "deltoidEmg2020"],porQue:"Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."},
+ longitudMuscularBiarticular:{fuentes:["rectusFemoris2021", "hamstringsLength2021", "tricepsOverhead2023", "calvesLength2023"],porQue:"Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."},
+ volumenPorSesion:{fuentes:["perSession2026", "volumeReview2022", "dose2026"],porQue:"Las series extra en una misma sesión rinden cada vez menos; como decisión de diseño, Prime OS limita cada ejercicio a 2-4 series (máx. 3 en aislamientos), reparte el volumen en un segundo ejercicio complementario y recorta excesos en 5-6 días."},
+ coberturaArticular:{fuentes:["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],porQue:"Asegura equilibrio articular y cobertura de abductores (glúteo medio), aductores y las tres cabezas del deltoides, corrigiendo sinergistas reales."}
 };
 function evidenceRefsFromImpact(paramKeys){
  const keys=Array.isArray(paramKeys)?paramKeys:[paramKeys];
@@ -284,6 +301,7 @@ function nonlinearVolumeTarget(band,level="Intermedio",readinessFactor=1){
   return Math.max(low,Math.min(high,Math.round(low+span*dampedPos)));
 }
 function exerciseSecondaryGroups(e){
+  if(BIOMECH)return BIOMECH.exerciseSecondaryGroupsV2(e);
   const n=String(e.name||"").toLowerCase(),out=[];
   if(["press banca","press inclinado","press de pecho","fondos","press cerrado"].some(x=>n.includes(x)))out.push(["Tríceps",INDIRECT_SET_FACTOR]);
   if(["jalón","dominadas","remo","pullover"].some(x=>n.includes(x)))out.push(["Bíceps",INDIRECT_SET_FACTOR]);
@@ -460,6 +478,21 @@ const EXERCISE_LIBRARY = {
 function lib(name, group, equipment, sets, reps, rest, objective, how, recommendation){
   return {name, group, equipment, sets, reps, rest, baseReps: reps, baseRest: rest, loadLevel: "Moderado", objective, how, recommendation, note: recommendation};
 }
+
+// Motor biomecánico (motor-biomecanico.js): selección por patrón/porción, tope de series por ejercicio y sustitución real en Casa.
+const BIOMECH=(typeof globalThis!=="undefined"&&globalThis.PrimeBiomechanicsV2)||null;
+(function mergeBiomechLibrary(){
+  if(!BIOMECH||!BIOMECH.EXERCISE_LIBRARY_V2)return;
+  Object.entries(BIOMECH.EXERCISE_LIBRARY_V2).forEach(([group,items])=>{
+    if(!EXERCISE_LIBRARY[group])EXERCISE_LIBRARY[group]=[];
+    const list=EXERCISE_LIBRARY[group];
+    (items||[]).forEach(item=>{
+      const i=list.findIndex(x=>x.name===item.name);
+      if(i>=0)list[i]={...list[i],pattern:item.pattern,mechanics:item.mechanics,biarticular:item.biarticular,portion:item.portion,homeCompatible:item.homeCompatible,secondaryGroups:item.secondaryGroups};
+      else list.push({...item});
+    });
+  });
+})();
 
 function applyLoadToExercise(e,level,context={}){
  e.loadLevel=level||e.loadLevel||"Moderado";
@@ -854,10 +887,21 @@ function applyExerciseOrder(plan,goal){
 function trainingEngine(days,level,goal,focus,profile,weekIndex,distribution){
   const phase=periodizationForWeek(goal,weekIndex),split=splitFor(days,focus,goal,distribution);
   const distMeta=getDistribution(days,distribution);
-  let plan=split.map(type=>({title:type,exercises:exercisesFor(type,level,focus,{goal,level,weekIndex,profile})}));
-  plan=distributeWeeklySets(plan,goal,level,phase.volumeFactor<1?phase.volumeFactor:1);
-  plan=applyConditionalVolumeProgression(plan,goal,weekIndex,weekIndex-1);
-  plan=applyExerciseOrder(plan,goal);
+  let plan;
+  if(BIOMECH){
+    const usedWeekNames=new Set(),usedWeekPortions=new Set();
+    plan=split.map((type,dayIndex)=>({title:type,exercises:BIOMECH.exercisesForV2(type,level,focus,{goal,level,weekIndex,dayIndex,profile:profile||{},allSessionTypes:split,usedWeekNames,usedWeekPortions})}));
+    plan=BIOMECH.distributeWeeklySetsV2(plan,goal,level,phase.volumeFactor<1?phase.volumeFactor:1,{profile:profile||{},focus,weekIndex});
+    plan=applyConditionalVolumeProgression(plan,goal,weekIndex,weekIndex-1);
+    const isDeload=phase.volumeFactor<0.8;
+    plan.forEach(day=>(day.exercises||[]).forEach(e=>{const cap=BIOMECH.maxSetsForExerciseV2(e,goal,level,split.length,isDeload);if(cap&&Number(e.sets)>cap)e.sets=cap;}));
+    plan=BIOMECH.applyExerciseOrderV2(plan,goal,focus);
+  }else{
+    plan=split.map(type=>({title:type,exercises:exercisesFor(type,level,focus,{goal,level,weekIndex,profile})}));
+    plan=distributeWeeklySets(plan,goal,level,phase.volumeFactor<1?phase.volumeFactor:1);
+    plan=applyConditionalVolumeProgression(plan,goal,weekIndex,weekIndex-1);
+    plan=applyExerciseOrder(plan,goal);
+  }
   plan.forEach(day=>(day.exercises||[]).forEach(e=>{
     e.weekRole=phase.phase;e.phase=phase.phase;e.weekIndex=weekIndex;e.planGoal=goal;e.planLevel=level;
     e.periodizationNote=phase.phase;
@@ -867,6 +911,7 @@ function trainingEngine(days,level,goal,focus,profile,weekIndex,distribution){
       ?"Usa el RIR objetivo y registra la ejecución; la siguiente progresión depende de tus datos."
       :e.progression.action;
     e.evidenceTrace=buildExerciseEvidenceTrace(e,goal,phase,{distributionLabel:distMeta.label,risk:profile?.risk});
+    if(BIOMECH)e.evidenceTrace=e.evidenceTrace.concat(BIOMECH.buildBiomechTraceEntriesV2(e,goal).filter(t=>t.param!=="orden"));
     e.evidenceRefs=Array.from(new Set(e.evidenceTrace.flatMap(t=>t.fuentes)));
   }));
   const effective=calculateEffectiveWeeklySets(plan);
@@ -1062,7 +1107,7 @@ function go(view){
   $("#weekSelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#daySelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#addWeekBtn")?.classList.toggle("context-hidden",!(showPlannerSelectors&&!state.planMeta?.generated));
-  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 18 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
+  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 30 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
   $("#pageTitle").textContent=titles[view]?.[0]||"Prime OS"; $("#pageSubtitle").textContent=titles[view]?.[1]||""; $("#sidebar")?.classList.remove("open"); document.body.classList.remove("mobile-menu-open"); renderAll();
 }
 function bindLaunch(){const l=$("#launchScreen"),b=$("#launchBtn"); if(sessionStorage.getItem("prime_os_public_launch_seen")==="1")l?.classList.add("hidden");else document.body.classList.add("launch-active"); b?.addEventListener("click",()=>{sessionStorage.setItem("prime_os_public_launch_seen","1");l.classList.add("hidden");document.body.classList.remove("launch-active");});}

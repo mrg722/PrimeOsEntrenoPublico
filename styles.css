@@ -1714,3 +1714,10 @@ body:not([data-theme="blanco"]) #view-registrar .rg-summary-box h4{color:#fff}
   #view-registrar .reg-sets-wrap .set-line input:not([type="checkbox"]){font-size:16px;height:44px}
   #view-registrar .reg-done-check{width:42px;height:42px}
 }
+
+/* ===== Modal de evidencia y asistente: convivencia en pantalla ===== */
+.evidence-modal-header{flex-direction:column;align-items:stretch;gap:8px}
+.evidence-modal-meta-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.evidence-modal-open .aip-mascot,body.evidence-modal-open .aip-bubble,
+body.mobile-menu-open .aip-mascot,body.mobile-menu-open .aip-bubble{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:760px){#view-ajustes .card-head{flex-wrap:wrap}#view-ajustes .card-head>div{min-width:0;flex:1 1 100%}#evidenceVersion{width:auto;max-width:100%;white-space:normal}}
