@@ -1,12 +1,31 @@
 {
-  "name": "Prime OS Entrenamiento Inteligente V2.3",
+  "name": "Prime OS · Entrenamiento Inteligente",
   "short_name": "Prime OS",
-  "start_url": "./index.html?v=2.3",
+  "description": "Prime OS con motor de entrenamiento basado en evidencia, distribución ajustable, periodización, registro, progreso y respaldo local.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
-  "icons": [],
-  "description": "Prime OS público V2.3 con motor de entrenamiento basado en evidencia, distribución ajustable, periodización, registro, progreso y respaldo local.",
   "orientation": "portrait-primary",
-  "scope": "./"
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }

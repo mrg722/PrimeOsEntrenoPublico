@@ -19,9 +19,9 @@ const EVIDENCE_REGISTRY=[
 {source:"PubMed / Sports Medicine",type:"Umbrella review of meta-analyses",year:2026,title:"Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses",id:"PMID 41762427 · DOI 10.1007/s40279-026-02401-y",url:"https://pubmed.ncbi.nlm.nih.gov/41762427/",use:"El cardio se considera de forma contextual junto con modalidad, volumen, intensidad, frecuencia y proximidad entre sesiones."},
 {source:"PubMed / ACSM",type:"Preparticipation screening guidance",year:2015,title:"Updating ACSM's Recommendations for Exercise Preparticipation Health Screening",id:"PMID 26473759",url:"https://pubmed.ncbi.nlm.nih.gov/26473759/",use:"Base para mantener el screening como orientación sobre actividad actual, síntomas, enfermedad conocida e intensidad prevista; no constituye autorización médica."}
 ,{source:"PubMed / Sports Medicine",type:"Systematic review + meta-analysis",year:2024,title:"Dose-Response Modelling of Resistance Exercise Across Outcome Domains in Strength and Conditioning: A Meta-analysis",id:"PMCID PMC11239729 · DOI 10.1007/s40279-024-02006-3",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11239729/",use:"Modelado de dosis para frecuencia, volumen e intensidad; se usa para reglas no lineales y para evitar saltos rígidos."}
-,{source:"PubMed / Sports Medicine",type:"Systematic review + meta-analysis",year:2022,title:"The Effect of Load and Volume Autoregulation on Muscular Strength and Hypertrophy: A Systematic Review and Meta-Analysis",id:"PMID 35038063",url:"https://pubmed.ncbi.nlm.nih.gov/35038063/",use:"Sustenta la autorregulación de carga y volumen y el ajuste según rendimiento en lugar de porcentajes fijos universales."}
-,{source:"PubMed / Journal of Strength and Conditioning Research",type:"Randomized trial",year:2025,title:"Training volume increases or maintenance based on previous volume: the effects on muscular adaptations in trained males",id:"PMID 39665246",url:"https://pubmed.ncbi.nlm.nih.gov/39665246/",use:"Aporta evidencia experimental para progresar series respecto al volumen previo sin asumir aumentos obligatorios."}
-,{source:"PubMed / Journal of Strength and Conditioning Research",type:"Randomized trial",year:2025,title:"Does increasing the resistance-training volume lead to greater gains? The effects of weekly set progressions on muscular adaptations in females",id:"PMID 39869076",url:"https://pubmed.ncbi.nlm.nih.gov/39869076/",use:"Aporta evidencia experimental sobre progresión de series cada dos semanas frente a mantener volumen."}
+,{source:"PubMed / Sports Medicine - Open",type:"Systematic review + meta-analysis",year:2022,title:"The Effect of Load and Volume Autoregulation on Muscular Strength and Hypertrophy: A Systematic Review and Meta-Analysis",id:"PMID 35038063",url:"https://pubmed.ncbi.nlm.nih.gov/35038063/",use:"Sustenta la autorregulación de carga y volumen y el ajuste según rendimiento en lugar de porcentajes fijos universales."}
+,{source:"PubMed / J Appl Physiol",type:"Randomized trial",year:2025,title:"Training volume increases or maintenance based on previous volume: the effects on muscular adaptations in trained males",id:"PMID 39665246",url:"https://pubmed.ncbi.nlm.nih.gov/39665246/",use:"Aporta evidencia experimental para progresar series respecto al volumen previo sin asumir aumentos obligatorios."}
+,{source:"PubMed / J Sports Sci",type:"Randomized trial",year:2025,title:"Does increasing the resistance-training volume lead to greater gains? The effects of weekly set progressions on muscular adaptations in females",id:"PMID 39869076",url:"https://pubmed.ncbi.nlm.nih.gov/39869076/",use:"Aporta evidencia experimental sobre progresión de series cada dos semanas frente a mantener volumen."}
 ,{source:"PubMed / Sports Medicine",type:"Systematic review + meta-analysis",year:2026,title:"The Influence of Individual Resistance Training Variables on Muscle Strength: A Systematic Review and Meta-analysis",id:"PMCID PMC13457492",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13457492/",use:"Comprueba relaciones no lineales y posibles mesetas de volumen/intensidad para fuerza; no se convierte en límites fisiológicos universales."}
 ];
 const EVIDENCE_DATABASES=[
@@ -38,18 +38,41 @@ const EVIDENCE_DATABASES=[
 {name:"Google Scholar",url:"https://scholar.google.com/",role:"Descubrimiento y rastreo de citas; todo estudio localizado allí debe verificarse en la fuente editorial o base primaria antes de entrar al registro."},
 {name:"PMC (PubMed Central)",url:"https://pmc.ncbi.nlm.nih.gov/",role:"Texto completo gratuito cuando el artículo biomédico está depositado en PMC."}
 ];
-const TRAINING_RULES={
-"Ganar fuerza general":{repRange:[4,8],targetRir:"2",rest:"2-4 min",evidenceRefs:["acsm2026","load2021","periodization2022","order2021"]},
-"Ganar masa muscular":{repRange:[6,15],targetRir:"1-3",rest:"1.5-3 min",evidenceRefs:["acsm2026","dose2026","bjsm2023","rir2024","failure2023","failure2022","rest2024","fullbody2024"]},
-"Recomposición corporal":{repRange:[6,15],targetRir:"2-3",rest:"1.5-3 min",evidenceRefs:["acsm2026","dose2026","rir2024","rest2024","fullbody2024"]},
-"Bajar grasa":{repRange:[6,15],targetRir:"2-3",rest:"1.5-3 min",evidenceRefs:["acsm2026","rir2024","rest2024","concurrent2026"]},
-"Salud general":{repRange:[8,15],targetRir:"3",rest:"1-3 min",evidenceRefs:["acsm2026","fullbody2024"]},
-"Volver a entrenar":{repRange:[8,15],targetRir:"3-4",rest:"1-3 min",evidenceRefs:["acsm2026","rir2024","rest2024","screening2015"]}
-};
 const EVIDENCE_KEYS={
  acsm2026:"PMID 41843416",dose2026:"PMID 41343037",bjsm2023:"PMID 37414459",rir2024:"PMID 38970765",
  failure2023:"PMID 36334240",failure2022:"PMID 33497853",rest2024:"PMID 39205815",periodization2022:"PMID 35044672",
  fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246"
+};
+const EVIDENCE_IMPACT={
+ marcoGeneral:{fuentes:["acsm2026","bjsm2023"],porQue:"Marco general de prescripción de fuerza en adultos sanos y validez de múltiples configuraciones."},
+ repRange:{fuentes:["load2021","acsm2026"],porQue:"Cargas altas favorecen fuerza máxima; hipertrofia responde a un espectro amplio de repeticiones."},
+ targetRir:{fuentes:["rir2024","failure2023","failure2022"],porQue:"Proximidad al fallo controlada mediante RIR sin exigir fallo muscular obligatorio."},
+ rest:{fuentes:["rest2024"],porQue:"Descanso entre series como objetivo adaptable al contexto y al nivel de carga."},
+ volumeDose:{fuentes:["dose2026","volumeModel2024","individualDose2026"],porQue:"Dosis semanal modelada con rendimientos decrecientes y ajuste no lineal según nivel."},
+ distribucion:{fuentes:["fullbody2024","bjsm2023"],porQue:"Full Body o Split según días y preferencias manteniendo una dosis semanal equivalente."},
+ orden:{fuentes:["order2021"],porQue:"Ejercicios prioritarios al inicio de la sesión cuando el objetivo es fuerza."},
+ faseSemanal:{fuentes:["periodization2022"],porQue:"Estructura progresiva de 6 semanas para modular carga, RIR y fatiga."},
+ progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022"],porQue:"Progresión condicional de +1 serie en semanas 3 y 5 solo si el rendimiento y RIR previo lo permiten."},
+ descargaFatiga:{fuentes:["autoregulation2022","periodization2022","failure2022"],porQue:"Reducción de dosis (×0.65) y RIR conservador en Semana 6 para disipar fatiga sin fallo."},
+ cardioConcurrente:{fuentes:["concurrent2026"],porQue:"Cardio de bajo impacto con modalidad, volumen semanal y separación respecto a fuerza."},
+ cribado:{fuentes:["screening2015"],porQue:"Cribado orientativo de salud y síntomas previos; no constituye autorización médica."}
+};
+function evidenceRefsFromImpact(paramKeys){
+ const keys=Array.isArray(paramKeys)?paramKeys:[paramKeys];
+ const out=[];
+ keys.forEach(k=>{
+  if(EVIDENCE_IMPACT[k])out.push(...EVIDENCE_IMPACT[k].fuentes);
+  else if(EVIDENCE_KEYS[k])out.push(k);
+ });
+ return Array.from(new Set(out));
+}
+const TRAINING_RULES={
+ "Ganar fuerza general":{repRange:[4,8],targetRir:"2",rest:"2-4 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","orden"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","orden"])},
+ "Ganar masa muscular":{repRange:[6,15],targetRir:"1-3",rest:"1.5-3 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion"])},
+ "Recomposición corporal":{repRange:[6,15],targetRir:"2-3",rest:"1.5-3 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cardioConcurrente"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cardioConcurrente"])},
+ "Bajar grasa":{repRange:[6,15],targetRir:"2-3",rest:"1.5-3 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cardioConcurrente"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cardioConcurrente"])},
+ "Salud general":{repRange:[8,15],targetRir:"3",rest:"1-3 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion"])},
+ "Volver a entrenar":{repRange:[8,15],targetRir:"3-4",rest:"1-3 min",impactParams:["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cribado"],evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","repRange","targetRir","rest","volumeDose","distribucion","cribado"])}
 };
 
 function goalRule(goal){return TRAINING_RULES[goal]||TRAINING_RULES["Salud general"];}
@@ -60,34 +83,157 @@ function evidenceRefText(refs){
 function periodizationForWeek(goal,weekIndex){
   const g=goalRule(goal),i=Math.max(0,Math.min(5,Number(weekIndex)||0));
   const phases=[
-    {phase:"Semana 1 · Base",loadLevel:"Moderado",rir:g.targetRir,volumeFactor:1,repRange:[g.repRange[0],g.repRange[1]]},
-    {phase:"Semana 2 · Progresión",loadLevel:"Moderado",rir:"2-3",volumeFactor:1,repRange:[g.repRange[0],g.repRange[1]]},
-    {phase:"Semana 3 · Progresión de dosis",loadLevel:"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":"2",volumeFactor:1.05,repRange:["Ganar fuerza general"===goal?4:6,"Ganar fuerza general"===goal?6:12]},
-    {phase:"Semana 4 · Intensificación",loadLevel:goal==="Ganar fuerza general"?"Alto":"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":g.targetRir,volumeFactor:1.05,repRange:["Ganar fuerza general"===goal?3:6,"Ganar fuerza general"===goal?6:10]},
-    {phase:"Semana 5 · Consolidación",loadLevel:"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":g.targetRir,volumeFactor:1,volumeProgression:true,repRange:["Ganar fuerza general"===goal?4:6,"Ganar fuerza general"===goal?7:12]},
-    {phase:"Semana 6 · Reducción de fatiga",loadLevel:"Moderado",rir:"3-4",volumeFactor:0.65,repRange:[Math.max(6,g.repRange[0]),Math.min(15,g.repRange[1]+2)]}
+    {
+      phase:"Semana 1 · Base",loadLevel:"Moderado",rir:g.targetRir,volumeFactor:1,repRange:[g.repRange[0],g.repRange[1]],
+      impactParams:["marcoGeneral","faseSemanal"],
+      evidenceRefs:evidenceRefsFromImpact(["marcoGeneral","faseSemanal"])
+    },
+    {
+      phase:"Semana 2 · Progresión",loadLevel:"Moderado",rir:"2-3",volumeFactor:1,repRange:[g.repRange[0],g.repRange[1]],
+      impactParams:["faseSemanal","autoregulation2022","rir2024"],
+      evidenceRefs:evidenceRefsFromImpact(["faseSemanal","autoregulation2022","rir2024"])
+    },
+    {
+      phase:"Semana 3 · Progresión de dosis",loadLevel:"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":"2",volumeFactor:1.05,volumeProgression:true,repRange:["Ganar fuerza general"===goal?4:6,"Ganar fuerza general"===goal?6:12],
+      impactParams:["volumeDose","progresionSeries"],
+      evidenceRefs:evidenceRefsFromImpact(["dose2026","volumeModel2024","progresionSeries"])
+    },
+    {
+      phase:"Semana 4 · Intensificación",loadLevel:goal==="Ganar fuerza general"?"Alto":"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":g.targetRir,volumeFactor:1.05,repRange:["Ganar fuerza general"===goal?3:6,"Ganar fuerza general"===goal?6:10],
+      impactParams:["repRange","targetRir","faseSemanal","individualDose2026"],
+      evidenceRefs:evidenceRefsFromImpact(["load2021","rir2024","faseSemanal","individualDose2026"])
+    },
+    {
+      phase:"Semana 5 · Consolidación",loadLevel:"Moderado",rir:["Ganar fuerza general","Ganar masa muscular"].includes(goal)?"1-2":g.targetRir,volumeFactor:1,volumeProgression:true,repRange:["Ganar fuerza general"===goal?4:6,"Ganar fuerza general"===goal?7:12],
+      impactParams:["progresionSeries","volumeDose"],
+      evidenceRefs:evidenceRefsFromImpact(["progresionSeries","dose2026"])
+    },
+    {
+      phase:"Semana 6 · Reducción de fatiga",loadLevel:"Moderado",rir:"3-4",volumeFactor:0.65,repRange:[Math.max(6,g.repRange[0]),Math.min(15,g.repRange[1]+2)],
+      impactParams:["descargaFatiga","faseSemanal"],
+      evidenceRefs:evidenceRefsFromImpact(["descargaFatiga","faseSemanal"])
+    }
   ];
-  return {...phases[i],weekIndex:i,evidenceRefs:["acsm2026","dose2026","bjsm2023","periodization2022","load2021","autoregulation2022","volumeModel2024","individualDose2026","setProgression2025","volumeProgression2025"]};
+  return {...phases[i],weekIndex:i};
+}
+function buildExerciseEvidenceTrace(e,goal,phase,extra={}){
+  const trace=[];
+  if((e.group||"")==="Cardio/recuperación"){
+    trace.push({param:"cardioConcurrente",value:`${e.reps||e.baseReps||"20-35 min"} · ${e.rest||"Suave/moderado"}`,fuentes:EVIDENCE_IMPACT.cardioConcurrente.fuentes,porQue:EVIDENCE_IMPACT.cardioConcurrente.porQue});
+    return trace;
+  }
+  trace.push({param:"repRange",value:e.reps||rangeText(phase.repRange[0],phase.repRange[1]),fuentes:EVIDENCE_IMPACT.repRange.fuentes,porQue:EVIDENCE_IMPACT.repRange.porQue});
+  trace.push({param:"targetRir",value:`RIR ${e.targetRir||phase.rir}`,fuentes:EVIDENCE_IMPACT.targetRir.fuentes,porQue:EVIDENCE_IMPACT.targetRir.porQue});
+  trace.push({param:"rest",value:e.rest||goalRule(goal).rest,fuentes:EVIDENCE_IMPACT.rest.fuentes,porQue:EVIDENCE_IMPACT.rest.porQue});
+  trace.push({param:"volumeDose",value:`${e.sets||3} series${e.marginalDoseNote?" · "+e.marginalDoseNote:""}`,fuentes:EVIDENCE_IMPACT.volumeDose.fuentes,porQue:EVIDENCE_IMPACT.volumeDose.porQue});
+  trace.push({param:"distribucion",value:extra.distributionLabel||"Distribución semanal",fuentes:EVIDENCE_IMPACT.distribucion.fuentes,porQue:EVIDENCE_IMPACT.distribucion.porQue});
+  const isDeload=phase.weekIndex===5;
+  trace.push({
+    param:isDeload?"descargaFatiga":"faseSemanal",
+    value:phase.phase,
+    fuentes:phase.evidenceRefs,
+    porQue:isDeload?EVIDENCE_IMPACT.descargaFatiga.porQue:EVIDENCE_IMPACT.faseSemanal.porQue
+  });
+  if(goal==="Ganar fuerza general"){
+    trace.push({param:"orden",value:"Compuestos prioritarios primero",fuentes:EVIDENCE_IMPACT.orden.fuentes,porQue:EVIDENCE_IMPACT.orden.porQue});
+  }
+  if(phase.volumeProgression){
+    trace.push({param:"progresionSeries",value:e.volumeProgression?"+1 serie aplicada por rendimiento":"Condicional al rendimiento y RIR previo",fuentes:EVIDENCE_IMPACT.progresionSeries.fuentes,porQue:EVIDENCE_IMPACT.progresionSeries.porQue});
+  }
+  if(goal==="Volver a entrenar"||e.restrictionNote||["Amarillo","Rojo"].includes(extra.risk)){
+    trace.push({param:"cribado",value:e.restrictionNote||"Orientación de retorno seguro",fuentes:EVIDENCE_IMPACT.cribado.fuentes,porQue:EVIDENCE_IMPACT.cribado.porQue});
+  }
+  return trace;
 }
 function evidencePrescription(e,goal,level,loadLevel,weekIndex){
   const rule=goalRule(goal),phase=periodizationForWeek(goal,weekIndex);
-  if((e.group||"")==="Cardio/recuperación")return{
-    suggestedReps:e.baseReps||e.reps||"20-35 min",
-    suggestedRest:"Suave/moderado",
-    targetRir:"Percepción de esfuerzo cómoda",
-    rationale:"El cardio se contextualiza junto con modalidad, volumen, intensidad, frecuencia y proximidad con fuerza.",
-    evidenceRefs:["concurrent2026"],phase:phase.phase
-  };
+  if((e.group||"")==="Cardio/recuperación"){
+    const trace=buildExerciseEvidenceTrace(e,goal,phase);
+    return{
+      suggestedReps:e.baseReps||e.reps||"20-35 min",
+      suggestedRest:"Suave/moderado",
+      targetRir:"Percepción de esfuerzo cómoda",
+      rationale:"El cardio se contextualiza junto con modalidad, volumen, intensidad, frecuencia y proximidad con fuerza.",
+      evidenceTrace:trace,
+      evidenceRefs:Array.from(new Set(trace.flatMap(t=>t.fuentes))),
+      phase:phase.phase
+    };
+  }
   let low=phase.repRange[0],high=phase.repRange[1];
   if(loadLevel==="Bajo"){low=Math.min(high,low+2);high+=2;}
   if(loadLevel==="Alto"){low=Math.max(3,low-1);}
+  const suggestedReps=rangeText(low,high);
+  const suggestedRest=(loadLevel==="Alto"||goal==="Ganar fuerza general")?(goal==="Ganar fuerza general"?"2.5-4 min":"2-3 min"):rule.rest;
+  const trace=buildExerciseEvidenceTrace({...e,reps:suggestedReps,rest:suggestedRest,targetRir:phase.rir},goal,phase);
   return{
-    suggestedReps:rangeText(low,high),
-    suggestedRest:(loadLevel==="Alto"||goal==="Ganar fuerza general")?(goal==="Ganar fuerza general"?"2.5-4 min":"2-3 min"):rule.rest,
+    suggestedReps,
+    suggestedRest,
     targetRir:phase.rir,
     rationale:goal==="Ganar fuerza general"?"Fuerza: prioridad a carga, orden de movimientos y RIR, sin requerir fallo.":goal==="Ganar masa muscular"?"Hipertrofia: volumen semanal distribuido, múltiples series, rango amplio de cargas y proximidad al fallo controlada.":"Prescripción adaptable al objetivo y al rendimiento real; no es un mínimo o máximo fisiológico universal.",
-    evidenceRefs:Array.from(new Set([...(rule.evidenceRefs||[]),...phase.evidenceRefs])),
+    evidenceTrace:trace,
+    evidenceRefs:Array.from(new Set(trace.flatMap(t=>t.fuentes))),
     phase:phase.phase
+  };
+}
+function concurrentCardioPlan(goal,weekdaySchedule,level,profile={}){
+  if(!["Bajar grasa","Recomposición corporal"].includes(goal))return null;
+  const lvl=["Principiante","Intermedio","Avanzado"].includes(level)?level:"Intermedio";
+  const place=profile?.place||"Gimnasio";
+  const painZone=String(profile?.painZone||"Ninguna");
+  const lowerJointPain=(painZone==="Rodilla"||painZone==="Tobillo")&&Number(profile?.painLevel||0)>0;
+  let modality;
+  if(place==="Casa"){
+    modality=lowerJointPain
+      ?"Bicicleta estática suave (si disponible) o caminata en plano de bajo impacto"
+      :"Caminata al aire libre a paso vivo (o bicicleta si disponible)";
+  }else{
+    modality=lowerJointPain
+      ?"Bicicleta estática o elíptica (priorizando bajo impacto articular)"
+      :"Bicicleta estática, elíptica o caminata inclinada en cinta";
+  }
+  const volumeTable={
+    "Bajar grasa":{
+      Principiante:{sessionsPerWeek:2,durationMin:"20-25 min",intensity:"Zona moderada conversable (RPE 4-5/10)"},
+      Intermedio:{sessionsPerWeek:3,durationMin:"25-30 min",intensity:"Zona moderada conversable (RPE 5-6/10)"},
+      Avanzado:{sessionsPerWeek:3,durationMin:"30-35 min",intensity:"Zona moderada sostenible (RPE 5-6/10)"}
+    },
+    "Recomposición corporal":{
+      Principiante:{sessionsPerWeek:2,durationMin:"20 min",intensity:"Zona suave-moderada conversable (RPE 4-5/10)"},
+      Intermedio:{sessionsPerWeek:2,durationMin:"25-30 min",intensity:"Zona moderada conversable (RPE 5/10)"},
+      Avanzado:{sessionsPerWeek:3,durationMin:"25-30 min",intensity:"Zona moderada conversable (RPE 5-6/10)"}
+    }
+  };
+  const cfg=volumeTable[goal][lvl];
+  const strengthSet=new Set((Array.isArray(weekdaySchedule)?weekdaySchedule:[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7));
+  const freeIndices=[0,1,2,3,4,5,6].filter(i=>!strengthSet.has(i));
+  let recommendedIndices=[];
+  let separationRule="";
+  if(freeIndices.length>=cfg.sessionsPerWeek){
+    const step=freeIndices.length/cfg.sessionsPerWeek;
+    for(let k=0;k<cfg.sessionsPerWeek;k++)recommendedIndices.push(freeIndices[Math.min(freeIndices.length-1,Math.floor(k*step))]);
+    recommendedIndices=Array.from(new Set(recommendedIndices)).sort((a,b)=>a-b);
+    separationRule="Colocar en días libres de fuerza para minimizar interferencia de fatiga.";
+  }else if(freeIndices.length>0){
+    recommendedIndices=[...freeIndices];
+    const freeLabels=freeIndices.map(i=>WEEKDAYS_ES[i]).join(", ");
+    separationRule=`Prioriza los días libres (${freeLabels}). Para sesiones adicionales en día de fuerza, separa ≥6 h o colócalas tras sesiones de torso y lejos de pierna.`;
+  }else{
+    separationRule="Separa el cardio ≥6 h de la fuerza o colócalo tras sesiones de torso y lejos del trabajo de pierna.";
+  }
+  return{
+    active:true,
+    goal,
+    level:lvl,
+    place,
+    modality,
+    sessionsPerWeek:cfg.sessionsPerWeek,
+    durationMin:cfg.durationMin,
+    intensity:cfg.intensity,
+    freeDays:freeIndices.map(i=>WEEKDAYS_ES[i]),
+    recommendedDays:recommendedIndices.map(i=>WEEKDAYS_ES[i]),
+    separationRule,
+    evidenceRefs:evidenceRefsFromImpact(["cardioConcurrente"]),
+    rationale:"Cardio concurrente de bajo impacto con volumen moderado y separación temporal para reducir interferencia con la fuerza."
   };
 }
 function prescriptionSets(e,goal,level,weekIndex){
@@ -117,6 +263,26 @@ function volumeBandForGoal(goal,group){
   const p=bands[goal]||bands["Salud general"];
   return major.has(group)?p.major:small.has(group)?p.small:[0,0];
 }
+function marginalGainForSet(setNumber,bandMax){
+  const s=Math.max(1,Number(setNumber)||1);
+  const cap=Math.max(1,Number(bandMax)||12);
+  const raw=Math.exp(-0.14*s);
+  return Number((s>cap?raw*0.5:raw).toFixed(4));
+}
+function nonlinearVolumeTarget(band,level="Intermedio",readinessFactor=1){
+  if(!Array.isArray(band)||!band[1])return 0;
+  const [low,high]=band;
+  const span=Math.max(0,high-low);
+  if(span===0)return low;
+  const levelPos=level==="Principiante"?0.25:level==="Avanzado"?0.80:0.55;
+  const readiness=Math.max(0.75,Math.min(1.15,Number(readinessFactor)||1));
+  const rawPos=Math.max(0,Math.min(1,levelPos*readiness));
+  const marginalAtPos=marginalGainForSet(low+rawPos*span,high);
+  const marginalAtLow=marginalGainForSet(low,high);
+  const efficiencyRatio=marginalAtLow>0?Math.min(1,marginalAtPos/marginalAtLow):1;
+  const dampedPos=rawPos*(0.88+0.12*efficiencyRatio);
+  return Math.max(low,Math.min(high,Math.round(low+span*dampedPos)));
+}
 function exerciseSecondaryGroups(e){
   const n=String(e.name||"").toLowerCase(),out=[];
   if(["press banca","press inclinado","press de pecho","fondos","press cerrado"].some(x=>n.includes(x)))out.push(["Tríceps",INDIRECT_SET_FACTOR]);
@@ -135,15 +301,36 @@ function calculateEffectiveWeeklySets(plan){
   }));
   return{direct,effective};
 }
-function distributeWeeklySets(plan,goal){
+function distributeWeeklySets(plan,goal,level="Intermedio",readinessFactor=1){
   const grouped={};
   plan.forEach(day=>(day.exercises||[]).forEach(e=>(grouped[e.group]||(grouped[e.group]=[])).push(e)));
   Object.entries(grouped).forEach(([group,items])=>{
     const band=volumeBandForGoal(goal,group);if(!band[1])return;
-    const current=items.reduce((s,e)=>s+(Number(e.sets)||0),0),target=Math.round((band[0]+band[1])/2);
-    if(current>=target)return;
-    let remaining=target-current;
-    items.forEach((e,i)=>{if(remaining<=0)return;const add=Math.ceil(remaining/(items.length-i));e.sets=(Number(e.sets)||1)+add;remaining-=add;});
+    const isDeload=Number(readinessFactor)<0.8;
+    const target=nonlinearVolumeTarget(band,level,readinessFactor);
+    const current=items.reduce((s,e)=>s+(Number(e.sets)||0),0);
+    if(!isDeload&&current<target){
+      let remaining=target-current;
+      items.forEach((e,i)=>{
+        if(remaining<=0)return;
+        const cur=Number(e.sets)||1;
+        const room=Math.max(0,5-cur);
+        const add=Math.min(room,Math.ceil(remaining/(items.length-i)));
+        e.sets=Math.min(5,cur+add);
+        remaining-=add;
+      });
+    }
+    const finalTotal=items.reduce((s,e)=>s+(Number(e.sets)||0),0);
+    const ratio=finalTotal/band[1];
+    const mg=marginalGainForSet(finalTotal,band[1]);
+    const doseNote=isDeload
+      ?`Semana de descarga (${finalTotal} series directas; fatiga reducida).`
+      :finalTotal<=band[0]
+        ?`Zona base eficiente (${finalTotal}/${band[1]} series · retorno marginal ${Math.round(mg*100)}%).`
+        :ratio<0.85
+          ?`Zona eficiente de la curva dosis-respuesta (${finalTotal}/${band[1]} series · retorno marginal ${Math.round(mg*100)}%).`
+          :`Cerca de meseta operativa (${finalTotal}/${band[1]} series · rendimientos decrecientes, priorizar calidad).`;
+    items.forEach(e=>{e.marginalDoseNote=doseNote;});
   });
   return plan;
 }
@@ -276,8 +463,12 @@ function lib(name, group, equipment, sets, reps, rest, objective, how, recommend
 
 function applyLoadToExercise(e,level,context={}){
  e.loadLevel=level||e.loadLevel||"Moderado";
- const p=evidencePrescription(e,context.goal||state?.planMeta?.goal||"Salud general",context.level||state?.planMeta?.level||"Intermedio",e.loadLevel,Number(context.weekIndex??0));
- e.suggestedReps=p.suggestedReps;e.suggestedRest=p.suggestedRest;e.targetRir=p.targetRir;e.trainingRationale=p.rationale;e.evidenceRefs=p.evidenceRefs||goalRule(context.goal||state?.planMeta?.goal||"Salud general").evidenceRefs;e.periodizationNote=p.periodizationNote||p.phase||"";
+ const goal=context.goal||state?.planMeta?.goal||"Salud general";
+ const p=evidencePrescription(e,goal,context.level||state?.planMeta?.level||"Intermedio",e.loadLevel,Number(context.weekIndex??0));
+ e.suggestedReps=p.suggestedReps;e.suggestedRest=p.suggestedRest;e.targetRir=p.targetRir;e.trainingRationale=p.rationale;
+ e.evidenceTrace=p.evidenceTrace||[];
+ e.evidenceRefs=p.evidenceRefs||goalRule(goal).evidenceRefs;
+ e.periodizationNote=p.periodizationNote||p.phase||"";
  e.loadGuide=e.loadLevel==="Alto"?"Carga desafiante: prioriza técnica y usa el RIR objetivo.":"Carga liviana/moderada: punto de partida adaptable al objetivo y al contexto.";
  if(!e.userOverrideReps)e.reps=e.suggestedReps||e.baseReps||e.reps;
  if(!e.userOverrideRest)e.rest=e.suggestedRest||e.baseRest||e.rest;
@@ -404,12 +595,12 @@ function normalizeStateShape(s){
   if(routineDays>0)s.planMeta.days=Math.max(1,Math.min(6,Number(s.planMeta.days)||routineDays));
   s.planMeta.weekdaySchedule=normalizeWeekdaySchedule(s.planMeta.weekdaySchedule||s.profile.weekdaySchedule,s.planMeta.days||s.profile.days||3);
   s.profile.weekdaySchedule=s.planMeta.weekdaySchedule;
-  s.ui.generator.weekdaySchedule=Array.isArray(s.ui.generator.weekdaySchedule)&&s.ui.generator.weekdaySchedule.length===Number(s.planMeta.days||s.profile.days||3)
-    ?s.ui.generator.weekdaySchedule
+  s.ui.generator.weekdaySchedule=Array.isArray(s.ui.generator.weekdaySchedule)
+    ?Array.from(new Set(s.ui.generator.weekdaySchedule.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7))).sort((a,b)=>a-b)
     :s.planMeta.weekdaySchedule;
   s.selectedWeek=s.weeks.includes(s.selectedWeek)?s.selectedWeek:s.weeks[0];
   const availableDays=Object.keys(s.routine?.[s.selectedWeek]||{}).filter(k=>WEEKDAYS_ES.includes(k));
-  if(!WEEKDAYS_ES.includes(s.selectedDay)||((s.planMeta?.generated||availableDays.length)&&!availableDays.includes(s.selectedDay))){
+  if(!WEEKDAYS_ES.includes(s.selectedDay)){
     const schedule=scheduleForPlan(s.planMeta,s.profile);
     s.selectedDay=availableDays[0]||WEEKDAYS_ES[schedule[0]]||WEEKDAYS_ES[0];
   }
@@ -425,7 +616,10 @@ function loadState(){
   return normalizeStateShape(defaultState());
 }
 function normalizeImportedState(s){
-  Object.values(s.routine||{}).forEach(week=>Object.values(week||{}).forEach(day=>(day.exercises||[]).forEach(e=>hydrateExercise(e,{goal:s.planMeta?.goal,level:s.planMeta?.level,weekIndex:0}))));
+  Object.entries(s.routine||{}).forEach(([weekName,week],wi)=>{
+    const weekIdx=Math.max(0,Number(String(weekName).match(/\d+/)?.[0]||(wi+1))-1);
+    Object.values(week||{}).forEach(day=>(day.exercises||[]).forEach(e=>hydrateExercise(e,{goal:s.planMeta?.goal,level:s.planMeta?.level,weekIndex:weekIdx})));
+  });
   return s;
 }
 function hydrateExercise(e,context={}){
@@ -480,13 +674,15 @@ const DISTRIBUTION_POLICIES={
     {value:"full-body-3",label:"Full Body ×3",sessions:["Full Body A","Full Body B","Full Body C"],basis:"Tres exposiciones globales para distribuir la dosis semanal."}
   ],
   4:[
-    {value:"upper-lower-4",label:"Upper A + Upper B + Lower A + Lower B",sessions:["Upper A","Upper B","Lower A","Lower B"],basis:"Estructura Upper/Lower ×2 con el orden de cuatro sesiones mostrado de forma explícita."}
+    {value:"upper-lower-4",label:"Upper A + Lower A + Upper B + Lower B",sessions:["Upper A","Lower A","Upper B","Lower B"],basis:"Estructura Upper/Lower ×2 alternada para mejor recuperación entre sesiones."},
+    {value:"full-body-4",label:"Full Body ×4",sessions:["Full Body A","Full Body B","Full Body C","Full Body A"],basis:"Cuatro exposiciones globales con rotación A/B/C para repartir la dosis semanal."}
   ],
   5:[
-    {value:"upper-lower-2-full",label:"Upper A + Upper B + Lower A + Lower B + Full Body",sessions:["Upper A","Upper B","Lower A","Lower B","Full Body C"],basis:"Extensión determinista de la estructura de 4 días."}
+    {value:"upper-lower-2-full",label:"Upper A + Lower A + Upper B + Lower B + Full Body",sessions:["Upper A","Lower A","Upper B","Lower B","Full Body C"],basis:"Estructura Upper/Lower alternada más una quinta sesión global."},
+    {value:"upper-lower-3-2",label:"Upper/Lower/Upper/Lower/Upper",sessions:["Upper A","Lower A","Upper B","Lower B","Upper C"],basis:"Cinco sesiones alternadas con énfasis adicional en torso (3 Upper + 2 Lower)."}
   ],
   6:[
-    {value:"upper-lower-3",label:"Upper A + Upper B + Upper C + Lower A + Lower B + Lower C",sessions:["Upper A","Upper B","Upper C","Lower A","Lower B","Lower C"],basis:"Tres exposiciones Upper y tres Lower; orden determinista."}
+    {value:"upper-lower-3",label:"Upper A + Lower A + Upper B + Lower B + Upper C + Lower C",sessions:["Upper A","Lower A","Upper B","Lower B","Upper C","Lower C"],basis:"Tres exposiciones Upper y tres Lower alternadas; orden determinista."}
   ]
 };
 function distributionOptionsForDays(days){return DISTRIBUTION_POLICIES[Number(days)]||DISTRIBUTION_POLICIES[4];}
@@ -534,38 +730,64 @@ function exercisesFor(type,level,focus,context={}){
   const profile=context.profile||state.profile||{},weekIndex=Number(context.weekIndex||0);
   const sourceType=sourceVariantFor(type,weekIndex);
   const picks=PICK_VARIANTS[sourceType]||[["General","Ejercicio personalizado"]];
-  const items=[];
+  const baseItems=[];
   for(const [g,n] of picks){
     const item=(EXERCISE_LIBRARY[g]||[]).find(e=>e.name===n)||EXERCISE_LIBRARY[g]?.[0];
     if(item){
       const ex=makeExerciseFromLibrary(item);
-      if(isExerciseCompatible(ex,profile))items.push(ex);
+      if(isExerciseCompatible(ex,profile))baseItems.push(ex);
     }
   }
+  const priorityItems=[];
   const focusAdds={
-    abs:["Abdomen","Pallof press"],
-    pecho:["Pecho",EXERCISE_LIBRARY.Pecho?.[0]?.name],
-    espalda:["Espalda",EXERCISE_LIBRARY.Espalda?.[0]?.name],
-    "pierna-anterior":["Pierna anterior",EXERCISE_LIBRARY["Pierna anterior"]?.[0]?.name],
-    "pierna-posterior":["Pierna posterior/glúteo",EXERCISE_LIBRARY["Pierna posterior/glúteo"]?.[0]?.name]
+    abs:[["Abdomen","Pallof press"]],
+    pecho:[["Pecho",EXERCISE_LIBRARY.Pecho?.[0]?.name]],
+    espalda:[["Espalda",EXERCISE_LIBRARY.Espalda?.[0]?.name]],
+    "pierna-anterior":[["Pierna anterior",EXERCISE_LIBRARY["Pierna anterior"]?.[0]?.name]],
+    "pierna-posterior":[["Pierna posterior/glúteo",EXERCISE_LIBRARY["Pierna posterior/glúteo"]?.[0]?.name]],
+    "pierna-completa":[
+      ["Pierna anterior",EXERCISE_LIBRARY["Pierna anterior"]?.[0]?.name],
+      ["Pierna posterior/glúteo",EXERCISE_LIBRARY["Pierna posterior/glúteo"]?.[0]?.name]
+    ],
+    brazos:[
+      ["Bíceps",EXERCISE_LIBRARY.Bíceps?.[0]?.name],
+      ["Tríceps",EXERCISE_LIBRARY.Tríceps?.[0]?.name]
+    ]
   };
   if(focusAdds[focus]){
-    const [g,n]=focusAdds[focus],item=(EXERCISE_LIBRARY[g]||[]).find(x=>x.name===n)||EXERCISE_LIBRARY[g]?.[0];
-    if(item){
-      const ex=makeExerciseFromLibrary(item);
-      if(isExerciseCompatible(ex,profile))items.push(ex);
-    }
-  }
-  if(focus==="brazos"){
-    [EXERCISE_LIBRARY.Bíceps?.[0],EXERCISE_LIBRARY.Tríceps?.[0]].forEach(item=>{
+    focusAdds[focus].forEach(([g,n])=>{
+      const item=(EXERCISE_LIBRARY[g]||[]).find(x=>x.name===n)||EXERCISE_LIBRARY[g]?.[0];
       if(item){
         const ex=makeExerciseFromLibrary(item);
-        if(isExerciseCompatible(ex,profile))items.push(ex);
+        if(isExerciseCompatible(ex,profile))priorityItems.push(ex);
       }
     });
   }
+  const items=[...priorityItems,...baseItems];
+  const painZone=String(profile?.painZone||"Ninguna");
+  const shouldSubstitute=painZone!=="Ninguna"&&Number(profile?.painLevel||0)>=4;
+  const adjusted=[];
+  const usedNames=new Set();
+  for(const ex of items){
+    if(usedNames.has(ex.group+"::"+ex.name))continue;
+    let chosen=ex;
+    if(shouldSubstitute&&exerciseRestrictionNote(ex,profile)){
+      const origName=ex.name;
+      const candidate=(EXERCISE_LIBRARY[ex.group]||[]).find(alt=>{
+        if(alt.name===origName||usedNames.has(alt.group+"::"+alt.name))return false;
+        return isExerciseCompatible(alt,profile)&&!exerciseRestrictionNote(alt,profile);
+      });
+      if(candidate){
+        chosen=makeExerciseFromLibrary(candidate);
+        chosen.substitutedFrom=origName;
+        chosen.restrictionNote=`Sustituido desde "${origName}" por molestia en ${painZone} (${profile.painLevel}/10).`;
+      }
+    }
+    usedNames.add(chosen.group+"::"+chosen.name);
+    adjusted.push(chosen);
+  }
   const maxByTime={"30 min":4,"45-60 min":6,"60-75 min":7,"75-90 min":8},maxExercises=maxByTime[profile.time]||8;
-  const unique=items.filter((e,i,a)=>a.findIndex(x=>x.name===e.name&&x.group===e.group)===i).slice(0,maxExercises);
+  const unique=adjusted.slice(0,maxExercises);
   return unique.map(e=>{
     const currentGoal=context.goal||state.planMeta.goal||"Salud general";
     hydrateExercise(e,{goal:currentGoal,level,weekIndex});
@@ -577,7 +799,7 @@ function exercisesFor(type,level,focus,context={}){
     e.planLevel=level;
     e.variantBlock=Math.floor(weekIndex/2)+1;
     e.sourceVariant=sourceType;
-    e.restrictionNote=exerciseRestrictionNote(e,profile);
+    e.restrictionNote=e.restrictionNote||exerciseRestrictionNote(e,profile);
     if(level==="Principiante")e.recommendation=(e.recommendation||"")+" Parte con esfuerzo conservador y prioriza técnica.";
     return e;
   });
@@ -631,22 +853,21 @@ function applyExerciseOrder(plan,goal){
 }
 function trainingEngine(days,level,goal,focus,profile,weekIndex,distribution){
   const phase=periodizationForWeek(goal,weekIndex),split=splitFor(days,focus,goal,distribution);
+  const distMeta=getDistribution(days,distribution);
   let plan=split.map(type=>({title:type,exercises:exercisesFor(type,level,focus,{goal,level,weekIndex,profile})}));
-  plan=distributeWeeklySets(plan,goal);
+  plan=distributeWeeklySets(plan,goal,level,phase.volumeFactor<1?phase.volumeFactor:1);
   plan=applyConditionalVolumeProgression(plan,goal,weekIndex,weekIndex-1);
   plan=applyExerciseOrder(plan,goal);
   plan.forEach(day=>(day.exercises||[]).forEach(e=>{
     e.weekRole=phase.phase;e.phase=phase.phase;e.weekIndex=weekIndex;e.planGoal=goal;e.planLevel=level;
     e.periodizationNote=phase.phase;
-    const phaseRefs=["acsm2026","periodization2022","autoregulation2022","volumeModel2024"];
-    if(phase.volumeProgression)phaseRefs.push("setProgression2025","volumeProgression2025");
-    if(goal==="Ganar fuerza general")phaseRefs.push("order2021","load2021");
-    e.evidenceRefs=Array.from(new Set([...(e.evidenceRefs||[]),...phaseRefs]));
     if(!e.progression)e.progression=performanceSignal(e,weekIndex-1);
+    applyLoadToExercise(e,e.loadLevel,{goal,level,weekIndex});
     e.loadGuide=e.progression.confidence==="baja"
       ?"Usa el RIR objetivo y registra la ejecución; la siguiente progresión depende de tus datos."
       :e.progression.action;
-    applyLoadToExercise(e,e.loadLevel,{goal,level,weekIndex});
+    e.evidenceTrace=buildExerciseEvidenceTrace(e,goal,phase,{distributionLabel:distMeta.label,risk:profile?.risk});
+    e.evidenceRefs=Array.from(new Set(e.evidenceTrace.flatMap(t=>t.fuentes)));
   }));
   const effective=calculateEffectiveWeeklySets(plan);
   plan.forEach(day=>(day.exercises||[]).forEach(e=>e.effectiveWeeklyDose=Number((effective.effective[e.group]||0).toFixed(1))));
@@ -661,8 +882,10 @@ function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule){
   const schedule=normalizedSchedule.length===n?normalizedSchedule:defaultWeekdaySchedule(n);
   if(state.sessions.length&&!confirm("Ya existen sesiones registradas. La regeneración cambiará la planificación actual, pero conservará el historial. ¿Continuar?"))return false;
   const profile={...state.profile,days:String(n),level,goal,focus,distribution:selected.value,weekdaySchedule:schedule};
+  const concurrentCardio=concurrentCardioPlan(goal,schedule,level,profile);
   const nextPlanMeta={
     days:n,level,goal,focus,distribution:selected.value,distributionLabel:selected.label,weekdaySchedule:schedule,generated:true,
+    concurrentCardio,
     engine:"Evidence Training Engine 2026",evidenceVersion:EVIDENCE_VERSION,programLengthWeeks:6,
     evidenceModel:{
       directSetFactor:1,indirectSetFactor:INDIRECT_SET_FACTOR,
@@ -839,7 +1062,7 @@ function go(view){
   $("#weekSelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#daySelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#addWeekBtn")?.classList.toggle("context-hidden",!(showPlannerSelectors&&!state.planMeta?.generated));
-  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],ajustes:["Ajustes","Gestión local de la app."]};
+  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 18 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
   $("#pageTitle").textContent=titles[view]?.[0]||"Prime OS"; $("#pageSubtitle").textContent=titles[view]?.[1]||""; $("#sidebar")?.classList.remove("open"); document.body.classList.remove("mobile-menu-open"); renderAll();
 }
 function bindLaunch(){const l=$("#launchScreen"),b=$("#launchBtn"); if(sessionStorage.getItem("prime_os_public_launch_seen")==="1")l?.classList.add("hidden");else document.body.classList.add("launch-active"); b?.addEventListener("click",()=>{sessionStorage.setItem("prime_os_public_launch_seen","1");l.classList.add("hidden");document.body.classList.remove("launch-active");});}
@@ -851,7 +1074,7 @@ function bindNav(){
 }
 function getSelectedChecks(id){return Array.from(document.querySelectorAll(`#${id} input:checked`)).map(x=>x.value);}
 function setChecks(id,arr){document.querySelectorAll(`#${id} input`).forEach(input=>input.checked=(arr||[]).includes(input.value));}
-function collectProfile(){state.profile={name:$("#clientName").value.trim(),age:$("#clientAge").value,height:$("#clientHeight").value.trim(),weight:$("#clientWeight").value.trim(),email:$("#clientEmail").value.trim(),phone:$("#clientPhone").value.trim(),goal:$("#clientGoal").value,level:$("#clientLevel").value,days:$("#clientDays").value,time:$("#clientTime").value,place:$("#clientPlace").value,focus:$("#clientFocus").value,health:getSelectedChecks("healthChecks"),alarms:getSelectedChecks("alarmChecks"),painLevel:Number($("#painLevel").value||0),painZone:$("#painZone").value,avoid:$("#avoidExercises").value.trim(),medicalHistory:$("#medicalHistory")?.value.trim()||"",injuryHistory:$("#injuryHistory")?.value.trim()||"",notes:$("#clientNotes").value.trim(),risk:"Sin evaluar"}; state.profile.risk=evaluateRisk(state.profile).level; saveState();}
+function collectProfile(){state.profile={...state.profile,name:$("#clientName").value.trim(),age:$("#clientAge").value,height:$("#clientHeight").value.trim(),weight:$("#clientWeight").value.trim(),email:$("#clientEmail").value.trim(),phone:$("#clientPhone").value.trim(),goal:$("#clientGoal").value,level:$("#clientLevel").value,days:$("#clientDays").value,time:$("#clientTime").value,place:$("#clientPlace").value,focus:$("#clientFocus").value,health:getSelectedChecks("healthChecks"),alarms:getSelectedChecks("alarmChecks"),painLevel:Number($("#painLevel").value||0),painZone:$("#painZone").value,avoid:$("#avoidExercises").value.trim(),medicalHistory:$("#medicalHistory")?.value.trim()||"",injuryHistory:$("#injuryHistory")?.value.trim()||"",notes:$("#clientNotes").value.trim(),risk:"Sin evaluar"}; state.profile.risk=evaluateRisk(state.profile).level; saveState();}
 function fillProfile(){const p=state.profile; $("#clientName").value=p.name||"";$("#clientAge").value=p.age||"";$("#clientHeight").value=p.height||"";$("#clientWeight").value=p.weight||"";$("#clientEmail").value=p.email||"";$("#clientPhone").value=p.phone||"";$("#clientGoal").value=p.goal||"Salud general";$("#clientLevel").value=p.level||"Principiante";$("#clientDays").value=p.days||"3";$("#clientTime").value=p.time||"45-60 min";$("#clientPlace").value=p.place||"Gimnasio";$("#clientFocus").value=p.focus||"general";setChecks("healthChecks",p.health||[]);setChecks("alarmChecks",p.alarms||[]);$("#painLevel").value=p.painLevel||0;$("#painZone").value=p.painZone||"Ninguna";$("#avoidExercises").value=p.avoid||"";if($("#medicalHistory"))$("#medicalHistory").value=p.medicalHistory||"";if($("#injuryHistory"))$("#injuryHistory").value=p.injuryHistory||"";$("#clientNotes").value=p.notes||"";renderScreening();}
 function validateProfile(){collectProfile();const p=state.profile,errors=[]; if(!p.name)errors.push("Nombre"); if(!p.age)errors.push("Edad"); if(!p.weight)errors.push("Peso actual"); if(!p.goal)errors.push("Objetivo principal"); if(!p.level)errors.push("Nivel"); if(!p.days)errors.push("Días disponibles"); if(!p.health?.length)errors.push("Salud y antecedentes"); if(!p.alarms?.length)errors.push("Síntomas de alarma"); return errors;}
 function evaluateRisk(p){
@@ -873,15 +1096,19 @@ function renderDistributionOptions(){
 function renderGeneratorWeekdayOptions(){
  const days=Number($("#generatorDays")?.value||3);
  const box=$("#generatorWeekdayChoices");if(!box)return;
- const stored=Array.isArray(state.ui?.generator?.weekdaySchedule)?state.ui.generator.weekdaySchedule:[];
- const schedule=stored.length?Array.from(new Set(stored.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7))).sort((a,b)=>a-b):defaultWeekdaySchedule(days);
+ const hasStored=Array.isArray(state.ui?.generator?.weekdaySchedule);
+ const schedule=hasStored
+   ?Array.from(new Set(state.ui.generator.weekdaySchedule.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7))).sort((a,b)=>a-b)
+   :defaultWeekdaySchedule(days);
  box.innerHTML=WEEKDAYS_ES.map((name,i)=>`<label class="weekday-choice ${schedule.includes(i)?"selected":""}"><input type="checkbox" data-generator-weekday="${i}" ${schedule.includes(i)?"checked":""}><span>${name}</span></label>`).join("");
 }
 function renderSplitPreview(){
  const days=Number($("#generatorDays")?.value||3),focus=$("#generatorFocus")?.value||"general",goal=$("#generatorGoal")?.value||"Ganar masa muscular",distribution=$("#generatorDistribution")?.value||defaultDistributionForDays(days),opt=getDistribution(days,distribution),box=$("#splitPreview");
  if(!box)return;
- const stored=Array.isArray(state.ui?.generator?.weekdaySchedule)?state.ui.generator.weekdaySchedule:[];
- const schedule=stored.length?Array.from(new Set(stored.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7))).sort((a,b)=>a-b):defaultWeekdaySchedule(days);
+ const hasStored=Array.isArray(state.ui?.generator?.weekdaySchedule);
+ const schedule=hasStored
+   ?Array.from(new Set(state.ui.generator.weekdaySchedule.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<7))).sort((a,b)=>a-b)
+   :defaultWeekdaySchedule(days);
  const profile={...state.profile,days:String(days),level:$("#generatorLevel")?.value||state.profile.level||"Intermedio",goal,focus,distribution:opt.value,weekdaySchedule:schedule};
  let preview=[];
  const complete=schedule.length===days;
@@ -889,13 +1116,20 @@ function renderSplitPreview(){
    try{preview=trainingEngine(days,profile.level,goal,focus,profile,0,opt.value)||[];}
    catch(err){console.error("Prime OS: preview engine error",err);}
  }
+ const cardioPlan=complete?concurrentCardioPlan(goal,schedule,profile.level,profile):null;
+ const allUniqueRefs=Array.from(new Set([
+   ...preview.flatMap(day=>(day.exercises||[]).flatMap(e=>Array.isArray(e.evidenceRefs)?e.evidenceRefs:[])),
+   ...(cardioPlan?.evidenceRefs||[])
+ ]));
  const top=`<div class="decision ${complete?"green":"yellow"}"><strong>Propuesta de Semana 1</strong><br><span class="small-muted">${escapeHtml(opt.label)} · ${escapeHtml(opt.basis)}</span><br><span class="small-muted">${complete?"Días elegidos: "+schedule.map(i=>WEEKDAYS_ES[i]).join(" · "):"Selecciona exactamente "+days+" días de entrenamiento."}</span><br><span class="small-muted">La vista previa usa el mismo motor que materializa las 6 semanas y muestra la prescripción de la primera semana.</span></div>`;
  const body=complete?preview.map((day,i)=>{
    const weekday=WEEKDAYS_ES[schedule[i]]||`Sesión ${i+1}`;
-   const exercises=(day.exercises||[]).map(e=>`<div class="preview-exercise"><strong>${escapeHtml(e.name)}</strong><span>${e.sets} series · ${escapeHtml(e.reps)} reps · RIR ${escapeHtml(e.targetRir||"—")} · descanso ${escapeHtml(e.rest)}</span><small>Fuentes: ${escapeHtml((e.evidenceRefs||[]).map(k=>EVIDENCE_KEYS[k]||k).join(", "))}</small></div>`).join("");
+   const exercises=(day.exercises||[]).map(e=>`<div class="preview-exercise"><strong>${escapeHtml(e.name)}</strong><span>${e.sets} series · ${escapeHtml(e.reps)} reps · RIR ${escapeHtml(e.targetRir||"—")} · descanso ${escapeHtml(e.rest)}</span>${e.restrictionNote?`<small class="preview-restriction">${escapeHtml(e.restrictionNote)}</small>`:""}</div>`).join("");
    return `<div class="split-day"><h4>${escapeHtml(weekday)} · ${escapeHtml(day.title||`Sesión ${i+1}`)}</h4><p>${summaryForSplit(day.title||"")}</p>${exercises||`<div class="warning"><strong>Sin ejercicios compatibles en la vista previa.</strong></div>`}</div>`;
  }).join(""):`<div class="decision"><strong>La generación está bloqueada hasta seleccionar exactamente ${days} días.</strong></div>`;
- box.innerHTML=top+body+`<div class="decision"><strong>Bloque de 6 semanas:</strong> Semana 1 Base · Semana 2 Progresión · Semana 3 Progresión de dosis · Semana 4 Intensificación · Semana 5 Consolidación · Semana 6 Reducción de fatiga.</div>`;
+ const cardioBlock=cardioPlan?`<div class="preview-cardio-card"><h4>Cardio concurrente sugerido (${escapeHtml(cardioPlan.goal)})</h4><div class="preview-cardio-grid"><div><strong>Modalidad</strong><span>${escapeHtml(cardioPlan.modality)}</span></div><div><strong>Volumen</strong><span>${cardioPlan.sessionsPerWeek} sesiones/sem · ${escapeHtml(cardioPlan.durationMin)}</span></div><div><strong>Intensidad</strong><span>${escapeHtml(cardioPlan.intensity)}</span></div><div><strong>Días recomendados</strong><span>${cardioPlan.recommendedDays.length?escapeHtml(cardioPlan.recommendedDays.join(" · ")):"Separado ≥6 h de fuerza"}</span></div></div><p class="small-muted">${escapeHtml(cardioPlan.separationRule)}</p><div class="preview-cardio-chips">${window.PrimeEvidenceUI?window.PrimeEvidenceUI.renderChips(cardioPlan.evidenceRefs):escapeHtml(evidenceRefText(cardioPlan.evidenceRefs))}</div></div>`:"";
+ const evidenceFooter=(complete&&allUniqueRefs.length)?`<details class="preview-evidence-details"><summary>Evidencia aplicada en esta rutina (${allUniqueRefs.length} fuentes) — pulsar para ver fichas</summary><div class="preview-evidence-body">${window.PrimeEvidenceUI ? window.PrimeEvidenceUI.renderChips(allUniqueRefs) : escapeHtml(allUniqueRefs.map(k=>EVIDENCE_KEYS[k]||k).join(", "))}</div></details>`:"";
+ box.innerHTML=top+body+cardioBlock+evidenceFooter+`<div class="decision"><strong>Bloque de 6 semanas:</strong> Semana 1 Base · Semana 2 Progresión · Semana 3 Progresión de dosis · Semana 4 Intensificación · Semana 5 Consolidación · Semana 6 Reducción de fatiga.</div>`;
 }
 function renderSelectors(){
   ensureGeneratedRoutineIntegrity();
@@ -920,8 +1154,102 @@ function renderEvidenceSettings(){
 }
 function renderHome(){ const hasRoutine=Object.values(state.routine||{}).some(week=>Object.values(week||{}).some(day=>(day?.exercises||[]).length>0)); const imported=!state.planMeta.generated&&hasRoutine; const days=Number(state.planMeta?.days||state.profile?.days||0); $("#homePlanTitle").textContent=state.planMeta.generated?`${state.planMeta.goal} · ${state.planMeta.days} días`:imported?`Rutina cargada · ${days||"—"} días`:"Sin rutina generada"; $("#homeDays").textContent=(state.planMeta.generated||imported)?(days||"—"):"—"; $("#homeLevel").textContent=state.planMeta.generated?state.planMeta.level:imported?"Cargada":"—"; $("#homeGoal").textContent=state.planMeta.generated?state.planMeta.goal:imported?"Rutina importada":"—"; $("#homeRisk").textContent=state.profile.risk||"Sin evaluar";}
 function exerciseOptions(group, selected){return (EXERCISE_LIBRARY[group]||EXERCISE_LIBRARY.General).map(e=>`<option value="${escapeHtml(e.name)}" ${e.name===selected?"selected":""}>${escapeHtml(e.name)}</option>`).join("");}
+function registerCard(e,idx){
+  const phaseLabel=e.periodizationNote||e.phase||"";
+  const setsCount=Math.max(1,Number(e.sets)||1);
+  return `<div class="exercise-row" data-mode="register" data-index="${idx}">
+    <div class="reg-card-head">
+      <div class="reg-card-title">
+        <h4>${idx+1}. ${escapeHtml(e.name)}</h4>
+      </div>
+      <div class="reg-card-pills">
+        <span class="pill reg-pill-group">${escapeHtml(e.group)}</span>
+        ${phaseLabel?`<span class="pill reg-pill-phase">${escapeHtml(phaseLabel)}</span>`:""}
+      </div>
+    </div>
+    <div class="reg-meta-grid">
+      <div class="reg-meta-cell"><span>Series / Reps</span><strong>${setsCount} series · ${escapeHtml(e.reps)}</strong></div>
+      <div class="reg-meta-cell"><span>RIR objetivo</span><strong>${escapeHtml(e.targetRir||"—")}</strong></div>
+      <div class="reg-meta-cell"><span>Descanso</span><strong>${escapeHtml(e.rest)}</strong></div>
+      <div class="reg-meta-cell"><span>Intensidad</span><strong>${escapeHtml(e.loadLevel||"Moderado")}</strong></div>
+      <div class="reg-meta-cell"><span>Aparato</span><strong>${escapeHtml(e.equipment)}</strong></div>
+      <div class="reg-meta-cell"><span>Objetivo</span><strong>${escapeHtml(e.objective)}</strong></div>
+    </div>
+    <div class="reg-quick-tools">
+      <button type="button" class="ghost reg-rec-toggle" aria-expanded="false">Recomendaciones</button>
+      <button type="button" class="ghost reg-edit-toggle" aria-expanded="false">Cambiar / editar</button>
+    </div>
+    <div class="reg-rec-panel">
+      <div class="reg-rec-item"><strong>Cómo hacerlo</strong><span>${escapeHtml(e.how)}</span></div>
+      <div class="reg-rec-item"><strong>Recomendación</strong><span>${escapeHtml(e.recommendation)}</span></div>
+      <div class="reg-rec-item"><strong>Guía de intensidad</strong><span>${escapeHtml(e.loadGuide||"Punto de partida adaptable al objetivo y RIR.")}</span></div>
+      ${e.restrictionNote?`<div class="reg-rec-item reg-rec-warn"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
+    </div>
+    <div class="reg-edit-panel">
+      <div class="library-grid three">
+        <label>Grupo muscular
+          <select data-lib-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
+        </label>
+        <label>Ejercicio
+          <select data-lib-field="name">${exerciseOptions(e.group,e.name)}</select>
+        </label>
+        <label>Intensidad / peso
+          <select data-lib-field="loadLevel">
+            <option ${e.loadLevel==="Bajo"?"selected":""}>Bajo</option>
+            <option ${e.loadLevel==="Moderado"?"selected":""}>Moderado</option>
+            <option ${e.loadLevel==="Alto"?"selected":""}>Alto</option>
+          </select>
+        </label>
+      </div>
+      <button class="ghost manual-toggle" type="button">Editar detalles manualmente</button>
+      <div class="manual-fields">
+        <div class="field-labels"><span>Ejercicio</span><span>Grupo</span><span>Series</span><span>Reps</span><span>Descanso</span></div>
+        <div class="exercise-edit">
+          <input data-field="name" value="${escapeHtml(e.name)}" placeholder="Ejercicio">
+          <select data-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
+          <input data-field="sets" type="number" min="1" value="${e.sets}">
+          <input data-field="reps" value="${escapeHtml(e.reps)}" placeholder="Reps">
+          <input data-field="rest" value="${escapeHtml(e.rest)}" placeholder="Descanso">
+        </div>
+        <textarea data-field="equipment" placeholder="Aparato recomendado">${escapeHtml(e.equipment)}</textarea>
+        <textarea data-field="objective" placeholder="Objetivo">${escapeHtml(e.objective)}</textarea>
+        <textarea data-field="how" placeholder="Cómo hacerlo">${escapeHtml(e.how)}</textarea>
+        <textarea data-field="recommendation" placeholder="Recomendación">${escapeHtml(e.recommendation)}</textarea>
+        <textarea data-field="note" placeholder="Nota extra">${escapeHtml(e.note||"")}</textarea>
+      </div>
+    </div>
+    <div class="reg-sets-wrap">
+      <div class="reg-sets-head" aria-hidden="true">
+        <span>Serie</span>
+        <span>Peso (kg)</span>
+        <span>Reps</span>
+        <span>RIR</span>
+        <span>Dolor 0-10</span>
+        <span>Hecha</span>
+        <span></span>
+      </div>
+      <div class="register-sets">${Array.from({length:setsCount},(_,s)=>`<div class="set-line" data-set-index="${s}">
+        <span class="reg-set-label"><strong class="reg-set-num">Serie ${s+1}</strong><small>Objetivo: ${escapeHtml(e.reps)} · RIR ${escapeHtml(e.targetRir||"—")}</small></span>
+        <input data-set="${s}" data-field="weight" inputmode="decimal" placeholder="Peso (kg)" aria-label="Peso (kg) serie ${s+1}">
+        <input data-set="${s}" data-field="repsDone" inputmode="numeric" placeholder="Reps" aria-label="Reps serie ${s+1}">
+        <input data-set="${s}" data-field="rir" inputmode="numeric" placeholder="RIR" aria-label="RIR serie ${s+1}">
+        <input data-set="${s}" data-field="pain" inputmode="numeric" placeholder="Dolor 0-10" aria-label="Dolor 0-10 serie ${s+1}">
+        <label class="reg-done-check"><input data-set="${s}" data-field="done" type="checkbox"><span>Hecha</span></label>
+        <button type="button" class="ghost set-remove" data-set-index="${s}" title="Quitar serie" aria-label="Quitar serie">×</button>
+      </div>`).join("")}</div>
+    </div>
+    <div class="reg-footer">
+      <textarea data-field="sessionNotes" class="reg-notes" rows="2" placeholder="Observaciones del ejercicio"></textarea>
+      <div class="reg-footer-actions">
+        <button type="button" class="ghost set-add">+ Añadir serie</button>
+        <button type="button" class="danger remove-register-exercise">Quitar ejercicio</button>
+      </div>
+    </div>
+  </div>`;
+}
 function libraryCard(e,idx,mode="routine"){
   hydrateExercise(e);
+  if(mode==="register") return registerCard(e,idx);
   return `<div class="exercise-row" data-index="${idx}">
     <h4>${idx+1}. ${escapeHtml(e.name)}</h4>
     <div class="exercise-meta"><span class="pill">${escapeHtml(e.group)}</span><span class="pill">Propuesto: ${e.sets} series</span><span class="pill">${escapeHtml(e.reps)}</span><span class="pill">${escapeHtml(e.rest)}</span><span class="pill">RIR objetivo: ${escapeHtml(e.targetRir||"—")}</span></div>
@@ -946,7 +1274,7 @@ function libraryCard(e,idx,mode="routine"){
         <div class="library-info-row"><strong>Aparato</strong><span>${escapeHtml(e.equipment)}</span></div>
         <div class="library-info-row"><strong>Objetivo</strong><span>${escapeHtml(e.objective)}</span></div>
         <div class="library-info-row"><strong>Series / reps</strong><span>${e.sets} series · ${escapeHtml(e.reps)} · descanso ${escapeHtml(e.rest)}</span></div>
-        <div class="library-info-row"><strong>RIR objetivo</strong><span>${escapeHtml(e.targetRir||"—")}</span></div><div class="library-info-row"><strong>Intensidad</strong><span>${escapeHtml(e.loadGuide || "Punto de partida adaptable al objetivo y RIR.")}</span></div><div class="library-info-row"><strong>Fundamento del motor</strong><span>${escapeHtml(e.trainingRationale||"Prescripción adaptable según objetivo, carga y contexto.")}</span></div><div class="library-info-row"><strong>Fuentes aplicadas</strong><span>${escapeHtml(evidenceRefText(e.evidenceRefs||[]))}</span></div>${e.restrictionNote?`<div class="library-info-row"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
+        <div class="library-info-row"><strong>RIR objetivo</strong><span>${escapeHtml(e.targetRir||"—")}</span></div><div class="library-info-row"><strong>Intensidad</strong><span>${escapeHtml(e.loadGuide || "Punto de partida adaptable al objetivo y RIR.")}</span></div>${e.marginalDoseNote?`<div class="library-info-row"><strong>Curva de dosis</strong><span>${escapeHtml(e.marginalDoseNote)}</span></div>`:""}<div class="library-info-row"><strong>Fundamento del motor</strong><span>${escapeHtml(e.trainingRationale||"Prescripción adaptable según objetivo, carga y contexto.")}</span></div><div class="library-info-row"><strong>Fuentes aplicadas</strong><span>${window.PrimeEvidenceUI ? window.PrimeEvidenceUI.renderChips(e.evidenceRefs||[]) : escapeHtml(evidenceRefText(e.evidenceRefs||[]))}</span></div>${Array.isArray(e.evidenceTrace)&&e.evidenceTrace.length?`<details class="evidence-trace-details"><summary>Trazabilidad parámetro → fuente (${e.evidenceTrace.length})</summary><ul class="evidence-trace-list">${e.evidenceTrace.map(t=>`<li><strong>${escapeHtml(t.param)}</strong> (${escapeHtml(t.value)}) — ${escapeHtml(evidenceRefText(t.fuentes))}: <span class="small-muted">${escapeHtml(t.porQue)}</span></li>`).join("")}</ul></details>`:""}${e.restrictionNote?`<div class="library-info-row"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
         <div class="library-info-row"><strong>Cómo hacerlo</strong><span>${escapeHtml(e.how)}</span></div>
         <div class="library-info-row"><strong>Recomendación</strong><span>${escapeHtml(e.recommendation)}</span></div>
       </div>
@@ -1033,28 +1361,83 @@ function attachLibraryEvents(container, mode="routine"){
 
   container.querySelectorAll(".manual-toggle").forEach(btn=>btn.addEventListener("click",()=>btn.nextElementSibling.classList.toggle("open")));
   if(mode==="register"){
+    const renumberSetLines=(row)=>{
+      row.querySelectorAll(".set-line").forEach((line,i)=>{
+        line.dataset.setIndex=String(i);
+        line.querySelectorAll("[data-set]").forEach(el=>el.dataset.set=String(i));
+        const num=line.querySelector(".reg-set-num");
+        if(num){
+          num.textContent=`Serie ${i+1}`;
+        }else{
+          const label=line.querySelector("span");
+          if(label){
+            const textNode=Array.from(label.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
+            if(textNode) textNode.nodeValue=`Serie ${i+1}`;
+            else label.insertBefore(document.createTextNode(`Serie ${i+1}`),label.firstChild);
+          }
+        }
+        const rm=line.querySelector(".set-remove");
+        if(rm) rm.dataset.setIndex=String(i);
+      });
+    };
+
+    container.querySelectorAll(".reg-rec-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+      const panel=btn.closest(".exercise-row")?.querySelector(".reg-rec-panel");
+      if(!panel) return;
+      const open=panel.classList.toggle("open");
+      btn.classList.toggle("active",open);
+      btn.setAttribute("aria-expanded",String(open));
+    }));
+
+    container.querySelectorAll(".reg-edit-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+      const panel=btn.closest(".exercise-row")?.querySelector(".reg-edit-panel");
+      if(!panel) return;
+      const open=panel.classList.toggle("open");
+      btn.classList.toggle("active",open);
+      btn.setAttribute("aria-expanded",String(open));
+    }));
+
     container.querySelectorAll(".set-add").forEach(btn=>btn.addEventListener("click",()=>{
       const row=btn.closest(".exercise-row");if(!row)return;
-      const lines=row.querySelectorAll(".set-line"),template=lines[lines.length-1];if(!template)return;
-      const next=lines.length,clone=template.cloneNode(true);clone.dataset.setIndex=String(next);
-      clone.querySelectorAll("[data-set]").forEach(el=>el.dataset.set=String(next));
+      const setsBox=row.querySelector(".register-sets");
+      const lines=row.querySelectorAll(".set-line"),template=lines[lines.length-1];
+      if(!setsBox||!template)return;
+      const clone=template.cloneNode(true);
+      clone.classList.remove("is-done");
       clone.querySelectorAll("input").forEach(el=>{if(el.type==="checkbox")el.checked=false;else el.value="";});
-      const rm=clone.querySelector(".set-remove");if(rm)rm.dataset.setIndex=String(next);
-      row.querySelector(".register-sets")?.appendChild(clone);collectRegisterDraft();
-    }));
-    container.querySelectorAll(".set-remove").forEach(btn=>btn.addEventListener("click",()=>{
-      const row=btn.closest(".exercise-row");if(!row)return;
-      const lines=row.querySelectorAll(".set-line");if(lines.length<=1){alert("Cada ejercicio debe conservar al menos una serie.");return;}
-      btn.closest(".set-line")?.remove();
-      row.querySelectorAll(".set-line").forEach((line,i)=>{
-        line.dataset.setIndex=String(i);line.querySelectorAll("[data-set]").forEach(el=>el.dataset.set=String(i));
-        const label=line.querySelector("span");if(label)label.textContent=`Serie ${i+1}`;
-        const rm=line.querySelector(".set-remove");if(rm)rm.dataset.setIndex=String(i);
-      });
+      setsBox.appendChild(clone);
+      renumberSetLines(row);
       collectRegisterDraft();
     }));
+
+    container.querySelectorAll(".register-sets").forEach(setsBox=>{
+      setsBox.addEventListener("click",(ev)=>{
+        const btn=ev.target.closest(".set-remove");
+        if(!btn||!setsBox.contains(btn))return;
+        const row=setsBox.closest(".exercise-row");if(!row)return;
+        const lines=row.querySelectorAll(".set-line");
+        if(lines.length<=1){alert("Cada ejercicio debe conservar al menos una serie.");return;}
+        btn.closest(".set-line")?.remove();
+        renumberSetLines(row);
+        collectRegisterDraft();
+      });
+      setsBox.addEventListener("change",(ev)=>{
+        const target=ev.target;
+        if(target?.matches?.('[data-field="done"]')){
+          target.closest(".set-line")?.classList.toggle("is-done",!!target.checked);
+        }
+        collectRegisterDraft();
+      });
+      setsBox.addEventListener("input",(ev)=>{
+        if(ev.target?.matches?.("[data-field]")) collectRegisterDraft();
+      });
+    });
   }
-  container.querySelectorAll("[data-field]").forEach(el=>{el.addEventListener("input",()=>updateManualFields(container, mode));el.addEventListener("change",()=>updateManualFields(container, mode));});
+  container.querySelectorAll("[data-field]").forEach(el=>{
+    if(mode==="register"&&el.closest(".register-sets"))return;
+    el.addEventListener("input",()=>updateManualFields(container, mode));
+    el.addEventListener("change",()=>updateManualFields(container, mode));
+  });
 }
 function updateManualFields(container, mode="routine"){
   if(mode==="register"){
@@ -1118,10 +1501,13 @@ function renderRoutine(){
     return;
   }
   const rows=(day.exercises||[]).map((e,idx)=>libraryCard(e,idx,"routine")).join("");
+  const cardioMeta=state.planMeta?.concurrentCardio;
+  const cardioToday=cardioMeta?.active&&Array.isArray(cardioMeta.recommendedDays)&&cardioMeta.recommendedDays.includes(state.selectedDay);
+  const cardioBanner=cardioMeta?.active?`<div class="preview-cardio-card ${cardioToday?"is-today":""}"><h4>${cardioToday?"Cardio concurrente recomendado hoy":"Cardio concurrente del plan"} (${escapeHtml(cardioMeta.goal)})</h4><p class="small-muted"><strong>${escapeHtml(cardioMeta.modality)}</strong> · ${cardioMeta.sessionsPerWeek} sesiones/sem de ${escapeHtml(cardioMeta.durationMin)} · ${escapeHtml(cardioMeta.intensity)}. Días sugeridos: ${cardioMeta.recommendedDays.length?escapeHtml(cardioMeta.recommendedDays.join(" · ")):"separado ≥6 h de fuerza"}. ${escapeHtml(cardioMeta.separationRule)}</p></div>`:"";
   const header=`<div class="split-day"><h4>${escapeHtml(state.selectedWeek)} · ${escapeHtml(state.selectedDay)} · ${escapeHtml(day.title)}</h4><p class="small-muted">${day.isRestDay?"No hay una sesión planificada para este día. Selecciona un día marcado como Entrenamiento.":"Rutina generada con prescripción de series, reps, RIR, descanso, fase y fuentes aplicadas. Los cambios aquí afectan la planificación, no borran el historial."}</p></div>`;
   const body=day.isRestDay
-    ? `<div class="decision"><strong>${escapeHtml(state.selectedDay)} es un día de descanso en esta planificación.</strong><br><span class="small-muted">La sesión está disponible en el día marcado como Entrenamiento.</span></div>`
-    : `${routineExerciseAdder()}${rows||`<div class="warning card"><strong>Este día no tiene ejercicios.</strong><span>La rutina generada se puede reparar desde el motor.</span></div>`}`;
+    ? `${cardioBanner}<div class="decision"><strong>${escapeHtml(state.selectedDay)} es un día de descanso en esta planificación.</strong><br><span class="small-muted">La sesión está disponible en el día marcado como Entrenamiento.</span></div>`
+    : `${cardioBanner}${routineExerciseAdder()}${rows||`<div class="warning card"><strong>Este día no tiene ejercicios.</strong><span>La rutina generada se puede reparar desde el motor.</span></div>`}`;
   box.innerHTML=header+body;
   if(!day.isRestDay){
     attachRoutineExerciseAdder(box);
@@ -1281,6 +1667,7 @@ function applyDraftToSetLine(setLine, data){
   setVal("rir", set.rir);
   setVal("pain", set.pain);
   setVal("done", set.done);
+  setLine.classList.toggle("is-done", !!set.done);
 }
 function updateRegisterDraftButtonText(){
   const btn=$("#updateSessionDraftBtn");
@@ -1349,6 +1736,10 @@ function renderRegister(){
   $$("#registerList .exercise-row").forEach(row=>{
     const source=row.dataset.source||"routine",idx=Number(row.dataset.index),saved=source==="extra"?(draft.extra?.[idx]||null):(draft.routine?.[row.dataset.key]||null);
     if(saved?.sets)row.querySelectorAll(".set-line").forEach((line,i)=>applyDraftToSetLine(line,saved.sets[i]));
+    row.querySelectorAll(".set-line").forEach(line=>{
+      const doneBox=line.querySelector('[data-field="done"]');
+      line.classList.toggle("is-done",!!doneBox?.checked);
+    });
     if(saved?.notes&&row.querySelector('[data-field="sessionNotes"]'))row.querySelector('[data-field="sessionNotes"]').value=saved.notes;
   });
   attachRegisterExerciseAdder(box);
@@ -1374,11 +1765,11 @@ function saveSession(){
   });
   (draft.extra||[]).forEach(item=>{const ex=item.exercise||defaultExercise("Pecho");exercises.push({name:ex.name,group:ex.group,target:`Extra sesión · ${ex.sets} x ${ex.reps}`,notes:item.notes||"",sets:(item.sets||[]).map(s=>({...s})),extra:true,exerciseSnapshot:buildExerciseSnapshot(ex)});});
 
-  const duplicateIndex=state.sessions.findIndex(s=>s.week===r.week&&s.performedDate===r.performedDate);
+  const duplicateIndex=state.sessions.findIndex(s=>s.week===r.week&&s.performedDate===r.performedDate&&(s.sessionKey||s.day)===r.sessionKey);
   const editingIndex=r.editingSessionId?state.sessions.findIndex(s=>s.id===r.editingSessionId):-1;
   if(duplicateIndex>=0&&editingIndex<0){
     const existing=state.sessions[duplicateIndex];
-    const answer=confirm(`Ya existe un registro para ${r.week} el ${r.performedDate}. ¿Abrir ese registro para editarlo?`);
+    const answer=confirm(`Ya existe un registro para ${r.week} (${r.sessionKey}) el ${r.performedDate}. ¿Abrir ese registro para editarlo?`);
     if(answer){openSessionForEdit(existing.id);}
     return;
   }
@@ -1565,10 +1956,10 @@ function exportExcel(){
 }
 function exportAnamnesisWord(){const errors=validateProfile(); if(errors.length){showValidation(errors);return;} const p=state.profile; const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Anamnesis Prime OS</title><style>body{font-family:Arial,sans-serif;line-height:1.5;color:#111}h1{color:#0b5ed7}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px;text-align:left}th{background:#eee}</style></head><body><h1>Anamnesis inicial - Prime OS</h1><p><strong>Fecha:</strong> ${new Date().toLocaleString("es-CL")}</p><table><tr><th>Campo</th><th>Respuesta</th></tr>${[["Nombre",p.name],["Edad",p.age],["Estatura",p.height],["Peso",p.weight],["Correo",p.email],["WhatsApp",p.phone],["Objetivo",p.goal],["Nivel",p.level],["Días disponibles",p.days],["Tiempo por sesión",p.time],["Lugar",p.place],["Énfasis",p.focus],["Salud/antecedentes",(p.health||[]).join(", ")],["Síntomas de alarma",(p.alarms||[]).join(", ")],["Dolor actual",p.painLevel],["Zona de molestia",p.painZone],["Antecedentes médicos",p.medicalHistory],["Lesiones o molestias anteriores",p.injuryHistory],["Ejercicios a evitar",p.avoid],["Notas",p.notes],["Resultado orientativo",p.risk]].map(([a,b])=>`<tr><td>${escapeHtml(a)}</td><td>${escapeHtml(b)}</td></tr>`).join("")}</table><p><em>Este documento no reemplaza evaluación médica, kinesiológica ni nutricional.</em></p></body></html>`; const blob=new Blob(["\ufeff",html],{type:"application/msword"}),a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`Anamnesis_Prime_OS_${(p.name||"cliente").replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g,"_")}.doc`; a.click(); URL.revokeObjectURL(a.href);}
 function importFile(file){const status=$("#importStatus"),ext=file.name.split(".").pop().toLowerCase(),reader=new FileReader();reader.onload=e=>{try{
- if(ext==="json"){const data=JSON.parse(e.target.result),err=validateBackup(data);if(err){status.textContent=err;return;}state=normalizeImportedState(deepMerge(defaultState(),data));saveState();status.textContent="Respaldo JSON restaurado correctamente.";renderAll();}
+ if(ext==="json"){const data=JSON.parse(e.target.result),err=validateBackup(data);if(err){status.textContent=err;return;}state=normalizeStateShape(normalizeImportedState(deepMerge(defaultState(),data)));saveState();status.textContent="Respaldo JSON restaurado correctamente.";renderAll();}
  else if(ext==="csv"){importCSV(e.target.result);status.textContent="CSV importado como rutina personalizada.";renderAll();}
  else if(["xlsx","xls"].includes(ext)){const wb=XLSX.read(e.target.result,{type:"array"});importWorkbook(wb);status.textContent="Excel importado correctamente. Se procesaron las hojas disponibles.";renderAll();}
- }catch(err){status.textContent="Error al importar: "+err.message;}};if(["xlsx","xls"].includes(ext))reader.readAsArrayBuffer(file);else reader.readAsText(file);}
+ }catch(err){status.textContent="Error al importar: "+err.message;}finally{const inp=$("#importInput");if(inp)inp.value="";}};if(["xlsx","xls"].includes(ext))reader.readAsArrayBuffer(file);else reader.readAsText(file);}
 function importWorkbook(wb){
  const names=wb.SheetNames||[];
  const routineSheet=names.includes("Rutina")?"Rutina":names[0];
@@ -1643,7 +2034,7 @@ function bindControls(){
     const selected=$$("#generatorWeekdayChoices [data-generator-weekday]:checked").map(x=>Number(x.dataset.generatorWeekday));
     if(selected.length>days){
       input.checked=false;
-      input.closest(".weekday-choice")?.classList.toggle("selected",true);
+      input.closest(".weekday-choice")?.classList.toggle("selected",false);
       return;
     }
     state.ui=state.ui||{};state.ui.generator=state.ui.generator||{};
@@ -1687,7 +2078,7 @@ function bindControls(){
   });
   $("#goPersonalBtn").addEventListener("click",()=>go("personalizado")); $("#addExerciseBtn").addEventListener("click",()=>addExercise(false)); $("#updateSessionDraftBtn")?.addEventListener("click",()=>{collectRegisterDraft(); alert("Cambios actualizados en el registro. Puedes cambiar de pestaña sin perderlos."); renderAll();}); $("#saveSessionBtn").addEventListener("click",saveSession);
   $("#clearBtn").addEventListener("click",()=>{if(confirm("¿Borrar todos los datos locales?")){localStorage.removeItem(STORAGE_KEY);state=defaultState();saveState();renderAll();go("inicio");}});
-  $("#resetDemoBtn").addEventListener("click",()=>{state=defaultState();saveState();renderAll();go("inicio");});
+  $("#resetDemoBtn").addEventListener("click",()=>{if(!confirm("¿Restaurar la estructura inicial? Se perderán tu perfil, rutina y sesiones guardadas."))return;state=defaultState();saveState();renderAll();go("inicio");});
   $("#importInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(file)importFile(file);});
   $("#progressScope")?.addEventListener("change",renderProgress);
   $("#registerWeek")?.addEventListener("change",e=>{const r=ensureRegistrationState();r.editingSessionId=null;setRegisterSelection("week",e.target.value);});
@@ -1707,7 +2098,7 @@ function bindControls(){
   });
   $("#registerModality")?.addEventListener("change",e=>{const r=ensureRegistrationState();r.editingSessionId=null;setRegisterSelection("modality",e.target.value);});
   $("#registerSession")?.addEventListener("change",e=>{const r=ensureRegistrationState();r.editingSessionId=null;setRegisterSelection("sessionKey",e.target.value);});
-  $("#historyWeek")?.addEventListener("change",e=>{state.selectedWeek=e.target.value;saveState();renderProgress();});
+  $("#historyWeek")?.addEventListener("change",e=>{state.selectedWeek=e.target.value;saveState();renderSelectors();renderProgress();});
   $("#historyWeekExcelBtn")?.addEventListener("click",()=>exportWeekExcel($("#historyWeek")?.value||state.selectedWeek));
   $("#historyWeekWordBtn")?.addEventListener("click",()=>exportWeekWord($("#historyWeek")?.value||state.selectedWeek));
   $("#backupExportBtn")?.addEventListener("click",exportBackupJson);
@@ -1728,5 +2119,34 @@ function renderAll(){
   renderRegister();
   renderProgress();
   renderEvidenceSettings();
+  if (window.PrimeEvidenceUI && typeof window.PrimeEvidenceUI.renderView === "function") window.PrimeEvidenceUI.renderView();
 }
-document.addEventListener("DOMContentLoaded",()=>{bindLaunch();bindNav();bindControls();renderAll();});
+function initPwaInstall(){
+  if("serviceWorker" in navigator && (location.protocol==="https:" || location.protocol==="http:")){
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  }
+  const btn=$("#installAppBtn");
+  let deferredPrompt=null;
+  window.addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault();
+    deferredPrompt=e;
+    if(btn)btn.hidden=false;
+  });
+  if(btn){
+    btn.addEventListener("click",async ()=>{
+      if(!deferredPrompt)return;
+      const promptEvent=deferredPrompt;
+      deferredPrompt=null;
+      try{
+        await promptEvent.prompt();
+        if(promptEvent.userChoice)await promptEvent.userChoice;
+      }catch(_err){}
+      btn.hidden=true;
+    });
+  }
+  window.addEventListener("appinstalled",()=>{
+    deferredPrompt=null;
+    if(btn)btn.hidden=true;
+  });
+}
+document.addEventListener("DOMContentLoaded",()=>{bindLaunch();bindNav();bindControls();renderAll();initPwaInstall();});
