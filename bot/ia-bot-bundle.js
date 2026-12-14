@@ -1113,15 +1113,15 @@ function createBot({ model, evidencia, bridge = null }) {
   const PREGUNTAS_PASO = {
     objetivo: () => ({
       texto: '¡Vamos a armar tu rutina! Te haré preguntas cortas; puedes tocar una opción, escribir su número o contármelo con tus palabras.<br><br>¿Cuál es tu <strong>objetivo principal</strong>?',
-      sugerencias: ['Ganar masa muscular', 'Ganar fuerza', 'Bajar grasa', 'Recomposición corporal', 'Salud general', 'Volver a entrenar']
+      sugerencias: ['Ganar masa muscular', 'Ganar fuerza', 'Bajar grasa', 'Recomposición corporal', 'Salud general', 'Volver a entrenar', 'No sé, recomiéndame']
     }),
     dias: () => ({
       texto: `Objetivo: <strong>${perfil.objetivo}</strong>. ¿Cuántos <strong>días a la semana</strong> puedes entrenar de forma realista?`,
-      sugerencias: ['2 días', '3 días', '4 días', '5 días', '6 días', '1 día']
+      sugerencias: ['2 días', '3 días', '4 días', '5 días', '6 días', '1 día', 'No sé, recomiéndame']
     }),
     tiempo: () => ({
       texto: `<strong>${perfil.dias} día${perfil.dias > 1 ? 's' : ''}/semana</strong>. ¿Cuánto <strong>tiempo por sesión</strong> tienes? (define cuántos ejercicios caben en cada día)`,
-      sugerencias: ['30 min', '45-60 min', '60-75 min', '75-90 min']
+      sugerencias: ['30 min', '45-60 min', '60-75 min', '75-90 min', 'No sé, recomiéndame']
     }),
     lugar: () => ({
       texto: '¿Dónde vas a entrenar?',
@@ -1133,7 +1133,7 @@ function createBot({ model, evidencia, bridge = null }) {
     }),
     nivel: () => ({
       texto: '¿Cuánta <strong>experiencia</strong> tienes entrenando fuerza de forma constante? (también puedes escribir, por ejemplo, "entreno hace 5 años")',
-      sugerencias: ['Principiante (menos de 1 año)', 'Intermedio (1 a 3 años)', 'Avanzado (más de 3 años)']
+      sugerencias: ['Principiante (menos de 1 año)', 'Intermedio (1 a 3 años)', 'Avanzado (más de 3 años)', 'No sé, recomiéndame']
     }),
     prioridad: () => ({
       texto: '¿Quieres <strong>priorizar</strong> algún grupo muscular? Lo pondré antes en la sesión y con más volumen dentro de lo que permite la evidencia.',
@@ -1796,6 +1796,145 @@ function createBot({ model, evidencia, bridge = null }) {
     return r;
   }
 
+
+  /* ======================================================================================
+   * Capa de comprensión de lenguaje real (construida con conversaciones simuladas de usuarios:
+   * gymrats, principiantes, adultos mayores, lesiones, poblaciones especiales y uso de la app).
+   * Cada regla responde algo concreto; si no aplica, devuelve null y sigue el flujo normal.
+   * ====================================================================================== */
+  const RECOMENDADO_PASO = {
+    objetivo: () => { perfil.objetivo = 'Salud general'; return 'objetivo <strong>Salud general</strong> (fuerza y bienestar; luego lo puedes cambiar)'; },
+    dias: () => { perfil.dias = 3; return '<strong>3 días</strong> por semana (suficiente para progresar y fácil de sostener)'; },
+    tiempo: () => { perfil.minutosSesion = 50; return 'sesiones de <strong>45-60 min</strong>'; },
+    equipo: () => { perfil.equipo = ['Peso corporal']; return 'empezar con <strong>peso corporal</strong> (si consigues mancuernas o bandas, me avisas)'; },
+    nivel: () => { perfil.nivel = 'Principiante'; return 'nivel <strong>Principiante</strong> (prefiero partir conservador y subir)'; },
+    prioridad: () => { perfil.prioridades = []; return 'rutina <strong>equilibrada</strong>, sin prioridad'; }
+  };
+
+  function capaComprension(tNorm, trimmed, entidades, esperando, metaBase) {
+    const r = (intent, texto, sugerencias, extra) => ({ ...metaBase, intent, alerta: false, fuente: '', texto, sugerencias: sugerencias || [], ...(extra || {}) });
+    const enFlujo = perfil.flujoActivo === 'crear_rutina' && perfil.esperandoDato;
+    const corto = tNorm.split(' ').length <= 6;
+
+    // Salir / cancelar el armado de rutina
+    if (/^(?:salir|cancelar|cancela|para|detente|basta|olvidalo|dejalo|dejemoslo|no\s+quiero\s+seguir|no\s+quiero\s+(?:una\s+)?rutina|chao\s+rutina|salir\s+del\s+flujo)$/.test(tNorm)) {
+      perfil.flujoActivo = null; perfil.esperandoDato = null;
+      return { ...metaBase, ...menuPrincipal('Listo, salimos del armado de rutina (guardo lo que me contaste por si quieres retomarlo). ¿En qué te ayudo?'), intent: 'salir' };
+    }
+    // Frustración o insultos: disculpa, salida y contacto humano
+    if (/\b(?:no\s+entiendes\s+nada|no\s+me\s+entiendes|no\s+sirves|inutil|weon|webon|qlo|culiao|conchetu\w*|ctm|wea\s+(?:mala|inutil)|bot\s+(?:malo|tonto|qlo|de\s+mierda)|que\s+bot\s+mas\s+malo|me\s+voy\s+a\s+desinstalar|desinstalar\s+esta|pesimo|horrible\s+bot|me\s+aburri|me\s+tienes\s+chato|estoy\s+chato\s+de\s+ti)\b/.test(tNorm) &&
+        !/\b(?:duele|dolor|pecho|mare)\w*/.test(tNorm)) {
+      return r('frustracion', 'Tienes razón en molestarte, perdón 🙏 No te estoy ayudando como debería. Te doy tres caminos rápidos:<br>• Elegir una opción de abajo (es lo que mejor entiendo).<br>• Escribir tu duda en una frase corta, por ejemplo: <em>"rutina en casa 3 días"</em> o <em>"dónde anoto los kilos"</em>.<br>• Hablar directo con <strong>Martin</strong>, que es una persona real.',
+        [WHATSAPP_ETIQUETA, ...(enFlujo ? ['Seguir con mi rutina'] : []), 'Crear mi rutina paso a paso', 'Dudas de entrenamiento', 'Cómo usar Prime OS']);
+    }
+    // Agradecimiento / cierre (no debe arrancar el armado de rutina)
+    if (/^(?:ya\s+|ok\s+|oka\s+|vale\s+|listo\s+|perfecto\s+|bacan\s+|buena\s+)?(?:gracias|muchas\s+gracias|mil\s+gracias|graciass+|grax|thanks|thank\s+you|se\s+agradece)(?:\s+\w+){0,3}$/.test(tNorm)) {
+      return r('agradecer', '¡De nada! 💪 Aquí estaré cuando me necesites.', enFlujo ? ['Seguir con mi rutina', 'Menú principal'] : ['Menú principal']);
+    }
+    // "No sé, recomiéndame" dentro del armado de rutina
+    if (enFlujo && /^(?:no\s+se|nose|ni\s+idea|no\s+tengo\s+idea|tu\s+dime|dime\s+tu|recomiendame|recomienda\w*|lo\s+que\s+(?:tu\s+)?(?:digas|recomiendes)|da\s+lo\s+mismo|cualquiera|me\s+da\s+igual|no\s+se\s+recomiendame|elige\s+tu|decide\s+tu)$/.test(tNorm)) {
+      const fn = RECOMENDADO_PASO[esperando];
+      if (fn) {
+        const elegido = fn();
+        const sig = continuarFlujoRutina();
+        return { ...metaBase, intent: 'flujo_rutina', ...sig, texto: `Te propongo ${elegido}.<br><br>${sig.texto}` };
+      }
+      if (esperando === 'lugar') return { ...metaBase, intent: 'flujo_rutina', alerta: false, fuente: '', texto: 'Para elegir bien necesito saber una cosa: ¿tienes acceso a un gimnasio? Si no, armamos todo en casa sin problema.', sugerencias: ['Gimnasio', 'Casa', 'Mixto (casa y gimnasio)'] };
+    }
+
+    /* ---- Uso de la app con pasos exactos ---- */
+    const preguntaApp = /\b(?:como|donde|en\s+que\s+parte|se\s+puede|puedo|cual\s+es\s+el\s+boton)\b/.test(tNorm) || /\?$/.test(trimmed.trim());
+    if (/\b(?:registr\w*|anot\w*|apunt\w*|pongo|escrib\w*|guard\w*|llev\w*\s+(?:la\s+)?cuenta)\b.*\b(?:kg|kilos?|peso|pesos|reps?|repeticiones|series|entreno|entrenamiento|sesion|lo\s+que\s+(?:levant\w*|hice))\b|\bdonde\s+anoto\b/.test(tNorm) && !/\bcuant[oa]s?\s+(?:series|reps|repeticiones|kilos|peso)\s+(?:hago|debo|tengo)/.test(tNorm)) {
+      return r('uso_app', 'Para anotar lo que levantas:<br>1. Abre <strong>Registrar</strong> en el menú.<br>2. Elige <strong>semana, día y entrenamiento</strong>.<br>3. En cada serie escribe <strong>peso (kg), repeticiones y RIR</strong>; verás al lado lo recomendado.<br>4. Marca la serie como hecha y pulsa <strong>Guardar sesión</strong>.<br>Tus sesiones quedan en <strong>Progreso</strong>, desde donde puedes exportarlas a Excel o Word.', ['Ir a Registrar', '¿Qué es el RIR?', 'Menú principal']);
+    }
+    if (/\b(?:mover|muevo|cambiar|cambio|pasar|paso|cambiarle|cambiale)\b.*\b(?:dia|dias|lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/.test(tNorm) && (preguntaApp || /\b(?:del|el)\s+(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(?:al|a|para\s+el)\b/.test(tNorm) || /\bdias\s+(?:de\s+(?:entreno|la\s+rutina)|en\s+(?:mi\s+)?rutina)\b/.test(tNorm)) && !/\bcuantos\s+dias\b/.test(tNorm)) {
+      return r('uso_app', 'Para cambiar los días de entrenamiento:<br>1. Abre <strong>Crear rutina</strong>.<br>2. En <strong>Días de entrenamiento</strong> marca los días que te acomodan (por ejemplo martes, jueves y sábado).<br>3. Pulsa <strong>Generar rutina base</strong>.<br>Tu historial de sesiones no se borra. Si prefieres, dime los días y te propongo e inserto la rutina desde aquí.', ['Crear mi rutina paso a paso', 'Ir a Mi rutina', 'Menú principal']);
+    }
+    if (/\b(?:edit\w*|cambi\w*|modific\w*|reemplaz\w*|sac\w*|quit\w*|agreg\w*|anad\w*)\b.*\b(?:ejercicio|series|reps|repeticiones|descanso)\b/.test(tNorm) && /\b(?:app|rutina|mi\s+rutina|prime)\b|\b(?:como|donde)\b/.test(tNorm) && !/\b(?:alternativa|por\s+que\s+(?:otro|ejercicio)|en\s+vez\s+de|reemplazo\s+(?:para|de|del))\b/.test(tNorm)) {
+      return r('uso_app', 'Para editar tu rutina:<br>1. Abre <strong>Mi rutina</strong> y elige la semana y el día.<br>2. En cada ejercicio puedes cambiar el <strong>grupo muscular y el ejercicio</strong> en sus listas, o tocar <strong>Editar detalles manualmente</strong> para ajustar series, repeticiones y descanso.<br>3. Con <strong>+ Añadir ejercicio</strong> sumas uno nuevo.<br>Si solo quieres cambiar un ejercicio en una sesión puntual, hazlo en <strong>Registrar</strong> con <em>Cambiar / editar</em>: no modifica la rutina base.', ['Ir a Mi rutina', '¿Con qué reemplazo un ejercicio?', 'Menú principal']);
+    }
+    if (/\b(?:cambio\s+de\s+(?:celular|telefono|cel|compu\w*|pc|navegador)|otro\s+(?:celular|telefono|cel|computador|compu\w*|pc|navegador)|nuevo\s+(?:celular|telefono)|se\s+(?:me\s+)?(?:borr|perdi|elimin)\w*|perd\w*\s+(?:mis\s+|la\s+|el\s+)?(?:datos|rutina|registros|historial|progreso)|respaldo|backup|copia\s+de\s+seguridad|borre\s+(?:la\s+|el\s+)?(?:cache|historial|datos))\b/.test(tNorm)) {
+      return r('uso_app', 'Tus datos viven <strong>solo en este navegador</strong> (no hay cuenta en la nube). Por eso:<br>• Para no perderlos o pasarlos a otro celular: <strong>Ajustes → Exportar backup JSON</strong>, y en el equipo nuevo <strong>Ajustes → Restaurar backup JSON</strong>.<br>• Si borras los datos del navegador sin backup, no se pueden recuperar.<br>• Si yo te reemplacé la rutina, puedo devolverte la anterior con <em>Deshacer</em>.', ['Deshacer: recuperar mi rutina anterior', 'Menú principal', WHATSAPP_ETIQUETA]);
+    }
+    if (/\b(?:modo\s+(?:oscuro|claro|noche|nocturno)|tema\s+(?:visual|oscuro|claro)?|temas|cambiar\s+(?:el\s+)?color\w*|colores\s+de\s+la\s+app|fondo\s+(?:blanco|negro))\b/.test(tNorm)) {
+      return r('uso_app', 'Puedes cambiar el aspecto en <strong>Ajustes → Tema visual</strong>: elige el tema que prefieras y se aplica al instante.', ['Menú principal']);
+    }
+    if (/\b(?:import\w*|subir|subo|cargar|cargo|pasar|paso)\b.*\b(?:excel|xlsx|csv|json|archivo|planilla)\b|\bimportar\s+(?:una\s+|mi\s+)?rutina\b/.test(tNorm)) {
+      return r('uso_app', 'Para cargar una rutina propia: abre <strong>Importar rutina</strong> y sube tu archivo <strong>Excel, CSV o JSON</strong>. Las columnas recomendadas son: <em>Semana, Día, Ejercicio, Grupo, Series, Reps, Descanso, Nota</em>. Si tu rutina está en papel o en una foto, pásala a mano en <strong>Mi rutina</strong> (+ Añadir ejercicio) o envíasela a Martin.', ['Ir a Mi rutina', WHATSAPP_ETIQUETA, 'Menú principal']);
+    }
+    if (/\b(?:foto|imagen|captura|pantallazo|cuaderno|papel)\b/.test(tNorm) && /\b(?:rutina|pasar|subir|cargar)\b/.test(tNorm)) {
+      return r('uso_app', 'No puedo leer fotos ni rutinas en papel 📷. Puedes pasarla a mano en <strong>Mi rutina</strong> (+ Añadir ejercicio), cargarla como Excel/CSV en <strong>Importar rutina</strong>, o mandársela a Martin para que la revise.', [WHATSAPP_ETIQUETA, 'Ir a Mi rutina', 'Menú principal']);
+    }
+    if (/\b(?:es\s+gratis|es\s+gratuita|hay\s+que\s+pagar|se\s+paga|cuanto\s+(?:cuesta|vale|sale)\s+(?:la\s+)?(?:app|aplicacion|prime))\b/.test(tNorm)) {
+      return r('uso_app', 'Esta versión de Prime OS se usa directamente en tu navegador: no tiene cuenta ni pagos dentro de la app. Los planes personalizados con seguimiento se conversan directamente con Martin.', [WHATSAPP_ETIQUETA, 'Crear mi rutina paso a paso']);
+    }
+    if (/^(?:ir\s+a\s+)?registrar$|^ir\s+a\s+registrar$/.test(tNorm)) {
+      const ok = bridge && typeof bridge.ir === 'function' ? bridge.ir('registrar') : false;
+      return r('navegar', ok ? 'Listo, abrí <strong>Registrar</strong>.' : 'Abre <strong>Registrar</strong> desde el menú de Prime OS.', ['Menú principal']);
+    }
+
+    /* ---- Glosario simple ---- */
+    const g = tNorm.match(/\b(?:que|q|ke)\s+(?:es|son|significa|significan|quiere\s+decir|wea\s+es)\s+(?:una?\s+|el\s+|la\s+|los\s+|las\s+|eso\s+de\s+)?(.{2,40})$/) || tNorm.match(/^(.{2,30})\s+(?:que|q)\s+(?:es|significa)$/);
+    const GLOSARIO = [
+      [/^series?$/, '<strong>Serie</strong>: un bloque de repeticiones seguidas sin descansar. Ej: "3 series de 10" = haces 10 repeticiones, descansas, y así 3 veces.'],
+      [/^(?:repeticion\w*|reps?)$/, '<strong>Repetición (rep)</strong>: hacer el movimiento completo una vez (bajar y subir).'],
+      [/^(?:\d+\s*x\s*\d+(?:\s*-\s*\d+)?)$/, null],
+      [/^(?:full\s*body|cuerpo\s+completo)$/, '<strong>Full Body</strong>: cada sesión trabaja todo el cuerpo (piernas, empuje y tirón). Ideal con 2-3 días por semana.'],
+      [/^(?:split|rutina\s+dividida)$/, '<strong>Split</strong>: cómo repartes los músculos en la semana (Full Body, Torso/Pierna, Push/Pull/Legs, etc.).'],
+      [/^(?:torso\s*\/?\s*pierna|upper\s*\/?\s*lower)$/, '<strong>Torso/Pierna</strong>: alternas días de tren superior y de tren inferior; cada zona se entrena 2 veces por semana con 4 días.'],
+      [/^(?:ppl|push\s*pull\s*legs?|empuje\s+tiron\s+pierna)$/, '<strong>PPL (Push/Pull/Legs)</strong>: un día de empujes (pecho, hombro, tríceps), uno de tirones (espalda, bíceps) y uno de piernas. Con 6 días repites el ciclo 2 veces.'],
+      [/^(?:hipertrofia)$/, '<strong>Hipertrofia</strong>: aumento del tamaño del músculo. Se logra sobre todo con suficientes series semanales cerca del fallo y progresando con el tiempo.'],
+      [/^(?:superserie|biserie)$/, '<strong>Superserie</strong>: dos ejercicios seguidos sin descanso entre ellos; ahorra tiempo.'],
+      [/^(?:drop\s*set|drop|serie\s+descendente)$/, '<strong>Drop set</strong>: terminas una serie y sin descansar bajas el peso para seguir. Ahorra tiempo, pero es una técnica avanzada y opcional.'],
+      [/^(?:rest\s*pause)$/, '<strong>Rest-pause</strong>: haces una serie, descansas 10-20 s y sigues con el mismo peso unas repeticiones más. Técnica avanzada y opcional.'],
+      [/^(?:descarga|deload|semana\s+de\s+descarga)$/, '<strong>Semana de descarga</strong>: una semana con menos volumen o intensidad para recuperarte antes de seguir progresando.'],
+      [/^(?:calentamiento|calentar)$/, '<strong>Calentamiento</strong>: 5-10 min de movilidad o cardio suave y 1-3 series de aproximación con poco peso del primer ejercicio.'],
+    ];
+    if (g) {
+      const termino = g[1].trim().replace(/[?¿!.]+$/, '');
+      const mx = termino.match(/^(\d+)\s*x\s*(\d+)(?:\s*-\s*(\d+))?$/);
+      if (mx) return r('glosario', `<strong>${mx[1]} x ${mx[2]}${mx[3] ? '-' + mx[3] : ''}</strong> significa <strong>${mx[1]} series</strong> de <strong>${mx[3] ? `entre ${mx[2]} y ${mx[3]}` : mx[2]} repeticiones</strong>. Usa un peso con el que termines cada serie sintiendo que te quedaban 1-3 repeticiones (RIR 1-3).`, ['¿Qué es el RIR?', '¿Cuánto descanso entre series?', 'Menú principal']);
+      for (const [re, def] of GLOSARIO) if (def && re.test(termino)) return r('glosario', def, ['¿Qué es el RIR?', '¿Cuántas series hago?', 'Crear mi rutina paso a paso']);
+    }
+
+    /* ---- Fuera del entrenamiento, con derivación ---- */
+    if (/\b(?:esteroid\w*|anabolic\w*|trembo\w*|trenbolona|testosterona|testo\b|nandrolona|deca\b|winstrol|estanozolol|oxandrolona|dianabol|sarms?|ciclarme|hormona\s+de\s+crecimiento|clenbuterol)\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'anabolicos', alerta: true, fuente: '', texto: '⚠️ No doy pautas de esteroides, SARMs ni otras hormonas. Su uso sin control médico tiene <strong>riesgos serios</strong> (corazón, presión, colesterol, hígado, fertilidad, ánimo) y no son necesarios para progresar.<br><br>Si ya los usas o los estás pensando, habla con un médico y hazte controles. Si tienes palpitaciones, dolor de pecho o falta de aire, busca atención de inmediato. Yo puedo ayudarte con un entrenamiento bien planificado.', sugerencias: ['Crear mi rutina paso a paso', WHATSAPP_ETIQUETA, 'Menú principal'] };
+    }
+    if (/\b(?:dieta|plan\s+de\s+alimentacion|que\s+(?:como|comer|debo\s+comer)|cuantas\s+calorias|calorias|deficit\s+calorico|macros|quemador\w*|suplement\w*|proteina\w*|whey|creatina|batido|ayuno\s+intermitente|nutricionista|comida)\b/.test(tNorm) && !/\b(?:entren\w*\s+en\s+ayunas)\b/.test(tNorm)) {
+      const quemador = /quemador/.test(tNorm) ? '<br>• Los <strong>quemadores de grasa</strong> suelen tener estimulantes (cafeína, sinefrina, etc.): pueden subir el pulso y la presión. Consulta antes con un médico.' : '';
+      return { ...metaBase, intent: 'nutricion', alerta: false, fuente: '', texto: `La alimentación y los suplementos están <strong>fuera de lo que este asistente cubre</strong>: Prime OS se especializa en planificar el entrenamiento.${quemador}<br>• Para una pauta de comida, calorías o suplementos, lo indicado es un <strong>nutricionista</strong>.<br>• Si quieres un plan integral, consúltale a Martin qué incluye su asesoría.`, sugerencias: [WHATSAPP_ETIQUETA, 'Crear mi rutina paso a paso', 'Menú principal'] };
+    }
+
+    /* ---- Salud: respuestas prudentes a dudas frecuentes ---- */
+    if (/\b(?:baja\w*\s+(?:el\s+)?azucar|azucar\s+baja|hipoglic\w*|hipo\s+de\s+azucar)\b|\btembl\w*\b.*\bsudor\s+frio\b|\bsudor\s+frio\b.*\btembl\w*\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'hipoglicemia', alerta: true, fuente: '', texto: '🩸 Eso puede ser una <strong>hipoglicemia</strong> (azúcar baja), sobre todo si usas insulina o ciertos medicamentos para la diabetes:<br>• <strong>Detén el ejercicio</strong> y, si tienes glucómetro, mídete.<br>• Toma unos <strong>15 g de azúcar rápida</strong> (medio vaso de jugo o bebida no light, o 3-4 tabletas de glucosa) y espera 15 min; repite si sigues bajo o con síntomas.<br>• No vuelvas a entrenar hasta sentirte bien, y come algo después.<br>• Evita entrenar en ayunas si te pasa seguido y conversa con tu médico el ajuste de horarios, comida y medicamentos.<br>• Si hay confusión, desmayo o no mejora: <strong>131</strong> o urgencias.', sugerencias: ['Tengo una molestia o condición de salud', 'Menú principal'] };
+    }
+    if (/\b(?:asma\w*|inhalador|puff|salbutamol|broncoespasmo)\b/.test(tNorm) && !/\b(?:pecho\s+(?:me\s+)?(?:duele|aprieta)|desmay\w*)\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'asma', alerta: false, fuente: '', texto: '🫁 Con <strong>asma controlada</strong> se puede entrenar fuerza y cardio:<br>• Usa tu inhalador tal como te lo indicó tu médico (a veces se indica antes de entrenar).<br>• Calienta 10-15 min de forma progresiva; el aire frío y seco suele empeorar los síntomas.<br>• Las pesas suelen tolerarse mejor que el cardio intenso continuo; en cardio, prefiere intervalos.<br>• <strong>Detente</strong> si te ahogas, y si el inhalador no te alivia en unos minutos, busca urgencias.', sugerencias: ['Crear mi rutina paso a paso', 'Menú principal'] };
+    }
+    if (/\b(?:osteopor\w*|osteopen\w*|huesos?|densidad\s+osea|quebrarme|fractur\w*)\b/.test(tNorm) && /\b(?:sirve|puedo|ayuda|pesas|fuerza|entrenar|peso\s+muerto|sentadilla|miedo|riesgo|ejercicio)\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'osteoporosis', alerta: false, fuente: '', texto: '🦴 El entrenamiento de fuerza progresivo es una de las herramientas que más se recomiendan para cuidar los huesos y prevenir caídas. Con <strong>osteoporosis u osteopenia</strong>, conviene:<br>• Partir con cargas bajas y técnica supervisada, subiendo de a poco.<br>• Evitar al inicio las flexiones de columna con carga (abdominales tipo crunch, tocar la punta de los pies con peso) y los giros bruscos con peso.<br>• Incluir ejercicios de equilibrio y piernas (levantarse de una silla, subir un escalón).<br>• Ejercicios como el peso muerto se pueden aprender con poco peso y buena técnica, idealmente con un profesional.<br>Coméntalo con tu médico, sobre todo si ya tuviste fracturas.', sugerencias: ['Crear mi rutina paso a paso', WHATSAPP_ETIQUETA, 'Menú principal'] };
+    }
+    if (/\b(?:deberia|tengo\s+que|necesito)\s+ir\s+al\s+(?:medico|doctor|kine\w*|traumatologo|urgencia\w*)\b|\bvoy\s+al\s+medico\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'derivar_medico', alerta: true, fuente: '', texto: 'Si el dolor es fuerte, no mejora en unos días, te limita moverte, o aparecen <strong>hormigueo, pérdida de fuerza, hinchazón o fiebre</strong>, sí: consulta con un médico o kinesiólogo. Ante dolor de pecho, falta de aire o mareo, ve a urgencias. En la duda, mejor que te revisen.', sugerencias: ['Tengo una molestia o condición de salud', 'Menú principal'] };
+    }
+    // Comparar con la rutina de otro profesional
+    if (/\b(?:pf|profe|preparador|entrenador|personal\s+trainer|coach)\b.*\b(?:rutina|me\s+dio|me\s+hizo|dice)\b/.test(tNorm) && /\b(?:mejor|peor|comparar|compar\w*|a\s+quien\s+le\s+creo|tuya|la\s+de\s+la\s+app)\b/.test(tNorm) || /\ba\s+quien\s+le\s+creo\b/.test(tNorm)) {
+      return { ...metaBase, intent: 'comparar_rutina', alerta: false, fuente: formatCitas(['dose2026', 'volumeModel2024']), texto: 'Ambas pueden funcionar. Más que el nombre del split, lo que manda es:<br>• <strong>Series semanales por músculo</strong> suficientes (para la mayoría, unas 10 o más por semana cuando el objetivo es ganar músculo).<br>• Entrenar <strong>cerca del fallo</strong> (RIR 1-3) y <strong>progresar</strong> semana a semana.<br>• Que la puedas <strong>sostener</strong>.<br>Una rutina de "un músculo por día" entrena cada músculo 1 vez por semana: está bien si junta suficientes series. Repartir ese volumen en 2 días suele hacerlo más llevadero. Si quieres que alguien revise la tuya con calma, mándasela a Martin.', sugerencias: [WHATSAPP_ETIQUETA, '¿Cuántas series hago?', 'Full Body vs Torso/Pierna'] };
+    }
+    // Dolor: intensidad informada fuera del flujo
+    if (!enFlujo && entidades.dolorIntensidad !== undefined && !entidades.dolorSevero && (perfil.lesiones.length || (entidades.lesiones && entidades.lesiones.length))) {
+      const zonas = (perfil.lesiones.length ? perfil.lesiones : entidades.lesiones).join(', ');
+      const i = entidades.dolorIntensidad;
+      return { ...metaBase, intent: 'dolor_lesion', alerta: i >= 4, fuente: formatCitas(['screening2015']), texto: i <= 3
+        ? `Anoto dolor <strong>leve (${i}/10)</strong> en <strong>${zonas}</strong>. Puedes entrenar adaptando: rangos de movimiento sin dolor, cargas que no lo aumenten y sin llegar al fallo en los ejercicios que cargan esa zona. Si sube de 3/10 durante o al día siguiente, baja la carga o cambia el ejercicio.`
+        : `Anoto dolor <strong>moderado (${i}/10)</strong> en <strong>${zonas}</strong>. Evita por ahora los ejercicios que lo provocan, trabaja el resto del cuerpo y consulta con un kinesiólogo si no mejora en 1-2 semanas o si aumenta.`,
+        sugerencias: ['Crear mi rutina paso a paso', '¿Con qué reemplazo un ejercicio?', 'Menú principal'] };
+    }
+    return null;
+  }
+
   function responderInterno(msg) {
     const raw = typeof msg === 'string' ? msg : (msg && msg.texto ? String(msg.texto) : '');
     const primeState = (msg && typeof msg === 'object' && msg.primeState && typeof msg.primeState === 'object') ? msg.primeState : null;
@@ -2104,6 +2243,11 @@ function createBot({ model, evidencia, bridge = null }) {
       const b = bloqueoSeguridad();
       if (perfil.flujoActivo === 'crear_rutina') perfil.esperandoDato = 'autorizacion';
       return { ...metaBase, intent: 'dolor_intenso', ...(b || { texto: 'Con dolor intenso consulta a un profesional antes de entrenar esa zona.', sugerencias: ['Menú principal'] }), alerta: true };
+    }
+
+    {
+      const capa = capaComprension(tNorm, trimmed, entidades, esperando, metaBase);
+      if (capa) return capa;
     }
 
     /* -------- I) flujo guiado de rutina: el usuario respondió con datos -------- */
