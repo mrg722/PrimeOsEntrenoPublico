@@ -60,6 +60,9 @@
 .aip-quick button{font:inherit;font-size:.74rem;font-weight:500;padding:6px 11px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(14,165,233,.08));border:1px solid rgba(56,189,248,.34);color:inherit;transition:transform .14s ease,background .15s,border-color .15s,box-shadow .15s}
 .aip-quick button:hover{transform:translateY(-1px);background:rgba(56,189,248,.24);border-color:rgba(56,189,248,.58);box-shadow:0 4px 12px rgba(56,189,248,.18)}
 .aip-quick button:active{transform:scale(.97)}
+.aip-quick a.aip-wa{font-size:.74rem;font-weight:600;padding:6px 11px;border-radius:999px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(37,211,102,.22),rgba(18,140,126,.14));border:1px solid rgba(37,211,102,.5);transition:transform .14s ease,background .15s}
+.aip-quick a.aip-wa:hover{transform:translateY(-1px);background:rgba(37,211,102,.3)}
+.aip-msg a{color:#7dd3fc;text-decoration:underline}
 .aip-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(56,189,248,.18);background:rgba(8,13,21,.6)}
 .aip-form input{flex:1;background:#101a28;border:1px solid rgba(56,189,248,.24);border-radius:999px;padding:9px 14px;color:inherit;font:inherit;font-size:.84rem;outline:none;transition:border-color .15s}
 .aip-form input:focus{border-color:var(--aip-acc)}
@@ -2594,7 +2597,7 @@
         return d;
       }
 
-      function sugerencias(lista) {
+      function sugerencias(lista, enlaces) {
         const q = root.querySelector('#aip-quick');
         q.innerHTML = '';
         if (!Array.isArray(lista) || !lista.length) {
@@ -2603,6 +2606,17 @@
         }
         q.style.display = '';
         lista.forEach((s, i) => {
+          const enlace = Array.isArray(enlaces) && enlaces.find(x => x && x.texto === s && /^https:\/\/wa\.me\//.test(x.url));
+          if (enlace) {
+            const a = document.createElement('a');
+            a.className = 'aip-wa';
+            a.href = enlace.url;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = `${i + 1}. 💬 ${s}`;
+            q.appendChild(a);
+            return;
+          }
           const b = document.createElement('button');
           b.type = 'button';
           b.textContent = `${i + 1}. ${s}`;
@@ -2632,7 +2646,7 @@
         }
         pensando.remove();
         pinta(r.texto || '', 'bot', r.fuente, r.alerta);
-        sugerencias(r.sugerencias);
+        sugerencias(r.sugerencias, r.enlaces);
         if (persist && msg && msg.texto && msg.texto !== '__bienvenida__') {
           store.saveMessage({
             rol: 'user',

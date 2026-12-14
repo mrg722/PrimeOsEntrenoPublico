@@ -142,7 +142,7 @@ function clausulaEn(t, idx) {
   return { antes: t.slice(ini + 1, idx), completa: t.slice(ini + 1, fin) };
 }
 
-const VERBOS_NEGABLES = '(?:tengo|tuve|tiene|siento|senti|sentido|presento|padezco|padesco|sufro|he\\s+tenido|hay|noto|note|duele|dule|dolio|duelen|molesta|molesto|da|dan|dio|tengo\\s+ningun\\w*)';
+const VERBOS_NEGABLES = '(?:soy|estoy|tengo|tuve|tiene|siento|senti|sentido|presento|padezco|padesco|sufro|he\\s+tenido|hay|noto|note|duele|dule|dolio|duelen|molesta|molesto|da|dan|dio|tengo\\s+ningun\\w*)';
 const RE_NEGACION = new RegExp(
   '(?:^|\\s)(?:(?:no|nunca|jamas|tampoco)\\s+(?:(?:me|te|le|se|lo|la)\\s+)?(?:' + VERBOS_NEGABLES + '\\b(?:\\s+\\S+){0,4}\\s*)?|(?:sin|ni|ningun[ao]?|ninguna|cero|nada\\s+de)\\s+(?:\\S+\\s+){0,3})$'
 );
@@ -299,8 +299,8 @@ function extractEntities(text) {
     e.minutosSesion = 30;
   } else if ((m = t.match(/\b([12])\s*horas?\b/))) {
     e.minutosSesion = Number(m[1]) * 60;
-  } else if (/poco\s+tiempo/.test(t)) {
-    e.minutosSesion = 40;
+  } else if (/poco\s+tiempo|no\s+tengo\s+(?:mucho\s+)?tiempo|apenas\s+tengo\s+tiempo/.test(t)) {
+    e.minutosSesion = 30;
   }
 
   // --- Nivel (lo declarado explícitamente manda sobre los años) ---
@@ -323,7 +323,7 @@ function extractEntities(text) {
     e.objetivo = 'Ganar masa muscular';
   } else if (/ganar\s+fuerz|\bfuerza\b|ponerme\s+fuert|mejorar\s+(?:mis\s+)?marcas|levantar\s+mas|powerlifting/.test(t) && !/\bfuerza\s+de\s+voluntad\b/.test(t)) {
     e.objetivo = 'Ganar fuerza general';
-  } else if (/bajar\s+(?:grasa|de\s+peso|la\s+panza|la\s+pansa)|(?:saco|sako|quitar|quemar)\s+(?:la\s+)?(?:panza|pansa|grasa)|perder\s+(?:grasa|peso)|definir|definicion|adelgazar|marcar\s+abdom|tonificar/.test(t)) {
+  } else if (/bajar\s+(?:grasa|de\s+peso|la\s+panza|la\s+pansa|la\s+guata|guata|la\s+barriga|kilos|unos\s+kilos)|(?:sacar|quitar|perder)\s+(?:la\s+)?(?:guata|barriga|rollos|kilos)|bajar\s+\d+\s*(?:kg|kilos)|\b(?:sobrepeso|obesidad|estoy\s+(?:gordo|gorda|guaton|guatona|pasad[oa]\s+de\s+peso))\b|(?:saco|sako|quitar|quemar)\s+(?:la\s+)?(?:panza|pansa|grasa)|perder\s+(?:grasa|peso)|definir|definicion|adelgazar|marcar\s+abdom|tonificar/.test(t)) {
     e.objetivo = 'Bajar grasa';
   } else if (/salud\s+general|estar\s+sano|mantenerme\s+sano|bienestar|saludable|ponerme\s+en\s+forma/.test(t)) {
     e.objetivo = 'Salud general';
@@ -331,9 +331,19 @@ function extractEntities(text) {
 
   // --- Lugar ---
   const hasCasa = /\b(?:en\s+)?(?:casa|kasa|depto|departamento|hogar)\b|sin\s+(?:gimnasio|gym)/.test(t);
-  const hasGym = /\b(?:gimnasio|gym|gim|club)\b/.test(t) && !/sin\s+(?:gimnasio|gym)|no\s+(?:tengo|voy\s+al?)\s+(?:gimnasio|gym)/.test(t);
+  // El gimnasio cuenta solo si no aparece en contexto negativo ("no puedo pagar gym", "me da vergüenza ir al gimnasio").
+  let hasGym = false;
+  {
+    const reG = /\b(?:gimnasio|gym|gim|club)\b/g;
+    let mg;
+    while ((mg = reG.exec(tc))) {
+      const previo = clausulaEn(tc, mg.index).antes;
+      if (!/\b(?:no|sin|ni|nunca|verguenza|miedo|pagar|plata|caro|lejos|odio|cerraron|cerro|dejar\s+el|deje\s+el)\b/.test(previo.slice(-45))) { hasGym = true; break; }
+    }
+  }
+  const casaImplicita = !hasCasa && !hasGym && /\b(?:solo\s+tengo|en\s+(?:la\s+)?puerta|en\s+mi\s+pieza|en\s+el\s+patio|en\s+el\s+living)\b/.test(t);
   if (/\bmixto\b|(?:casa|kasa)\s+y\s+(?:gym|gimnasio)|(?:gym|gimnasio)\s+y\s+(?:casa|kasa)/.test(t) || (hasCasa && hasGym)) e.lugar = 'Mixto';
-  else if (hasCasa) e.lugar = 'Casa';
+  else if (hasCasa || casaImplicita) e.lugar = 'Casa';
   else if (hasGym) e.lugar = 'Gimnasio';
 
   // --- Equipamiento disponible (respeta negaciones: "no tengo barra") ---
@@ -367,7 +377,9 @@ function extractEntities(text) {
     ['Falta de aire inusual', /falta\s+(?:de\s+)?(?:el\s+)?aire|no\s+puedo\s+respirar|me\s+ahogo|ahogo\s+(?:al|en)|disnea|me\s+cuesta\s+respirar/],
     ['Palpitaciones fuertes', /palpitacion\w*|corazon\s+(?:muy\s+)?acelerado|taquicardia|arritmia/],
     ['Entumecimiento o dolor irradiado al brazo', /(?:se\s+me\s+)?duerme\s+el\s+brazo|hormigueo\s+en\s+el\s+brazo|dolor\s+(?:que\s+)?(?:se\s+)?(?:sube|baja|irradia)\w*\s+(?:al|hacia\s+el)\s+brazo|brazo\s+izquierdo\s+dormido/],
-    ['Visión borrosa al esforzarse', /vision\s+borrosa|se\s+me\s+nubla\s+la\s+vista|veo\s+borroso/]
+    ['Visión borrosa al esforzarse', /vision\s+borrosa|se\s+me\s+nubla\s+la\s+vista|veo\s+borroso/],
+    ['Hormigueo, adormecimiento o pérdida de fuerza en piernas o brazos', /hormigueo\w*\s+(?:en\s+)?(?:la|las|el|los|mi|mis)?\s*(?:pierna|piernas|pie|pies|mano|manos|gluteo|nalga)|se\s+me\s+(?:duerme|duermen|adormece\w*|debilita\w*|afloja\w*)\s+(?:la|las|el|los)\s+(?:pierna|piernas|pie|pies|mano|manos)|(?:perdi|pierdo|perdiendo)\s+(?:la\s+)?fuerza\s+en\s+(?:la|las|el|los)\s+(?:pierna|piernas|pie|pies|brazo|mano)|adormecimiento|no\s+(?:puedo\s+)?(?:controlar|retener)\s+(?:la\s+)?(?:orina|pipi|caca)|anestesia\s+en\s+(?:la\s+)?(?:entrepierna|zona\s+genital)/],
+    ['Pulso muy alto en reposo', /(?:pulso|frecuencia\s+cardiaca|pulsaciones)\s+(?:muy\s+)?(?:alt[oa]s?|elevad[oa]s?)\s+(?:en|estando\s+en)\s+reposo|en\s+reposo\s+(?:tengo\s+)?(?:el\s+)?(?:pulso|pulsaciones)\s+(?:muy\s+)?(?:alt[oa]s?|a\s+1[2-9]\d)/]
   ];
   for (const [label, re] of SIGNOS) {
     const st = estadoMencion(tc, re);
@@ -387,30 +399,45 @@ function extractEntities(text) {
   if (antecedentes.length) e.antecedentes = antecedentes;
 
   // --- Autorización profesional explícita ---
-  if (/(?:medico|medica|doctor\w*|cardiolog\w*|kinesiolog\w*|fisioterapeut\w*|traumatolog\w*|obstetra|ginecolog\w*|matrona|especialista)\s+(?:ya\s+)?(?:me\s+)?(?:autoriz\w*|dio\s+(?:el\s+)?(?:alta|visto\s+bueno|permiso|ok)|indic\w*\s+que\s+puedo|dijo\s+que\s+(?:si\s+)?puedo|permit\w*)|(?:tengo|con)\s+(?:la\s+)?(?:autorizacion|alta|visto\s+bueno|permiso)\s+(?:medic\w*|del\s+medico|de\s+mi\s+medico)|me\s+dieron\s+el\s+alta|estoy\s+autorizad[oa]|ya\s+me\s+(?:evaluo|evaluaron|autorizaron)/.test(t)) {
+  if (/(?:medico|medica|doctor\w*|cardiolog\w*|kinesiolog\w*|kine|fisioterapeut\w*|traumatolog\w*|obstetra|ginecolog\w*|matrona|especialista|broncopulmonar|neumolog\w*|endocrin\w*|diabetolog\w*|internista|geriatra|reumatolog\w*|nefrolog\w*|psiquiatra|doc)\s+(?:ya\s+)?(?:me\s+)?(?:autoriz\w*|dio\s+(?:el\s+)?(?:alta|visto\s+bueno|permiso|ok)|indic\w*\s+que\s+puedo|dijo\s+que\s+(?:si\s+)?puedo|permit\w*)|(?:tengo|con)\s+(?:la\s+)?(?:autorizacion|alta|visto\s+bueno|permiso)\s+(?:medic\w*|del\s+medico|de\s+mi\s+medico)|me\s+dieron\s+el\s+alta|estoy\s+autorizad[oa]|ya\s+me\s+(?:evaluo|evaluaron|autorizaron)/.test(t)) {
     e.autorizacionMedica = true;
   }
 
   // --- Patologías / condiciones médicas (negación por cláusula) ---
   const patologias = [];
   const patMap = [
-    ['Hipertensión', /\b(?:hipertens\w*|presion\s+(?:alta|arterial\s+alta)|tension\s+alta)\b/],
-    ['Diabetes', /\b(?:diabet\w*|azucar\s+alta\s+en\s+sangre)\b/],
+    ['Hipertensión', /\b(?:hipertens\w*|presion\s+(?:un\s+poco\s+|algo\s+|media\s+|medio\s+)?(?:alta|arterial\s+alta)|tension\s+alta|losartan|enalapril|amlodipino|valsartan|hidroclorotiazida)\b/],
+    ['Diabetes', /\b(?:diabet\w*|azucar\s+alta\s+en\s+sangre|metformina|insulina\s+(?:rapida|lenta|glargina)|me\s+inyecto\s+insulina|uso\s+insulina)\b/],
     ['Resistencia a la insulina', /resistencia\s+a\s+la\s+insulina|insulina\s+alta|prediabet\w*/],
     ['Colesterol/triglicéridos altos', /\b(?:colesterol\s+alto|trigliceridos\s+altos|dislipidemia)\b/],
     ['Enfermedad cardiovascular', /\b(?:cardiopat\w*|enfermedad\s+cardi\w*|corazon\s+mal|problemas?\s+(?:del\s+|de\s+|al\s+)?corazon|infarto|angina|insuficiencia\s+cardiaca|soplo|stent|marcapasos|bypass)\b/],
     ['Enfermedad renal', /\b(?:enfermedad\s+renal|insuficiencia\s+renal|problemas?\s+(?:de\s+|en\s+los?\s+)?rinon\w*|dialisis)\b/],
-    ['Asma/EPOC', /\b(?:asma|asmatic\w*|epoc)\b/],
-    ['Embarazo/postparto', /\b(?:embaraz\w*|postparto|posparto|puerperio|acabo\s+de\s+tener\s+(?:un|una)\s+(?:bebe|guagua|hij[oa]))\b/],
+    ['Asma/EPOC', /\b(?:asma|asmatic\w*|epoc|salbutamol|inhalador|puff)\b/],
+    ['Embarazo/postparto', /\b(?:embaraz\w*|postparto|posparto|post\s+parto|puerperio|acabo\s+de\s+tener\s+(?:un|una|mi)\s+(?:bebe|guagua|hij[oa])|tuve\s+(?:una?\s+|mi\s+|a\s+mi\s+)?(?:guagua|bebe|hij[oa])\s+hace|naci\w*\s+mi\s+(?:bebe|guagua|hij[oa])|di\s+a\s+luz|despues\s+del\s+parto|cesarea|estoy\s+amamantando|lactancia)\b/],
+    ['Diástasis o suelo pélvico', /\b(?:diastasis|guata\s+separada|abdominales?\s+separad\w*|se\s+me\s+escapa\s+(?:el\s+)?(?:pipi|orina|la\s+orina)|incontinencia|perdida\s+de\s+orina|suelo\s+pelvico|piso\s+pelvico|prolapso)\b/],
+    ['Osteoporosis/osteopenia', /\b(?:osteopor\w*|osteopen\w*|huesos\s+(?:debiles|fragiles)|baja\s+densidad\s+osea)\b/],
+    ['Artrosis', /\b(?:artrosis|osteoartr\w*|artritis|desgaste\s+(?:de\s+)?(?:la\s+)?(?:rodilla|cadera|cartilago))\b/],
+    ['Salud mental (ansiedad/depresión)', /\b(?:depresion|deprimid[oa]|ansiedad|ansios[oa]|ataques?\s+de\s+panico|crisis\s+de\s+panico)\b/],
+    ['Uso de esteroides anabólicos', /\b(?:me\s+pincho|me\s+inyecto|estoy\s+usando|uso|tomo|me\s+estoy\s+(?:pinchando|inyectando)|voy\s+a\s+(?:usar|empezar)|quiero\s+(?:usar|empezar))\s+(?:\w+\s+){0,2}(?:esteroid\w*|anabolic\w*|testo\w*|trembo\w*|trenbolona|nandrolona|deca|winstrol|estanozolol|oxandrolona|dianabol|sarms?)\b|\b(?:tren|trembo)\s+(?:y|con)\s+test\w*|\bciclarme\b|\bestoy\s+en\s+ciclo\b|\bmi\s+ciclo\s+de\s+(?:testo|esteroides)/],
     ['Hipotiroidismo', /\b(?:hipotiroid\w*|tiroides)\b/],
     ['Hernia discal', /\b(?:hernia\s+discal|hernia\s+de\s+disco|protrusion\s+discal)\b/],
     ['Cirugía reciente', /\b(?:me\s+operaron|operad[oa]\s+(?:hace|recien)|cirugia\s+(?:reciente|hace)|postoperatorio)\b/],
     ['Medicación cardíaca/presión', /(?:medicacion|medicamento\w*|pastillas?|remedios?|betabloqueantes?|antihipertensivos?)\s+(?:para\s+(?:el\s+|la\s+)?(?:presion|corazon|tension|arritmia)|cardiac)|\bbetabloqueantes?\b/]
   ];
   for (const [label, re] of patMap) {
-    if (matchPositive(tc, re)) patologias.push(label);
+    if (!matchPositive(tc, re)) continue;
+    const mt = tc.match(re);
+    const cl = mt ? clausulaEn(tc, mt.index).completa : '';
+    const resto = mt ? tc.slice(mt.index, mt.index + 80) : '';
+    // Resuelta ("de chico tenía asma pero ya no") o de otra persona ("es mi señora", "mi pololo se pincha").
+    if (label === 'Embarazo/postparto' && (/\b(?:antes\s+de\s+(?:los|mis|el|mi)\s+embaraz\w*|mis\s+embarazos|cuando\s+estaba\s+embarazada|despues\s+de\s+(?:los|mis)\s+embarazos)\b/.test(cl) || /\bhij[oa]\s+(?:menor\s+)?tiene\s+(?:[2-9]|1\d)\s+anos\b/.test(tc) && !/\b(?:estoy\s+embarazada|posparto|postparto)\b/.test(tc.replace(/no\s+estoy\s+embarazada/g, '')))) continue;
+    if (/^(?:Asma\/EPOC|Salud mental|Artrosis)/.test(label) && /\b(?:de\s+(?:chic[oa]|nin[oa]|pequen[oa])|cuando\s+era\s+(?:chic[oa]|nin[oa])|pero\s+ya\s+no|ya\s+no\s+(?:tengo|me))\b/.test(cl + ' ' + resto)) continue;
+    if (/\b(?:mi\s+(?:senora|esposa|esposo|marido|pareja|polol[oa]|mama|papa|madre|padre|herman[oa]|amig[oa]|abuel[oa]|hij[oa]|tio|tia|polola)|es\s+(?:mi|de\s+mi))\b/.test(cl) && !/\b(?:yo\s+tambien|tambien\s+tengo|y\s+yo)\b/.test(cl)) continue;
+    patologias.push(label);
   }
   if (patologias.length) e.patologias = patologias;
+  const patologiasNegadas = patMap.filter(([, re]) => estadoMencion(tc, re) === 'negado').map(([label]) => label).filter(l => !patologias.includes(l));
+  if (patologiasNegadas.length) e.patologiasNegadas = patologiasNegadas;
 
   // --- Lesiones / molestias articulares ---
   // Requiere contexto de dolor/lesión no negado, o un término lesional específico, para no confundir
@@ -420,27 +447,44 @@ function extractEntities(text) {
   const lesiones = [];
   const lesMap = [
     ['Hombro', /\b(?:hombro|ombro|hombros|manguito\s+rotador|clavicula)\b/, /\bmanguito\s+rotador\b/],
-    ['Rodilla', /\b(?:rodilla|rodiya|rodillas|rotula|menisco|ligamento\s+cruzado)\b/, /\b(?:menisco|ligamento\s+cruzado)\b/],
-    ['Columna lumbar', /\b(?:lumbar|espalda\s+baja|lumbalgia|ciatica|zona\s+baja\s+de\s+la\s+espalda|cintura)\b/, /\b(?:lumbalgia|ciatica)\b/],
-    ['Codo/muñeca', /\b(?:codo|codos|muneca|munecas|epicondilitis|tunel\s+carpiano)\b/, /\b(?:epicondilitis|tunel\s+carpiano)\b/],
+    ['Rodilla', /\b(?:rodilla|rodiya|rodillas|rotula|rotulian\w*|patelar|menisco|ligamento\s+cruzado)\b/, /\b(?:menisco|ligamento\s+cruzado|tendinitis\s+rotulian\w*|rodilla\s+de\s+corredor)\b/],
+    ['Columna lumbar', /\b(?:lumbar|espalda\s+baja|lumbalgia|ciatica|zona\s+baja\s+de\s+la\s+espalda|cintura|lumbago|parte\s+baja\s+de\s+la\s+espalda|espalda)\b/, /\b(?:lumbalgia|ciatica|lumbago|me\s+tire\s+la\s+espalda|se\s+me\s+(?:tiro|apreto)\s+la\s+espalda|hernia\s+lumbar)\b/],
+    ['Codo/muñeca', /\b(?:codo|codos|muneca|munecas|epicondilitis|tunel\s+carpiano)\b/, /\b(?:epicondilitis|epitrocleitis|tunel\s+carpiano|codo\s+de\s+(?:tenista|golfista))\b/],
     ['Cadera', /\b(?:cadera|ingle|pubalgia|piramidal)\b/, /\bpubalgia\b/],
     ['Tobillo', /\b(?:tobillo|tobiyo|tobillos|esguince|aquiles|fascia\s+plantar)\b/, /\b(?:esguince|fascia\s+plantar)\b/],
     ['Columna cervical', /\b(?:cervical|cuello)\b/, /\bcervicalgia\b/]
   ];
+  const lesionesNegadas = [];
+  const lesionesResueltas = [];
+  const RE_RESUELTA = /\b(?:ya\s+no\s+me\s+(?:duele|molesta)|ya\s+(?:estoy|esta|quede)\s+(?:bien|recuperad\w*|sano|sana)|ya\s+se\s+me\s+paso|estoy\s+recuperad\w*|ya\s+sane|me\s+dieron\s+el\s+alta|me\s+dio\s+(?:el\s+)?alta|de\s+alta|ya\s+no\s+tengo\s+nada|era\s+antes)\b/;
   for (const [label, zoneRe, specificRe] of lesMap) {
     if ((hayDolor && matchPositive(tc, zoneRe)) || matchPositive(tc, specificRe)) {
-      lesiones.push(label);
+      const mz = tc.match(zoneRe) || tc.match(specificRe);
+      const cl = mz ? clausulaEn(tc, mz.index).completa : '';
+      const siguiente = mz ? tc.slice(mz.index, mz.index + 90) : '';
+      if (RE_RESUELTA.test(cl) || RE_RESUELTA.test(siguiente) && !/\b(?:pero|aun|todavia)\s+(?:me\s+)?(?:duele|molesta)/.test(siguiente)) lesionesResueltas.push(label);
+      else lesiones.push(label);
+    } else if (/\b(?:duel\w*|dolor\w*|molest\w*|lesion\w*)\b/.test(t) && estadoMencion(tc, zoneRe) === 'negado') {
+      lesionesNegadas.push(label);
     }
   }
   if (lesiones.length) e.lesiones = lesiones;
+  if (lesionesNegadas.length) e.lesionesNegadas = lesionesNegadas;
+  if (lesionesResueltas.length) e.lesionesResueltas = lesionesResueltas;
 
   // --- Intensidad y gravedad del dolor ---
   if (hayDolor || lesiones.length) {
-    if ((m = String(text).toLowerCase().match(/\b(10|[0-9])\s*(?:\/|de|sobre)\s*10\b/))) e.dolorIntensidad = Number(m[1]);
+    const bajo = String(text).toLowerCase();
+    if ((m = bajo.match(/\b(10|[0-9])\s*-\s*(10|[0-9])\s*(?:\/|de|sobre)\s*10\b/))) {
+      const a = Number(m[1]), b = Number(m[2]);
+      e.dolorIntensidad = b === 10 ? Math.max(a, 7) : b;
+    } else if ((m = bajo.match(/\b(10|[0-9])\s*(?:\/|de|sobre)\s*10\b/))) e.dolorIntensidad = Number(m[1]);
+    else if ((m = t.match(/\b(?:como\s+(?:un\s+)?|un\s+|es\s+(?:un\s+)?|subio\s+a\s+(?:como\s+)?(?:un\s+)?|bajo\s+a\s+(?:como\s+)?(?:un\s+)?|mas\s+(?:bien\s+)?(?:un\s+)?|ahora\s+(?:es\s+)?(?:un\s+)?)(10|[0-9])\b(?!\s*(?:dias?|veces|kg|kilos|series|reps|min|anos|meses|semanas))/)) && /\b(?:duel\w*|dolor\w*|molest\w*|leve|intens\w*|subio|bajo|exager\w*)\b/.test(t)) e.dolorIntensidad = Number(m[1]);
     else if (/\b(?:insoportable|muchisimo|terrible|horrible|brutal|demasiado\s+dolor|no\s+aguanto\s+el\s+dolor)\b/.test(t)) e.dolorIntensidad = 9;
-    else if (/\b(?:mucho\s+dolor|dolor\s+(?:muy\s+)?(?:fuerte|intenso|agudo)|duele\s+(?:mucho|harto|caleta|demasiado)|fuerte\s+dolor|me\s+mata)\b/.test(t)) e.dolorIntensidad = 7;
-    else if (/\b(?:un\s+poco|poquito|leve|ligera?|molestia\s+(?:leve|pequena|menor)|apenas|casi\s+nada)\b/.test(t)) e.dolorIntensidad = 2;
-    const limitacion = /\bno\s+puedo\s+(?:apoyar|caminar|mover|levantar|doblar|estirar|dormir|subir)|hinchad\w*|inflamad\w*|se\s+me\s+(?:traba|bloquea|sale|salio|zafa)|cojeo|cojeando|me\s+(?:cai|golpee|torci|dobl[eo])\b|perdi\s+fuerza|adormecid\w*/.test(t);
+    else if (/\b(?:mucho\s+dolor|dolor\s+(?:muy\s+)?(?:fuerte|intenso|agudo)|duele\s+(?:mucho|caleta|demasiado)|fuerte\s+dolor|me\s+mata)\b/.test(t)) e.dolorIntensidad = 7;
+    else if (/\b(?:duele\s+harto|dolor\s+moderado|molestia\s+(?:moderada|media))\b/.test(t)) e.dolorIntensidad = 5;
+    else if (/\b(?:un\s+poco|poquito|leve|ligera?|molestia\s+(?:leve|pequena|menor|chica|chiquita)|apenas|casi\s+nada)\b/.test(t)) e.dolorIntensidad = 2;
+    const limitacion = !/\b(?:verme|me\s+veo|me\s+siento|quedar|quede|estar|estoy|se\s+ve|me\s+deja)\s+(?:mas\s+|muy\s+)?(?:hinchad\w*|inflad\w*|retenid\w*)/.test(t) && /\bno\s+puedo\s+(?:apoyar|caminar|mover|levantar|doblar|estirar|dormir|subir)|hinchad\w*|inflamad\w*|se\s+me\s+(?:traba|bloquea|sale|salio|zafa)|cojeo|cojeando|me\s+(?:cai|golpee|torci|dobl[eo])\b|perdi\s+fuerza|adormecid\w*/.test(t);
     const persistente = /\b(?:hace|desde\s+hace|llevo)\s+(?:\d+|varias|varios|unas|unos|muchas|muchos)\s*(?:semanas|meses|anos?)\b|cada\s+vez\s+(?:peor|mas)|no\s+se\s+me\s+pasa|cronic\w*/.test(t);
     if (persistente) e.dolorPersistente = true;
     if ((e.dolorIntensidad !== undefined && e.dolorIntensidad >= 7) || limitacion) e.dolorSevero = true;
@@ -774,6 +818,11 @@ function createBot({ model, evidencia, bridge = null }) {
 
   function crearPerfilVacio() {
     return {
+      sinRespuestaSeguidas: 0,
+      alarmaActiva: null,
+      notaPendiente: null,
+      edadMenorDeclarada: null,
+      consultaPendiente: null,
       edad: null,
       pesoKg: null,
       pesoOmitido: false,
@@ -939,7 +988,8 @@ function createBot({ model, evidencia, bridge = null }) {
     'Dudas de entrenamiento',
     'Tengo una molestia o condición de salud',
     'Cómo usar Prime OS',
-    'Ver la evidencia científica'
+    'Ver la evidencia científica',
+    'Hablar con Martin por WhatsApp'
   ];
   const SUBMENUS = {
     dudas: {
@@ -1108,10 +1158,24 @@ function createBot({ model, evidencia, bridge = null }) {
 
   /** Si hay una razón de seguridad para NO entregar un plan, devuelve la respuesta; si no, null. */
   function bloqueoSeguridad() {
-    if (perfil.patologias.includes('Embarazo/postparto')) {
+    if (perfil.alarmaActiva && !perfil.autorizacionMedica) {
       return {
-        texto: '🤰 Durante el embarazo o el postparto no te propondré una rutina estándar: necesitas <strong>autorización y adaptación obstétrica</strong> (evitar apnea, impactos y cargas que generen presión abdominal o pélvica molesta). Las fuentes de Prime OS estudian adultos sanos y no incluyen programas para embarazo.<br><br>Lleva esta conversación a tu matrona u obstetra y, si quieres, Martin puede preparar un plan supervisado a medida.',
-        sugerencias: ['¿Cómo contacto a Martin?', '¿Qué es el RIR?', 'Menú principal'],
+        texto: `⚠️ Hace un rato me contaste <strong>${perfil.alarmaActiva}</strong>. Aunque ahora te sientas bien, <strong>no te voy a entregar una rutina</strong> hasta que un médico te evalúe: esos síntomas durante el esfuerzo pueden ser serios y no se descartan por chat.<br><br>Cuando tengas la evaluación, escríbeme <em>"mi médico me autorizó"</em> y seguimos. Si el síntoma vuelve, busca urgencias (131).`,
+        fuente: formatCitas(['screening2015']),
+        sugerencias: ['Mi médico me autorizó a entrenar', WHATSAPP_ETIQUETA, 'Menú principal'],
+        alerta: true
+      };
+    }
+    if (perfil.patologias.includes('Embarazo/postparto') || perfil.patologias.includes('Diástasis o suelo pélvico')) {
+      const emb = perfil.patologias.includes('Embarazo/postparto');
+      const autorizada = perfil.autorizacionMedica
+        ? 'Qué bueno que tu matrona/médico te autorizó 🙌. Aun así, <strong>no inserto una rutina estándar</strong>: las 18 fuentes de Prime OS estudian adultos sanos y no incluyen programas para esta etapa, así que la adaptación la debe hacer un profesional.<br><br>'
+        : '';
+      return {
+        texto: `${emb ? '🤰' : '🩺'} ${autorizada}${emb
+          ? 'En embarazo o posparto lo seguro es un plan adaptado por tu matrona/obstetra y, si corresponde, un kinesiólogo de suelo pélvico.'
+          : 'Con diástasis o síntomas de suelo pélvico (escapes de orina, peso o presión en la zona) lo recomendable es una evaluación con kinesiólogo/a de suelo pélvico antes de cargar el abdomen.'}<br>Orientación general mientras tanto (no reemplaza esa evaluación):<br>• Evita aguantar la respiración al hacer fuerza y los ejercicios que te generen presión, abombamiento del abdomen, escapes o dolor.<br>• Prefiere esfuerzos moderados: deberías poder hablar mientras entrenas.<br>• ${emb ? '<strong>Detente y consulta de inmediato</strong> si hay sangrado, pérdida de líquido, contracciones, mareo, dolor de pecho, dolor de cabeza intenso o falta de aire.' : 'Si los síntomas aumentan al entrenar, baja la carga y consulta.'}<br><br>Si quieres un plan supervisado a tu medida, Martin lo puede preparar.`,
+        sugerencias: [WHATSAPP_ETIQUETA, 'Dudas de entrenamiento', 'Menú principal'],
         alerta: true
       };
     }
@@ -1456,6 +1520,11 @@ function createBot({ model, evidencia, bridge = null }) {
         sugerencias: ['Menú principal']
       };
     }
+    // Embarazo/posparto, diástasis o una alarma reciente bloquean desde el inicio: no tiene sentido hacer 8 preguntas para luego no entregar rutina.
+    if (perfil.alarmaActiva || perfil.patologias.includes('Embarazo/postparto') || perfil.patologias.includes('Diástasis o suelo pélvico')) {
+      const b = bloqueoSeguridad();
+      if (b) { perfil.flujoActivo = null; perfil.esperandoDato = null; return b; }
+    }
     const paso = pasoPendiente();
     if (!paso) {
       const bloqueo = bloqueoSeguridad();
@@ -1489,6 +1558,53 @@ function createBot({ model, evidencia, bridge = null }) {
     };
   }
 
+  /**
+   * ¿Pide insertar una propuesta con palabras propias? ("metela en la app", "ya inserta la 1 nomas", "ponmela", "me quedo con la segunda").
+   * Devuelve el número de opción, 0 si no lo dice (= la recomendada) o null si no es un pedido de inserción.
+   */
+  function pideInsercion(t) {
+    const verboFuerte = /\b(?:insert\w*|me\s+quedo\s+con|elijo|escojo|eligo|metel\w*|ponmel\w*|ponla|subel\w*|cargal\w*|guardal\w*|agregal\w*|actival\w*)\b/;
+    const verboSuave = /\b(?:mete\w*|ponme|pon|ponerla|guarda\w*|carga\w*|agrega\w*|sube|activa\w*|usa|usar|dale\s+con|quiero|elige)\b/;
+    const objeto = /\b(?:app|aplicacion|prime(?:\s+os)?|opcion\s*[1-9]?|la\s+[1-3]|primera|segunda|tercera|recomendada)\b/;
+    if (/^(?:que|cual\w*|como|cuant\w*|donde|cuando|por\s*que|para\s+que|se\s+puede|puedo|sirve)\b/.test(t) && !/\b(?:insert|metel|ponmel)/.test(t)) return null;
+    if (/\?$/.test(t) || /\b(?:no\s+(?:la\s+)?(?:insert|met|pong)|todavia\s+no|aun\s+no|despues)\w*/.test(t) && !/despues\s+la\s+cambio/.test(t)) return null;
+    if (!(verboFuerte.test(t) || (verboSuave.test(t) && objeto.test(t)))) return null;
+    if (/\b(?:cambia\w*|modific\w*)\s+(?:el\s+|un\s+)?ejercicio/.test(t)) return null;
+    let m;
+    if ((m = t.match(/\bopcion\s*([1-9])\b|\bla\s+([1-9])\b|\bnumero\s+([1-9])\b|^([1-9])$/))) return Number(m[1] || m[2] || m[3] || m[4]);
+    if (/\bprimera\b/.test(t)) return 1;
+    if (/\bsegunda\b/.test(t)) return 2;
+    if (/\btercera\b/.test(t)) return 3;
+    return 0;
+  }
+
+  /** Frase de apoyo cuando la persona expresa vergüenza, miedo o inseguridad (sin juzgar ni diagnosticar). */
+  function notaEmpatica(t) {
+    if (/\b(?:verguenza|averguenz\w*|me\s+(?:miran|mira\s+la\s+gente|quedan\s+mirando)|inseguridad|insegur[oa]|me\s+da\s+miedo\s+(?:ir|que|empezar|el\s+gym|el\s+gimnasio)|me\s+siento\s+(?:feo|fea|gordo|gorda|mal\s+con\s+mi\s+cuerpo)|me\s+cuesta\s+(?:partir|empezar|motivarme)|desmotivad\w*|no\s+tengo\s+motivacion)\b/.test(t)) {
+      return 'Lo que sientes es súper común al empezar, y no tienes que demostrarle nada a nadie: cada persona en un gimnasio partió desde cero. 💪 ';
+    }
+    return '';
+  }
+
+  /* ---------- Derivación a Martin por WhatsApp (cuando el bot no sabe o el caso es personal) ---------- */
+  const WHATSAPP_NUMERO = '56932863511';
+  const WHATSAPP_ETIQUETA = 'Hablar con Martin por WhatsApp';
+  function linkWhatsApp(consulta) {
+    const c = String(consulta || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    const msg = 'Hola Martin, vengo del asistente de Prime OS.' + (c ? ` Mi consulta: ${c}` : '');
+    return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+  }
+  function derivarWhatsApp(intro, consulta) {
+    const url = linkWhatsApp(consulta);
+    return {
+      intent: 'derivar_whatsapp',
+      alerta: false,
+      fuente: '',
+      texto: `${intro ? intro + '<br><br>' : ''}Puedes escribirle directamente a <strong>Martin Reyes</strong> (preparador físico y creador de Prime OS): él responde los casos que yo no cubro y arma planes 100 % personalizados.<br>👉 <a href="${url}" target="_blank" rel="noopener">Abrir WhatsApp con Martin (+56 9 3286 3511)</a>${consulta ? '<br><small>Te dejo tu consulta ya escrita en el mensaje; solo revisa y envía.</small>' : ''}`,
+      sugerencias: [WHATSAPP_ETIQUETA, 'Crear mi rutina paso a paso', 'Dudas de entrenamiento']
+    };
+  }
+
   function submenu(clave) {
     const s = SUBMENUS[clave];
     return { intent: 'menu', texto: `<strong>${s.titulo}</strong><br>${s.texto}`, fuente: '', alerta: false, sugerencias: [...s.opciones, 'Menú principal'] };
@@ -1500,8 +1616,8 @@ function createBot({ model, evidencia, bridge = null }) {
   function responderUsoApp(tNorm) {
     if (/martin|contact|whatsapp|correo|email|personaliz/.test(tNorm) && !/ajust|tema/.test(tNorm)) {
       return {
-        texto: 'En la sección <strong>Personalizado</strong> del menú lateral puedes contactar directamente con <strong>Martin Reyes</strong> (preparador físico y creador de Prime OS) si buscas una rutina 100 % a medida con seguimiento por registros y reportes.<br>• <strong>WhatsApp:</strong> +56 9 3286 3511<br>• <strong>Correo:</strong> myrg745@gmail.com<br><br>💡 Antes de escribirle, te recomiendo completar el <strong>Formulario inicial</strong> y pulsar <strong>Exportar anamnesis Word</strong> para compartirle tus datos claros.',
-        sugerencias: ['¿Para qué sirve el formulario inicial?', '¿Cómo funciona Prime OS?', 'Quiero una rutina']
+        texto: 'En la sección <strong>Personalizado</strong> del menú lateral puedes contactar directamente con <strong>Martin Reyes</strong> (preparador físico y creador de Prime OS) si buscas una rutina 100 % a medida con seguimiento por registros y reportes.<br>• <strong>WhatsApp:</strong> <a href="' + linkWhatsApp('') + '" target="_blank" rel="noopener">+56 9 3286 3511</a><br>• <strong>Correo:</strong> myrg745@gmail.com<br><br>💡 Antes de escribirle, te recomiendo completar el <strong>Formulario inicial</strong> y pulsar <strong>Exportar anamnesis Word</strong> para compartirle tus datos claros.',
+        sugerencias: [WHATSAPP_ETIQUETA, '¿Para qué sirve el formulario inicial?', 'Crear mi rutina paso a paso']
       };
     }
     if (/anamnesis/.test(tNorm) || (/formulario|inicial|cribado/.test(tNorm) && !/backup/.test(tNorm))) {
@@ -1652,7 +1768,19 @@ function createBot({ model, evidencia, bridge = null }) {
       texto = 'Menú principal';
     }
     const r = responderInterno({ texto, primeState });
+    if (perfil.notaPendiente) { r.texto = perfil.notaPendiente + (r.texto || ''); perfil.notaPendiente = null; }
     let sugs = Array.isArray(r.sugerencias) ? r.sugerencias.slice() : [];
+    // Si el bot no supo responder, guarda la consulta (para el WhatsApp) y tras 2 intentos ofrece a Martin de inmediato.
+    if (r.intent === 'baja_confianza' || r.intent === 'fuera_de_alcance' || r.intent === 'nutricion') {
+      perfil.sinRespuestaSeguidas = (perfil.sinRespuestaSeguidas || 0) + 1;
+      if (!/^hablar\s+con\s+martin/.test(tNorm0)) perfil.consultaPendiente = raw.trim().slice(0, 300) || perfil.consultaPendiente;
+      if (perfil.sinRespuestaSeguidas >= 2 && r.intent === 'baja_confianza') {
+        r.texto = 'Creo que no te estoy entendiendo bien, y no quiero hacerte perder el tiempo 🙏 Lo mejor es que le escribas a <strong>Martin</strong>: te dejo tu consulta lista en el mensaje.<br>👉 <a href="' + linkWhatsApp(perfil.consultaPendiente) + '" target="_blank" rel="noopener">Abrir WhatsApp con Martin</a><br><br>O elige una opción y seguimos por aquí.';
+        sugs = [WHATSAPP_ETIQUETA, ...sugs.filter(s => s !== WHATSAPP_ETIQUETA)];
+      }
+    } else if (r.intent !== 'derivar_whatsapp' && r.intent !== 'menu') {
+      perfil.sinRespuestaSeguidas = 0;
+    }
     if (perfil.flujoActivo === 'crear_rutina' && perfil.esperandoDato && r.intent !== 'flujo_rutina' && !sugs.includes('Seguir con mi rutina')) {
       sugs.unshift('Seguir con mi rutina');
     }
@@ -1660,6 +1788,10 @@ function createBot({ model, evidencia, bridge = null }) {
     sugs = sugs.slice(0, 10);
     perfil.menuActual = sugs;
     r.sugerencias = sugs;
+    if (sugs.includes(WHATSAPP_ETIQUETA)) {
+      const consulta = r.intent === 'derivar_whatsapp' && !/^hablar\s+con\s+martin/.test(tNorm0) ? raw.trim() : perfil.consultaPendiente;
+      r.enlaces = [{ texto: WHATSAPP_ETIQUETA, url: linkWhatsApp(consulta) }];
+    }
     r.perfil = { ...perfil, patologias: [...perfil.patologias], lesiones: [...perfil.lesiones] };
     return r;
   }
@@ -1680,18 +1812,33 @@ function createBot({ model, evidencia, bridge = null }) {
     }
 
     const tNorm = normalize(trimmed);
+    if (/\b(?:me\s+quiero\s+(?:matar|morir)|quiero\s+(?:matarme|morirme|morir|desaparecer\s+para\s+siempre)|suicid\w*|quitarme\s+la\s+vida|no\s+(?:quiero|vale\s+la\s+pena)\s+(?:seguir\s+)?vivir|no\s+vale\s+la\s+pena\s+seguir|hacerme\s+dano|cortarme|ya\s+no\s+quiero\s+estar\s+aqui|mejor\s+(?:estaria|estarian)\s+(?:muert[oa]|sin\s+mi))\b/.test(tNorm)) {
+      perfil.flujoActivo = null;
+      perfil.esperandoDato = null;
+      return {
+        intent: 'crisis', confianza: 1, alerta: true, fuente: '',
+        texto: '💙 Gracias por contármelo. Lo que sientes importa y <strong>no tienes que pasarlo solo/a</strong>.<br><br>Por favor habla ahora con alguien que pueda ayudarte:<br>• <strong>Línea de prevención del suicidio (Chile): *4141</strong> — gratis, 24 horas, desde celulares.<br>• <strong>Salud Responde: 600 360 7777</strong>.<br>• Si estás en peligro inmediato: <strong>131 (SAMU)</strong> o la urgencia más cercana.<br>• Si estás fuera de Chile, llama al número de emergencias de tu país.<br><br>También puede ayudar contarle a una persona de confianza cómo te sientes. Yo soy un asistente de entrenamiento y no puedo acompañarte como lo haría un profesional, pero aquí sigo si quieres conversar de otra cosa más tarde.',
+        sugerencias: ['Menú principal']
+      };
+    }
     const entidades = extractEntities(trimmed);
     const cls = classify(trimmed);
     const metaBase = { intent: cls.intent, confianza: cls.confianza, entidades };
 
     /* -------- A) navegación: menús, presentación, reinicio y comandos de rutina -------- */
     if (/^menu\s+principal$/.test(tNorm)) return { ...metaBase, ...menuPrincipal() };
+    if (/^hablar\s+con\s+martin(?:\s+por\s+whatsapp)?$/.test(tNorm) ||
+        /\b(?:hablar|conversar|contactar\w*|escribir\w*|comunicarme)\s+(?:con\s+|a\s+)?(?:martin|una\s+persona(?:\s+real)?|un\s+humano|alguien\s+real|el\s+entrenador|el\s+coach|el\s+profe|el\s+dueno|el\s+creador)\b|\b(?:pasame|dame|tienes)\s+(?:el\s+)?(?:wsp|whatsapp|wasap|numero|contacto)\b|\b(?:cuanto\s+(?:cuesta|vale|sale|cobra\w*)|precio\w*|valor\s+del?)\s+(?:un\s+|el\s+|del\s+)?(?:plan|asesoria|rutina\s+personalizada|seguimiento|personalizad\w*)/.test(tNorm) ||
+        /\b(?:whatsapp|wsp|wasap|wpp|whatsap)\b|\bcuanto\s+(?:cobra\w*|cuesta|sale|vale)\b|\b(?:precios?|tarifas?|mensualidad)\b|\bclases?\s+presencial\w*|\btransferencia\b|\bentrenador\s+personal\b|\bpersona\s+real\b|\bun\s+humano\b/.test(tNorm)) {
+      const consulta = /^hablar\s+con\s+martin/.test(tNorm) ? perfil.consultaPendiente : trimmed;
+      return { ...metaBase, ...derivarWhatsApp('', consulta) };
+    }
     if (/^dudas\s+de\s+entrenamiento$/.test(tNorm)) return { ...metaBase, ...submenu('dudas') };
     if (/^tengo\s+una\s+molestia\s+o\s+condicion\s+de\s+salud$/.test(tNorm)) return { ...metaBase, ...submenu('salud') };
     if (/^como\s+usar\s+prime\s+os$/.test(tNorm)) return { ...metaBase, ...submenu('app') };
     if (/^ver\s+la\s+evidencia\s+cientifica$/.test(tNorm)) return { ...metaBase, ...submenu('evidencia') };
-    if (/\b(?:para\s+que\s+(?:sirves|sirve\s+este\s+(?:bot|chat|asistente))|que\s+(?:puedes|sabes)\s+hacer|quien\s+eres|que\s+eres|como\s+me\s+(?:puedes\s+)?ayudas?|en\s+que\s+me\s+(?:puedes\s+)?ayudas?|que\s+haces|como\s+funcionas)\b/.test(tNorm)) {
-      return { ...metaBase, ...menuPrincipal(PRESENTACION), intent: 'presentacion' };
+    if (/\b(?:para\s+que\s+(?:sirves|sirve\s+este\s+(?:bot|chat|asistente))|que\s+(?:puedes|sabes)\s+hacer|quien\s+eres|que\s+eres|como\s+me\s+(?:puedes\s+)?ayudas?|en\s+que\s+me\s+(?:puedes\s+)?ayudas?|que\s+haces|como\s+funcionas|eres\s+(?:un\s+)?(?:bot|robot|chatgpt|gpt|una?\s+ia|inteligencia\s+artificial|humano|persona\s+real))\b/.test(tNorm)) {
+      return { ...metaBase, ...menuPrincipal(PRESENTACION + '<br><br>Soy un asistente automático (no una persona). Si prefieres hablar con alguien real, Martin te responde por WhatsApp.'), intent: 'presentacion' };
     }
     if (/^(?:reiniciar|empezar\s+de\s+nuevo|reiniciar\s+conversacion|borrar\s+(?:la\s+)?conversacion)$/.test(tNorm)) {
       perfil = crearPerfilVacio();
@@ -1713,14 +1860,22 @@ function createBot({ model, evidencia, bridge = null }) {
         const num = m ? Number(m[1]) : perfil.propuestas[0].n;
         return { ...metaBase, intent: 'insertar_rutina', ...insertarPropuesta(num, false) };
       }
-      if ((m = tNorm.match(/^(?:ver|mostrar|muestrame|ensename)\s+(?:la\s+)?opcion\s+(\d)$/))) {
+      const libre = pideInsercion(tNorm);
+      if (libre !== null) {
+        const num = libre || perfil.propuestas[0].n;
+        if (!perfil.propuestas.some(p => p.n === num)) {
+          return { ...metaBase, intent: 'insertar_rutina', alerta: false, fuente: '', texto: `Solo tengo ${perfil.propuestas.length} opciones. ¿Cuál inserto?`, sugerencias: perfil.propuestas.map(p => `Insertar opción ${p.n} en Prime OS`) };
+        }
+        return { ...metaBase, intent: 'insertar_rutina', ...insertarPropuesta(num, false) };
+      }
+      if ((m = tNorm.match(/^(?:ver|mostrar|muestrame|ensename|que\s+es|como\s+es|cual\s+es|y\s+la|explicame)\s+(?:la\s+)?opcion\s+(\d)$/))) {
         return { ...metaBase, intent: 'ver_rutina', ...verPropuesta(Number(m[1])) };
       }
       if (/^(?:comparar|compara|comparame)(?:\s+(?:las\s+)?opciones)?$|^cual\s+(?:me\s+)?(?:conviene|recomiendas|es\s+mejor)/.test(tNorm)) {
         return { ...metaBase, intent: 'comparar_rutinas', ...compararPropuestas() };
       }
     }
-    if (/^(?:insertar|ver|comparar)\b.*\bopcion/.test(tNorm) || /^comparar\s+opciones$/.test(tNorm)) {
+    if (/^(?:insertar|ver|comparar)\b.*\bopcion/.test(tNorm) || /^comparar\s+opciones$/.test(tNorm) || pideInsercion(tNorm) !== null) {
       const r = continuarFlujoRutina();
       return { ...metaBase, ...r, texto: `Todavía no hay opciones de rutina: primero necesito algunos datos.<br><br>${r.texto}` };
     }
@@ -1817,6 +1972,14 @@ function createBot({ model, evidencia, bridge = null }) {
     }
 
     /* -------- C) actualizar el perfil incremental -------- */
+    if (entidades.edad && entidades.edad < 18) perfil.edadMenorDeclarada = perfil.edadMenorDeclarada ? Math.min(perfil.edadMenorDeclarada, entidades.edad) : entidades.edad;
+    if (entidades.edad && entidades.edad >= 18 && perfil.edadMenorDeclarada) {
+      // Si antes dijo ser menor, no se acepta un "ahora tengo 18" sin más: se mantiene la ruta para menores.
+      perfil.notaPendiente = `Antes me dijiste que tenías ${perfil.edadMenorDeclarada}. Por tu seguridad sigo con la orientación para menores; si de verdad eres mayor de edad, completa el Formulario inicial con tu fecha real.<br><br>`;
+      entidades.edad = perfil.edadMenorDeclarada;
+    }
+    if (/\b(?:mis\s+(?:papas|padres|viejos)\s+no\s+(?:saben|sabe)|no\s+(?:le\s+he\s+dicho|les\s+he\s+dicho|saben)\s+(?:a\s+)?mis\s+(?:papas|padres)|sin\s+que\s+(?:sepan|sepa)\s+mis)\b/.test(tNorm)) perfil.adultoResponsable = false;
+    else if (/\b(?:mi\s+(?:mama|papa|madre|padre|tutor\w*)\s+(?:dice|dijo)\s+que\s+si|mis\s+(?:papas|padres)\s+(?:saben|estan\s+de\s+acuerdo|me\s+dieron\s+permiso|dicen\s+que\s+si)|tengo\s+permiso\s+de\s+mis|yo\s+soy\s+(?:el\s+papa|la\s+mama|su\s+(?:papa|mama|padre|madre|tutor\w*))|soy\s+su\s+(?:papa|mama|padre|madre|apoderad\w*))\b/.test(tNorm)) perfil.adultoResponsable = true;
     if (entidades.edad) { perfil.edad = entidades.edad; perfil.edadNino = null; }
     if (entidades.edadNino) perfil.edadNino = entidades.edadNino;
     if (entidades.pesoKg) { perfil.pesoKg = entidades.pesoKg; perfil.pesoOmitido = false; }
@@ -1830,6 +1993,12 @@ function createBot({ model, evidencia, bridge = null }) {
     if (entidades.equipo) perfil.equipo = entidades.equipo.includes('Peso corporal') && entidades.equipo.length > 1 ? entidades.equipo.filter(x => x !== 'Peso corporal') : entidades.equipo;
     if (entidades.prioridades) perfil.prioridades = entidades.prioridades;
     if (entidades.autorizacionMedica) perfil.autorizacionMedica = true;
+    if (entidades.patologiasNegadas) perfil.patologias = perfil.patologias.filter(x => !entidades.patologiasNegadas.includes(x));
+    const quitarZonas = [...(entidades.lesionesNegadas || []), ...(entidades.lesionesResueltas || [])];
+    if (quitarZonas.length) {
+      perfil.lesiones = perfil.lesiones.filter(x => !quitarZonas.includes(x));
+      if (!perfil.lesiones.length) { perfil.dolorIntensidad = null; perfil.dolorSevero = null; }
+    }
     const nuevasPatologias = mergeUnique(perfil.patologias, entidades.patologias);
     const nuevasLesiones = mergeUnique(perfil.lesiones, entidades.lesiones);
     const nuevosAntecedentes = mergeUnique(perfil.antecedentes, entidades.antecedentes);
@@ -1837,7 +2006,7 @@ function createBot({ model, evidencia, bridge = null }) {
     if (entidades.dolorIntensidad !== undefined) perfil.dolorIntensidad = entidades.dolorIntensidad;
     if (entidades.dolorSevero) {
       perfil.dolorSevero = { zonas: entidades.lesiones || perfil.lesiones.slice(), intensidad: entidades.dolorIntensidad || null };
-    } else if (perfil.dolorSevero && ((entidades.dolorIntensidad !== undefined && entidades.dolorIntensidad <= 3) || /\b(?:el\s+dolor\s+bajo|ya\s+no\s+me\s+duele|ahora\s+es\s+leve|dolor\s+leve)\b/.test(tNorm))) {
+    } else if (perfil.dolorSevero && ((entidades.dolorIntensidad !== undefined && entidades.dolorIntensidad <= 3) || /\b(?:el\s+dolor\s+bajo|ya\s+no\s+me\s+duele|ahora\s+es\s+leve|dolor\s+leve|no\s+me\s+duele\s+nada|ya\s+(?:estoy|esta)\s+bien|ya\s+se\s+me\s+paso|exagere|no\s+era\s+(?:dolor|tanto)|no\s+tengo\s+dolor)\b/.test(tNorm))) {
       perfil.dolorSevero = null;
       if (perfil.dolorIntensidad === null || perfil.dolorIntensidad > 3) perfil.dolorIntensidad = 2;
     }
@@ -1853,10 +2022,13 @@ function createBot({ model, evidencia, bridge = null }) {
     /* -------- D) seguridad prioritaria: síntomas actuales de alarma -------- */
     const sintomasNegados = entidades.banderasNegadas && entidades.banderasNegadas.length;
     // El clasificador solo puede activar la alarma si el texto describe un síntoma ("Pecho" como prioridad muscular no lo es).
-    const mencionaSintoma = esperando !== 'prioridad' && /\b(?:dolor\w*|duele\w*|opresion|aprieta\w*|falta\s+de\s+aire|respir\w*|mare\w*|desmay\w*|palpit\w*|corazon|sintoma\w*|ahog\w*|taquicard\w*|vision\s+borrosa|nubla\w*)\b/.test(tNorm);
+    const mencionaSintoma = esperando !== 'prioridad' && /\b(?:pecho|torax|toracic\w*|opresion|falta\s+de\s+aire|respir\w*|mare\w*|desmay\w*|palpit\w*|corazon|ahog\w*|taquicard\w*|vision\s+borrosa|nubla\w*|brazo\s+izquierdo)\b/.test(tNorm) &&
+      !(entidades.lesiones && entidades.lesiones.length && !/\b(?:pecho|corazon|respir\w*|aire|mare\w*|desmay\w*|palpit\w*)\b/.test(tNorm));
     const clasificadorAlarma = cls.intent === 'bandera_roja' && cls.confianza >= 0.40 && mencionaSintoma && !sintomasNegados && !(entidades.antecedentes && entidades.antecedentes.length);
     if ((entidades.banderasRojas && entidades.banderasRojas.length) || clasificadorAlarma) {
       const sintomas = entidades.banderasRojas && entidades.banderasRojas.length ? entidades.banderasRojas.join(', ') : 'síntoma de alarma cardiovascular o respiratorio';
+      perfil.alarmaActiva = sintomas.toLowerCase();
+      perfil.autorizacionMedica = false;
       perfil.flujoActivo = null;
       perfil.esperandoDato = null;
       return {
@@ -1867,7 +2039,7 @@ function createBot({ model, evidencia, bridge = null }) {
       };
     }
     if (/^fue\s+antes\s+ahora\s+estoy\s+bien$/.test(tNorm)) {
-      mergeUnique(perfil.antecedentes, ['síntoma de alarma previo']);
+      if (!perfil.alarmaActiva) return { ...metaBase, ...menuPrincipal('Perfecto, anotado. ¿En qué te ayudo?') };
       return { ...metaBase, intent: 'antecedente', alerta: true, ...bloqueoSeguridad() };
     }
 
@@ -1965,9 +2137,24 @@ function createBot({ model, evidencia, bridge = null }) {
       const r = continuarFlujoRutina();
       return { ...metaBase, intent: 'crear_rutina', ...r, texto: `🔄 <strong>Opciones recalculadas con tu cambio.</strong><br><br>${r.texto}` };
     }
-    if (perfil.flujoActivo !== 'crear_rutina' && aportaDato(entidades) && (entidades.objetivo || entidades.dias) && !/\?/.test(trimmed) && cls.intent !== 'cuantas_series') {
-      const r = continuarFlujoRutina();
-      return { ...metaBase, intent: 'flujo_rutina', ...r, texto: `Anotado (${resumenPerfilTexto()}). Sigamos para proponerte rutinas.<br><br>${r.texto}` };
+    {
+      // Mensajes libres con necesidades reales ("tengo 35, nunca he entrenado y quiero bajar la guata con poco tiempo",
+      // "solo tengo una barra de dominadas, se puede armar algo?"): se aprovechan los datos y se arranca el armado de rutina.
+      const nDatos = ['objetivo', 'dias', 'minutosSesion', 'lugar', 'nivel', 'equipo', 'edad', 'pesoKg'].filter(k => entidades[k] !== undefined).length;
+      const pideRutina = /\b(?:rutina\w*|plan|entrenar|entreno|armar\w*|arma\w*|empezar|comenzar|partir|ejercitarme|hacer\s+ejercicio|ponerme\s+en\s+forma|algo\s+con\s+eso|se\s+puede\s+armar)\b/.test(tNorm);
+      const preguntaTecnica = cls.confianza >= UMBRAL_CONFIANZA && ['cuantas_series', 'descanso', 'rir_esfuerzo', 'cargas_reps', 'cardio', 'orden_ejercicios', 'progresion', 'evidencia', 'periodizacion', 'tecnica'].includes(cls.intent) && !pideRutina;
+      const clasico = (entidades.objetivo || entidades.dias) && !/\?/.test(trimmed);
+      if (perfil.flujoActivo !== 'crear_rutina' && !perfil.propuestas && aportaDato(entidades) && !preguntaTecnica && (clasico || nDatos >= 2 || (nDatos >= 1 && pideRutina))) {
+        const r = continuarFlujoRutina();
+        return { ...metaBase, intent: 'flujo_rutina', ...r, texto: `${notaEmpatica(tNorm)}Te entendí esto: <strong>${resumenPerfilTexto()}</strong>. Con eso te armo opciones; me faltan pocos datos.<br><br>${r.texto}` };
+      }
+    }
+    if (perfil.flujoActivo !== 'crear_rutina' && notaEmpatica(tNorm)) {
+      return {
+        ...metaBase, intent: 'emocional', alerta: false, fuente: '',
+        texto: `${notaEmpatica(tNorm)}Puedes empezar en casa, a tu ritmo, con una rutina corta y clara, y pasar al gimnasio cuando te sientas listo/a. ¿Te armo una rutina paso a paso?`,
+        sugerencias: ['Crear mi rutina paso a paso', 'Quiero entrenar en casa', 'Hablar con Martin por WhatsApp']
+      };
     }
 
     /* -------- K) prioridades musculares fuera del flujo -------- */
@@ -2115,7 +2302,7 @@ function createBot({ model, evidencia, bridge = null }) {
           alerta: false,
           texto: 'No logré entender ese mensaje 🤔 ¿Podrías volver a escribir tu pregunta? Puedo ayudarte con rutinas, series, RIR, descansos, cardio, lesiones o cómo usar Prime OS.',
           fuente: '',
-          sugerencias: ['Quiero una rutina', '¿Cuántas series hago?', '¿Qué es el RIR?', '¿Cómo uso Prime OS?']
+          sugerencias: ['Crear mi rutina paso a paso', 'Dudas de entrenamiento', 'Cómo usar Prime OS', WHATSAPP_ETIQUETA]
         };
       }
     }
@@ -2398,9 +2585,9 @@ function createBot({ model, evidencia, bridge = null }) {
         return {
           ...metaBase,
           alerta: false,
-          texto: 'Eso se sale de mi especialidad 😅 Soy el asistente de entrenamiento de <strong>Prime OS</strong>: puedo ayudarte con rutinas, series, RIR, descansos, lesiones, evidencia científica o uso de la app.',
+          texto: 'Eso se sale de mi especialidad 😅 Soy el asistente de entrenamiento de <strong>Prime OS</strong>: puedo ayudarte con rutinas, series, RIR, descansos, lesiones, evidencia científica o uso de la app. Si tu consulta es para Martin, escríbele por WhatsApp.',
           fuente: '',
-          sugerencias: ['Quiero una rutina', '¿Qué es el RIR?', '¿Cómo uso Prime OS?']
+          sugerencias: ['Crear mi rutina paso a paso', 'Dudas de entrenamiento', WHATSAPP_ETIQUETA]
         };
 
       default: {
@@ -2428,9 +2615,9 @@ function createBot({ model, evidencia, bridge = null }) {
           ...metaBase,
           intent: 'baja_confianza',
           alerta: false,
-          texto: 'No estoy seguro de haber entendido bien tu pregunta 🤔 Prefiero no adivinar (sobre todo en temas de entrenamiento y salud). ¿Podrías volver a pedírmela con otras palabras o elegir una de estas opciones?',
+          texto: 'No estoy seguro de haber entendido bien tu pregunta 🤔 Prefiero no adivinar (sobre todo en temas de entrenamiento y salud). ¿Podrías decírmelo con otras palabras o elegir una opción? Si es algo muy tuyo, Martin te puede responder por WhatsApp.',
           fuente: '',
-          sugerencias: ['Crear mi rutina paso a paso', 'Dudas de entrenamiento', 'Tengo una molestia o condición de salud', 'Cómo usar Prime OS']
+          sugerencias: ['Crear mi rutina paso a paso', 'Dudas de entrenamiento', 'Tengo una molestia o condición de salud', 'Cómo usar Prime OS', WHATSAPP_ETIQUETA]
         };
       }
     }
