@@ -1154,95 +1154,138 @@ function renderEvidenceSettings(){
 }
 function renderHome(){ const hasRoutine=Object.values(state.routine||{}).some(week=>Object.values(week||{}).some(day=>(day?.exercises||[]).length>0)); const imported=!state.planMeta.generated&&hasRoutine; const days=Number(state.planMeta?.days||state.profile?.days||0); $("#homePlanTitle").textContent=state.planMeta.generated?`${state.planMeta.goal} · ${state.planMeta.days} días`:imported?`Rutina cargada · ${days||"—"} días`:"Sin rutina generada"; $("#homeDays").textContent=(state.planMeta.generated||imported)?(days||"—"):"—"; $("#homeLevel").textContent=state.planMeta.generated?state.planMeta.level:imported?"Cargada":"—"; $("#homeGoal").textContent=state.planMeta.generated?state.planMeta.goal:imported?"Rutina importada":"—"; $("#homeRisk").textContent=state.profile.risk||"Sin evaluar";}
 function exerciseOptions(group, selected){return (EXERCISE_LIBRARY[group]||EXERCISE_LIBRARY.General).map(e=>`<option value="${escapeHtml(e.name)}" ${e.name===selected?"selected":""}>${escapeHtml(e.name)}</option>`).join("");}
-function registerCard(e,idx){
+function rgNum(v){const m=String(v??"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?Number(m[0]):NaN;}
+function rgFirstNum(v){const n=rgNum(v);return Number.isFinite(n)?String(n):"";}
+function rgRestSeconds(rest){
+  const t=String(rest||"").toLowerCase().replace(",",".");
+  const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);if(!nums.length)return 90;
+  const avg=nums.length>1?(nums[0]+nums[1])/2:nums[0];
+  return /min/.test(t)?avg*60:avg;
+}
+function rgMonogram(group){
+  const g=String(group||"General").normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const parts=g.split(/[\s/]+/).filter(Boolean);
+  return (parts.length>1?parts[0][0]+parts[1][0]:g.slice(0,2)).toUpperCase();
+}
+function rgLastPerformance(name,excludeId){
+  const target=String(name||"").trim().toLowerCase();if(!target)return null;
+  const list=(state.sessions||[]).filter(s=>s&&s.id!==excludeId).slice().sort((a,b)=>String(b.performedDate||"").localeCompare(String(a.performedDate||""))||(Number(b.id)||0)-(Number(a.id)||0));
+  for(const s of list){
+    const ex=(s.exercises||[]).find(x=>String(x.name||"").trim().toLowerCase()===target);
+    if(!ex)continue;
+    const sets=(ex.sets||[]).filter(x=>x&&(String(x.weight||"").trim()||String(x.reps||"").trim()));
+    if(!sets.length)continue;
+    return {date:s.performedDate||"",sets};
+  }
+  return null;
+}
+function rgLastText(last){
+  if(!last)return "";
+  const best=last.sets.reduce((a,b)=>(rgNum(b.weight)||0)>(rgNum(a.weight)||0)?b:a,last.sets[0]);
+  const w=String(best.weight||"").trim(),r=String(best.reps||"").trim();
+  return `${w?w+" kg":"—"}${r?" × "+r:""}`;
+}
+function registerCard(e,idx,opts={}){
+  const source=opts.source||"routine",key=opts.key||"",open=!!opts.open,last=opts.last||null;
+  const savedCount=Number(opts.savedCount)||0;
+  const setsCount=Math.max(1,savedCount||Number(e.sets)||1);
   const phaseLabel=e.periodizationNote||e.phase||"";
-  const setsCount=Math.max(1,Number(e.sets)||1);
-  return `<div class="exercise-row" data-mode="register" data-index="${idx}">
-    <div class="reg-card-head">
-      <div class="reg-card-title">
+  const rir=e.targetRir||"—";
+  const restLabel=e.rest||"—";
+  const wPh=i=>{const s=last?.sets?.[i]||last?.sets?.[last.sets.length-1];const w=String(s?.weight||"").trim();return w?w:"kg";};
+  const line=s=>`<div class="set-line" data-set-index="${s}">
+        <span class="reg-set-label"><strong class="reg-set-num">${s+1}</strong><small>Serie ${s+1} · ${escapeHtml(e.reps)} · RIR ${escapeHtml(rir)}</small></span>
+        <input data-set="${s}" data-field="weight" inputmode="decimal" enterkeyhint="next" placeholder="${escapeHtml(wPh(s))}" aria-label="Peso en kg, serie ${s+1}">
+        <input data-set="${s}" data-field="repsDone" inputmode="numeric" enterkeyhint="next" placeholder="${escapeHtml(e.reps)}" aria-label="Repeticiones, serie ${s+1}">
+        <input data-set="${s}" data-field="rir" inputmode="numeric" enterkeyhint="done" placeholder="${escapeHtml(rir)}" aria-label="RIR, serie ${s+1}">
+        <input class="rg-pain" data-set="${s}" data-field="pain" inputmode="numeric" placeholder="0-10" aria-label="Dolor 0 a 10, serie ${s+1}">
+        <label class="reg-done-check" title="Marcar serie hecha"><input data-set="${s}" data-field="done" type="checkbox" aria-label="Serie ${s+1} hecha"><span>✓</span></label>
+        <button type="button" class="ghost set-remove" data-set-index="${s}" title="Quitar serie" aria-label="Quitar serie ${s+1}">×</button>
+      </div>`;
+  return `<div class="exercise-row rg-ex${source==="extra"?" extra-session":""}${open?" is-open":""}" data-mode="register" data-index="${idx}" data-source="${source}"${source==="routine"?` data-key="${escapeHtml(key)}"`:""} data-group="${escapeHtml(e.group)}">
+    <div class="rg-ex-summary" role="button" tabindex="0" aria-expanded="${open}">
+      <span class="rg-ex-badge" aria-hidden="true">${escapeHtml(rgMonogram(e.group))}</span>
+      <span class="rg-ex-name">
         <h4>${idx+1}. ${escapeHtml(e.name)}</h4>
+        <small class="rg-ex-sub">${source==="extra"?'<span class="draft-badge">Extra</span> ':""}${escapeHtml(e.group)}${e.equipment?" · "+escapeHtml(e.equipment):""}</small>
+        <small class="rg-ex-rx">${source==="extra"?'<span class="draft-badge">Extra</span> ':""}${escapeHtml(e.reps)} reps · RIR ${escapeHtml(rir)} · ${escapeHtml(e.group)}</small>
+      </span>
+      <span class="rg-col rg-col-series"><b class="rg-done-count">0/${setsCount}</b><small>Series</small></span>
+      <span class="rg-col rg-col-reps"><b>${escapeHtml(e.reps)}</b><small>Reps</small></span>
+      <span class="rg-col rg-col-rir"><b>${escapeHtml(rir)}</b><small>RIR</small></span>
+      <span class="rg-play" aria-hidden="true">▶</span>
+    </div>
+    <div class="rg-ex-body">
+      <div class="rg-target">
+        <span><b>${Number(e.sets)||setsCount}×${escapeHtml(e.reps)}</b> recomendado</span>
+        <span>RIR <b>${escapeHtml(rir)}</b></span>
+        <span>Descanso <b>${escapeHtml(restLabel)}</b></span>
+        ${phaseLabel?`<span>${escapeHtml(phaseLabel)}</span>`:""}
       </div>
-      <div class="reg-card-pills">
-        <span class="pill reg-pill-group">${escapeHtml(e.group)}</span>
-        ${phaseLabel?`<span class="pill reg-pill-phase">${escapeHtml(phaseLabel)}</span>`:""}
+      <div class="rg-last">
+        <span class="rg-last-text">${last?`Última vez${last.date?" ("+escapeHtml(last.date)+")":""}: <b>${escapeHtml(rgLastText(last))}</b>`:"Primera vez con este ejercicio: elige un peso con el que llegues al RIR objetivo."}</span>
+        <span class="rg-last-actions">
+          ${last?`<button type="button" class="ghost rg-fill" data-fill="last">↺ Repetir última vez</button>`:""}
+          <button type="button" class="ghost rg-fill" data-fill="rec">Usar recomendado</button>
+        </span>
       </div>
-    </div>
-    <div class="reg-meta-grid">
-      <div class="reg-meta-cell"><span>Series / Reps</span><strong>${setsCount} series · ${escapeHtml(e.reps)}</strong></div>
-      <div class="reg-meta-cell"><span>RIR objetivo</span><strong>${escapeHtml(e.targetRir||"—")}</strong></div>
-      <div class="reg-meta-cell"><span>Descanso</span><strong>${escapeHtml(e.rest)}</strong></div>
-      <div class="reg-meta-cell"><span>Intensidad</span><strong>${escapeHtml(e.loadLevel||"Moderado")}</strong></div>
-      <div class="reg-meta-cell"><span>Aparato</span><strong>${escapeHtml(e.equipment)}</strong></div>
-      <div class="reg-meta-cell"><span>Objetivo</span><strong>${escapeHtml(e.objective)}</strong></div>
-    </div>
-    <div class="reg-quick-tools">
-      <button type="button" class="ghost reg-rec-toggle" aria-expanded="false">Recomendaciones</button>
-      <button type="button" class="ghost reg-edit-toggle" aria-expanded="false">Cambiar / editar</button>
-    </div>
-    <div class="reg-rec-panel">
-      <div class="reg-rec-item"><strong>Cómo hacerlo</strong><span>${escapeHtml(e.how)}</span></div>
-      <div class="reg-rec-item"><strong>Recomendación</strong><span>${escapeHtml(e.recommendation)}</span></div>
-      <div class="reg-rec-item"><strong>Guía de intensidad</strong><span>${escapeHtml(e.loadGuide||"Punto de partida adaptable al objetivo y RIR.")}</span></div>
-      ${e.restrictionNote?`<div class="reg-rec-item reg-rec-warn"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
-    </div>
-    <div class="reg-edit-panel">
-      <div class="library-grid three">
-        <label>Grupo muscular
-          <select data-lib-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
-        </label>
-        <label>Ejercicio
-          <select data-lib-field="name">${exerciseOptions(e.group,e.name)}</select>
-        </label>
-        <label>Intensidad / peso
-          <select data-lib-field="loadLevel">
-            <option ${e.loadLevel==="Bajo"?"selected":""}>Bajo</option>
-            <option ${e.loadLevel==="Moderado"?"selected":""}>Moderado</option>
-            <option ${e.loadLevel==="Alto"?"selected":""}>Alto</option>
-          </select>
-        </label>
-      </div>
-      <button class="ghost manual-toggle" type="button">Editar detalles manualmente</button>
-      <div class="manual-fields">
-        <div class="field-labels"><span>Ejercicio</span><span>Grupo</span><span>Series</span><span>Reps</span><span>Descanso</span></div>
-        <div class="exercise-edit">
-          <input data-field="name" value="${escapeHtml(e.name)}" placeholder="Ejercicio">
-          <select data-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
-          <input data-field="sets" type="number" min="1" value="${e.sets}">
-          <input data-field="reps" value="${escapeHtml(e.reps)}" placeholder="Reps">
-          <input data-field="rest" value="${escapeHtml(e.rest)}" placeholder="Descanso">
+      <div class="reg-sets-wrap">
+        <div class="reg-sets-head" aria-hidden="true">
+          <span>#</span><span>Kg</span><span>Reps</span><span>RIR</span><span class="rg-pain">Dolor</span><span>✓</span><span></span>
         </div>
-        <textarea data-field="equipment" placeholder="Aparato recomendado">${escapeHtml(e.equipment)}</textarea>
-        <textarea data-field="objective" placeholder="Objetivo">${escapeHtml(e.objective)}</textarea>
-        <textarea data-field="how" placeholder="Cómo hacerlo">${escapeHtml(e.how)}</textarea>
-        <textarea data-field="recommendation" placeholder="Recomendación">${escapeHtml(e.recommendation)}</textarea>
-        <textarea data-field="note" placeholder="Nota extra">${escapeHtml(e.note||"")}</textarea>
+        <div class="register-sets">${Array.from({length:setsCount},(_,s)=>line(s)).join("")}</div>
       </div>
-    </div>
-    <div class="reg-sets-wrap">
-      <div class="reg-sets-head" aria-hidden="true">
-        <span>Serie</span>
-        <span>Peso (kg)</span>
-        <span>Reps</span>
-        <span>RIR</span>
-        <span>Dolor 0-10</span>
-        <span>Hecha</span>
-        <span></span>
+      <div class="rg-tools">
+        <button type="button" class="ghost set-add">+ Serie</button>
+        <button type="button" class="ghost rg-pain-toggle" aria-pressed="false">Registrar dolor</button>
+        <button type="button" class="ghost reg-rec-toggle" aria-expanded="false">Cómo hacerlo</button>
+        <button type="button" class="ghost reg-edit-toggle" aria-expanded="false">Cambiar / editar</button>
       </div>
-      <div class="register-sets">${Array.from({length:setsCount},(_,s)=>`<div class="set-line" data-set-index="${s}">
-        <span class="reg-set-label"><strong class="reg-set-num">Serie ${s+1}</strong><small>Objetivo: ${escapeHtml(e.reps)} · RIR ${escapeHtml(e.targetRir||"—")}</small></span>
-        <input data-set="${s}" data-field="weight" inputmode="decimal" placeholder="Peso (kg)" aria-label="Peso (kg) serie ${s+1}">
-        <input data-set="${s}" data-field="repsDone" inputmode="numeric" placeholder="Reps" aria-label="Reps serie ${s+1}">
-        <input data-set="${s}" data-field="rir" inputmode="numeric" placeholder="RIR" aria-label="RIR serie ${s+1}">
-        <input data-set="${s}" data-field="pain" inputmode="numeric" placeholder="Dolor 0-10" aria-label="Dolor 0-10 serie ${s+1}">
-        <label class="reg-done-check"><input data-set="${s}" data-field="done" type="checkbox"><span>Hecha</span></label>
-        <button type="button" class="ghost set-remove" data-set-index="${s}" title="Quitar serie" aria-label="Quitar serie">×</button>
-      </div>`).join("")}</div>
-    </div>
-    <div class="reg-footer">
-      <textarea data-field="sessionNotes" class="reg-notes" rows="2" placeholder="Observaciones del ejercicio"></textarea>
-      <div class="reg-footer-actions">
-        <button type="button" class="ghost set-add">+ Añadir serie</button>
-        <button type="button" class="danger remove-register-exercise">Quitar ejercicio</button>
+      <div class="reg-rec-panel">
+        <div class="reg-rec-item"><strong>Cómo hacerlo</strong><span>${escapeHtml(e.how)}</span></div>
+        <div class="reg-rec-item"><strong>Recomendación</strong><span>${escapeHtml(e.recommendation)}</span></div>
+        <div class="reg-rec-item"><strong>Guía de intensidad</strong><span>${escapeHtml(e.loadGuide||"Punto de partida adaptable al objetivo y RIR.")}</span></div>
+        ${e.objective?`<div class="reg-rec-item"><strong>Objetivo</strong><span>${escapeHtml(e.objective)}</span></div>`:""}
+        ${e.restrictionNote?`<div class="reg-rec-item reg-rec-warn"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
+      </div>
+      <div class="reg-edit-panel">
+        <div class="library-grid three">
+          <label>Grupo muscular
+            <select data-lib-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
+          </label>
+          <label>Ejercicio
+            <select data-lib-field="name">${exerciseOptions(e.group,e.name)}</select>
+          </label>
+          <label>Intensidad / peso
+            <select data-lib-field="loadLevel">
+              <option ${e.loadLevel==="Bajo"?"selected":""}>Bajo</option>
+              <option ${e.loadLevel==="Moderado"?"selected":""}>Moderado</option>
+              <option ${e.loadLevel==="Alto"?"selected":""}>Alto</option>
+            </select>
+          </label>
+        </div>
+        <button class="ghost manual-toggle" type="button">Editar detalles manualmente</button>
+        <div class="manual-fields">
+          <div class="field-labels"><span>Ejercicio</span><span>Grupo</span><span>Series</span><span>Reps</span><span>Descanso</span></div>
+          <div class="exercise-edit">
+            <input data-field="name" value="${escapeHtml(e.name)}" placeholder="Ejercicio">
+            <select data-field="group">${MUSCLES.map(m=>`<option ${m===e.group?"selected":""}>${m}</option>`).join("")}</select>
+            <input data-field="sets" type="number" min="1" value="${e.sets}">
+            <input data-field="reps" value="${escapeHtml(e.reps)}" placeholder="Reps">
+            <input data-field="rest" value="${escapeHtml(e.rest)}" placeholder="Descanso">
+          </div>
+          <textarea data-field="equipment" placeholder="Aparato recomendado">${escapeHtml(e.equipment)}</textarea>
+          <textarea data-field="objective" placeholder="Objetivo">${escapeHtml(e.objective)}</textarea>
+          <textarea data-field="how" placeholder="Cómo hacerlo">${escapeHtml(e.how)}</textarea>
+          <textarea data-field="recommendation" placeholder="Recomendación">${escapeHtml(e.recommendation)}</textarea>
+          <textarea data-field="note" placeholder="Nota extra">${escapeHtml(e.note||"")}</textarea>
+        </div>
+      </div>
+      <div class="reg-footer">
+        <textarea data-field="sessionNotes" class="reg-notes" rows="2" placeholder="Notas del ejercicio (técnica, sensaciones, máquina usada…)"></textarea>
+        <div class="reg-footer-actions">
+          <button type="button" class="danger remove-register-exercise">Quitar ejercicio</button>
+        </div>
       </div>
     </div>
   </div>`;
@@ -1367,7 +1410,7 @@ function attachLibraryEvents(container, mode="routine"){
         line.querySelectorAll("[data-set]").forEach(el=>el.dataset.set=String(i));
         const num=line.querySelector(".reg-set-num");
         if(num){
-          num.textContent=`Serie ${i+1}`;
+          num.textContent=num.closest(".rg-ex")?String(i+1):`Serie ${i+1}`;
         }else{
           const label=line.querySelector("span");
           if(label){
@@ -1378,6 +1421,11 @@ function attachLibraryEvents(container, mode="routine"){
         }
         const rm=line.querySelector(".set-remove");
         if(rm) rm.dataset.setIndex=String(i);
+        if(line.closest(".rg-ex")){
+          const sm=line.querySelector(".reg-set-label small");
+          if(sm) sm.textContent=sm.textContent.replace(/^Serie \d+/,`Serie ${i+1}`);
+          line.querySelectorAll("[aria-label]").forEach(el=>el.setAttribute("aria-label",el.getAttribute("aria-label").replace(/\d+$/,String(i+1))));
+        }
       });
     };
 
@@ -1720,26 +1768,118 @@ function attachRegisterExerciseAdder(box){
     renderAll();
   });
 }
+function rgDayTabs(r){
+  const days=Object.entries(state.routine[r.week]||{}).filter(([key,obj])=>WEEKDAYS_ES.includes(key)&&!obj?.isRestDay&&(obj?.exercises||[]).length);
+  if(!days.length)return "";
+  return `<div class="rg-tabs" role="tablist" aria-label="Sesiones de ${escapeHtml(r.week)}">${days.map(([key,obj],i)=>`<button type="button" role="tab" class="rg-tab${key===r.sessionKey?" active":""}" aria-selected="${key===r.sessionKey}" data-session-key="${escapeHtml(key)}"><small>Día ${i+1} · ${escapeHtml(key)}</small><span>${escapeHtml(obj.title||"Sesión")}</span></button>`).join("")}</div>`;
+}
+function rgHero(r,day){
+  const meta=state.planMeta||{};
+  const chips=[
+    meta.goal?["Objetivo",meta.goal]:null,
+    meta.level?["Nivel",meta.level]:null,
+    ["Semana",String(r.week||"").replace(/^Semana\s*/i,"")],
+    ["Fecha",`${weekdayLabel(r.performedDate)||""} ${r.performedDate||""}`.trim()],
+    meta.days?["Frecuencia",`${meta.days} días/sem`]:null
+  ].filter(Boolean);
+  return `<div class="rg-hero">
+    <h3 class="rg-title">${escapeHtml(day.title||"Sesión")} <span>· ${escapeHtml(r.sessionKey||"")}</span></h3>
+    <div class="rg-chips">${chips.map(([k,v])=>`<span class="rg-chip">${escapeHtml(k)}: <b>${escapeHtml(v)}</b></span>`).join("")}</div>
+  </div>${rgDayTabs(r)}`;
+}
+function rgSummaryHtml(){
+  return `<aside class="rg-summary" aria-label="Resumen de la sesión">
+    <details class="rg-summary-box"${(window.matchMedia&&window.matchMedia("(max-width:1100px)").matches)?"":" open"}>
+      <summary><h4>Resumen de la sesión</h4><span class="rg-sum-progress"></span><span class="rg-sum-bar"><span></span></span></summary>
+      <div class="rg-sum-item"><i aria-hidden="true">◎</i><div><b class="rg-sum-sets"></b><small class="rg-sum-groups"></small></div></div>
+      <div class="rg-sum-item"><i aria-hidden="true">↗</i><div><b>Progresión</b><small>Si completas el rango de reps con el RIR objetivo en todas las series, sube +2,5-5% de carga o +1-2 reps la próxima vez.</small></div></div>
+      <div class="rg-sum-item"><i aria-hidden="true">⏱</i><div><b class="rg-sum-rest"></b><small>Descanso entre series</small></div></div>
+      <div class="rg-sum-item"><i aria-hidden="true">◷</i><div><b class="rg-sum-time"></b><small>Duración estimada (incluye ~8 min de calentamiento)</small></div></div>
+    </details>
+  </aside>`;
+}
+function refreshRegisterProgress(){
+  const list=$("#registerList");if(!list)return;
+  let total=0,done=0,secs=0;const groups={},rests=[];
+  list.querySelectorAll(".exercise-row").forEach(row=>{
+    const lines=row.querySelectorAll(".set-line"),n=lines.length,d=row.querySelectorAll('.set-line [data-field="done"]:checked').length;
+    total+=n;done+=d;
+    const g=row.dataset.group||"General";groups[g]=(groups[g]||0)+n;
+    const rest=rgRestSeconds(row.dataset.rest);rests.push(rest);secs+=n*(40+rest);
+    const c=row.querySelector(".rg-done-count");if(c)c.textContent=`${d}/${n}`;
+    row.classList.toggle("is-complete",n>0&&d===n);
+  });
+  const box=list.querySelector(".rg-summary");if(!box)return;
+  const pct=total?Math.round(done/total*100):0;
+  box.querySelector(".rg-sum-progress").textContent=`${done}/${total} series`;
+  box.querySelector(".rg-sum-bar span").style.width=pct+"%";
+  box.querySelector(".rg-sum-sets").textContent=`${total} series en total`;
+  box.querySelector(".rg-sum-groups").textContent=Object.entries(groups).map(([g,n])=>`${g} ${n}`).join(" · ")||"—";
+  const fmt=s=>s>=60?`${Math.round(s/6)/10} min`.replace(".",","):`${Math.round(s)} s`;
+  box.querySelector(".rg-sum-rest").textContent=rests.length?(Math.min(...rests)===Math.max(...rests)?fmt(rests[0]):`${fmt(Math.min(...rests))} – ${fmt(Math.max(...rests))}`):"—";
+  const min=Math.round(secs/60)+8;
+  box.querySelector(".rg-sum-time").textContent=total?`≈ ${Math.max(10,min-5)}–${min+5} min`:"—";
+}
+function rgFillSets(row,mode,onlyLine){
+  const last=row._rgLast||null,lines=Array.from(row.querySelectorAll(".set-line"));
+  const targets=onlyLine?[onlyLine]:lines;
+  targets.forEach(line=>{
+    const i=lines.indexOf(line),prev=i>0?lines[i-1]:null;
+    const lastSet=last?.sets?.[i]||last?.sets?.[last?.sets?.length-1];
+    const set=(f,v)=>{const el=line.querySelector(`[data-field="${f}"]`);if(el&&!String(el.value).trim()&&v!==undefined&&v!==null&&String(v).trim()!=="")el.value=String(v).trim();};
+    const pv=f=>prev?.querySelector(`[data-field="${f}"]`)?.value;
+    const ph=f=>rgFirstNum(line.querySelector(`[data-field="${f}"]`)?.placeholder);
+    if(mode==="last"&&lastSet){set("weight",lastSet.weight);set("repsDone",lastSet.reps);set("rir",lastSet.rir);return;}
+    if(mode==="done"){set("weight",pv("weight")||lastSet?.weight);set("repsDone",pv("repsDone")||ph("repsDone"));set("rir",pv("rir")||ph("rir"));return;}
+    set("weight",lastSet?.weight);set("repsDone",ph("repsDone"));set("rir",ph("rir"));
+  });
+}
 function renderRegister(){
   ensureGeneratedRoutineIntegrity();
-  const plan=getRegisterPlan(),day=plan.obj,box=$("#registerList");if(!box)return;
+  const plan=getRegisterPlan(),day=plan.obj,r=plan.config,box=$("#registerList");if(!box)return;
   populateRegisterControls();
   const draft=getDraft();
-  const top=registerExerciseAdder();
-  const routineRows=(day.exercises||[]).map((e,idx)=>{
+  const hero=$("#registerHero");
+  if(hero){
+    hero.innerHTML=rgHero(r,day);
+    hero.querySelectorAll(".rg-tab").forEach(tab=>tab.addEventListener("click",()=>{
+      if(tab.dataset.sessionKey===r.sessionKey)return;
+      collectRegisterDraft();setRegisterSelection("sessionKey",tab.dataset.sessionKey);
+    }));
+  }
+  const items=[];
+  (day.exercises||[]).forEach((e,idx)=>{
     hydrateExercise(e);
-    const key=routineExerciseKey(e,idx),d=draft.routine[key],renderExercise=d?.exercise?d.exercise:e;
-    return libraryCard(renderExercise,idx,"register").replace('class="exercise-row"',`class="exercise-row" data-source="routine" data-key="${escapeHtml(key)}"`).replace('<h4>','<span class="draft-badge">Rutina base</span><h4>');
+    const key=routineExerciseKey(e,idx),d=draft.routine[key];
+    if(d?.removed)return;
+    items.push({e:d?.exercise?d.exercise:e,idx,source:"routine",key,saved:d||null});
+  });
+  (draft.extra||[]).forEach((item,idx)=>{const e=item.exercise||defaultExercise("Pecho");hydrateExercise(e);items.push({e,idx,source:"extra",key:"",saved:item||null});});
+  const uiKey=it=>it.source==="extra"?`extra:${it.idx}`:`routine:${it.key}`;
+  let openKey=r.openKey;
+  if(!items.some(it=>uiKey(it)===openKey)){
+    const firstPending=items.find(it=>{const s=it.saved?.sets||[];const n=Math.max(1,s.length||Number(it.e.sets)||1);return s.filter(x=>x?.done).length<n;});
+    openKey=firstPending?uiKey(firstPending):(items[0]?uiKey(items[0]):"");
+  }
+  const lasts=new Map();
+  const rows=items.map((it,pos)=>{
+    const last=rgLastPerformance(it.e.name,r.editingSessionId);lasts.set(uiKey(it),last);
+    return registerCard(it.e,it.idx,{source:it.source,key:it.key,open:uiKey(it)===openKey,last,savedCount:(it.saved?.sets||[]).length}).replace(`<h4>${it.idx+1}. `,`<h4>${pos+1}. `);
   }).join("");
-  const extraRows=(draft.extra||[]).map((item,idx)=>{const e=item.exercise||defaultExercise("Pecho");return libraryCard(e,idx,"register").replace('class="exercise-row"','class="exercise-row extra-session" data-source="extra"').replace('<h4>','<span class="draft-badge">Extra de sesión</span><h4>');}).join("");
-  if(!(day.exercises||[]).length&&!(draft.extra||[]).length)box.innerHTML=top+'<div class="warning card"><strong>Sin rutina para este entrenamiento.</strong> Puedes añadir un ejercicio manual o revisar la planificación seleccionada.</div>';else box.innerHTML=top+routineRows+extraRows;
+  const adder=`<details class="rg-adder"${items.length?"":" open"}><summary>+ Añadir ejercicio a esta sesión</summary>${registerExerciseAdder()}</details>`;
+  const empty=items.length?"":'<div class="warning card"><strong>Sin rutina para este entrenamiento.</strong> Puedes añadir un ejercicio manual o revisar la planificación seleccionada.</div>';
+  box.innerHTML=`<div class="rg-layout"><div class="rg-main"><div class="rg-table-head" aria-hidden="true"><span>Ejercicio</span><span>Series</span><span>Reps</span><span>RIR</span><span></span></div>${empty}${rows}${adder}</div>${items.length?rgSummaryHtml():""}</div>`;
   $$("#registerList .exercise-row").forEach(row=>{
     const source=row.dataset.source||"routine",idx=Number(row.dataset.index),saved=source==="extra"?(draft.extra?.[idx]||null):(draft.routine?.[row.dataset.key]||null);
+    const it=items.find(x=>x.source===source&&(source==="extra"?x.idx===idx:x.key===row.dataset.key));
+    row.dataset.rest=it?.e?.rest||"";
+    row._rgLast=lasts.get(source==="extra"?`extra:${idx}`:`routine:${row.dataset.key}`)||null;
     if(saved?.sets)row.querySelectorAll(".set-line").forEach((line,i)=>applyDraftToSetLine(line,saved.sets[i]));
     row.querySelectorAll(".set-line").forEach(line=>{
       const doneBox=line.querySelector('[data-field="done"]');
       line.classList.toggle("is-done",!!doneBox?.checked);
     });
+    if((saved?.sets||[]).some(s=>String(s?.pain??"").trim()!=="")){row.classList.add("show-pain");row.querySelector(".rg-pain-toggle")?.setAttribute("aria-pressed","true");}
     if(saved?.notes&&row.querySelector('[data-field="sessionNotes"]'))row.querySelector('[data-field="sessionNotes"]').value=saved.notes;
   });
   attachRegisterExerciseAdder(box);
@@ -1750,7 +1890,34 @@ function renderRegister(){
     if(source==="extra")draft.extra.splice(idx,1);else{const key=row.dataset.key;if(!draft.routine[key])draft.routine[key]={exercise:day.exercises[idx],sets:[],notes:""};draft.routine[key].removed=true;draft.routine[key].sets=[];}
     saveState();renderAll();
   }));
-  $$("#registerList .exercise-row[data-source='routine']").forEach(row=>{if(getDraft().routine?.[row.dataset.key]?.removed)row.remove();});
+  const toggleRow=row=>{
+    const open=!row.classList.contains("is-open");
+    row.classList.toggle("is-open",open);
+    row.querySelector(".rg-ex-summary")?.setAttribute("aria-expanded",String(open));
+    const reg=ensureRegistrationState();reg.openKey=open?(row.dataset.source==="extra"?`extra:${row.dataset.index}`:`routine:${row.dataset.key}`):"";
+    saveState();
+  };
+  box.querySelectorAll(".rg-ex-summary").forEach(sum=>{
+    sum.addEventListener("click",()=>toggleRow(sum.closest(".exercise-row")));
+    sum.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();toggleRow(sum.closest(".exercise-row"));}});
+  });
+  box.querySelectorAll(".rg-pain-toggle").forEach(btn=>btn.addEventListener("click",()=>{
+    const row=btn.closest(".exercise-row");const on=row.classList.toggle("show-pain");btn.setAttribute("aria-pressed",String(on));
+  }));
+  box.querySelectorAll(".rg-fill").forEach(btn=>btn.addEventListener("click",()=>{
+    const row=btn.closest(".exercise-row");rgFillSets(row,btn.dataset.fill);collectRegisterDraft();
+  }));
+  if(!box.dataset.rgBound){box.dataset.rgBound="1";
+  box.addEventListener("change",ev=>{
+    const t=ev.target;
+    if(t?.matches?.('.set-line [data-field="done"]')&&t.checked){
+      const line=t.closest(".set-line");rgFillSets(t.closest(".exercise-row"),"done",line);collectRegisterDraft();
+    }
+    refreshRegisterProgress();
+  });
+  box.addEventListener("click",ev=>{if(ev.target.closest(".set-add,.set-remove"))refreshRegisterProgress();});
+  }
+  refreshRegisterProgress();
 }
 
 
