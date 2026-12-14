@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime-os-v3.2";
+const CACHE_NAME = "prime-os-v3.3";
 
 const STATIC_ASSETS = [
   "./",
@@ -56,9 +56,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/")) return;
 
-  const isStaticShell = STATIC_PATH_SET.has(url.pathname);
+  const isImmutableAsset = /\.(?:png|jpg|jpeg|webp|ico|woff2)$/i.test(url.pathname) || url.pathname.endsWith("/vendor/xlsx.full.min.js");
 
-  if (isStaticShell) {
+  if (isImmutableAsset) {
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then((cached) => {
         if (cached) return cached;

@@ -56,9 +56,10 @@
 .aip-msg.user{align-self:flex-end;background:linear-gradient(135deg,rgba(56,189,248,.24),rgba(14,165,233,.14));border:1px solid rgba(56,189,248,.38);border-bottom-right-radius:4px}
 .aip-msg.alert{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.5)}
 .aip-src{display:block;margin-top:6px;font-size:.69rem;opacity:.62}
-.aip-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
-.aip-quick button{font:inherit;font-size:.73rem;padding:5px 10px;border-radius:999px;cursor:pointer;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);color:inherit;transition:background .15s,border-color .15s}
-.aip-quick button:hover{background:rgba(56,189,248,.22);border-color:rgba(56,189,248,.5)}
+.aip-quick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px;animation:aip-pop .18s ease-out}
+.aip-quick button{font:inherit;font-size:.74rem;font-weight:500;padding:6px 11px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(14,165,233,.08));border:1px solid rgba(56,189,248,.34);color:inherit;transition:transform .14s ease,background .15s,border-color .15s,box-shadow .15s}
+.aip-quick button:hover{transform:translateY(-1px);background:rgba(56,189,248,.24);border-color:rgba(56,189,248,.58);box-shadow:0 4px 12px rgba(56,189,248,.18)}
+.aip-quick button:active{transform:scale(.97)}
 .aip-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(56,189,248,.18);background:rgba(8,13,21,.6)}
 .aip-form input{flex:1;background:#101a28;border:1px solid rgba(56,189,248,.24);border-radius:999px;padding:9px 14px;color:inherit;font:inherit;font-size:.84rem;outline:none;transition:border-color .15s}
 .aip-form input:focus{border-color:var(--aip-acc)}
@@ -2056,8 +2057,20 @@
       const onMensaje = motor.fn;
       const store = createDualStore(opts.apiBase);
       let historialCargado = false;
-      let yaInteractuo = false;
       const cerebro = crearCerebroFrases();
+
+      /** Lectura en vivo (estrictamente solo lectura) del estado actual de Prime OS. */
+      function leerPrimeState() {
+        try {
+          if (!global.localStorage) return null;
+          const raw = global.localStorage.getItem('prime_os_publico_v2_0');
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch {
+          return null;
+        }
+      }
 
       // 1. sección ayudaAiPro
       const panel = document.createElement('div');
@@ -2177,7 +2190,6 @@
           historialCargado = true;
           const saved = await store.hydrate();
           if (saved && Array.isArray(saved.messages) && saved.messages.length) {
-            yaInteractuo = true;
             saved.messages.forEach(m => {
               pinta(m.mensaje || '', m.rol === 'user' ? 'user' : 'bot', m.fuente || '', Boolean(m.alerta));
             });
@@ -2234,7 +2246,7 @@
       function sugerencias(lista) {
         const q = root.querySelector('#aip-quick');
         q.innerHTML = '';
-        if (yaInteractuo || !lista || !lista.length) {
+        if (!Array.isArray(lista) || !lista.length) {
           q.style.display = 'none';
           return;
         }
@@ -2244,7 +2256,9 @@
           b.type = 'button';
           b.textContent = s;
           b.addEventListener('click', () => {
-            root.querySelector('#aip-input').value = s;
+            sugerencias([]);
+            const input = root.querySelector('#aip-input');
+            input.value = s;
             root.querySelector('#aip-form').requestSubmit();
           });
           q.appendChild(b);
@@ -2254,9 +2268,13 @@
       async function responder(msg, persist = true) {
         const pensando = pinta('<span class="aip-typing"><span></span><span></span><span></span></span>', 'bot');
         let r;
+        const primeState = leerPrimeState();
+        const payload = (msg && typeof msg === 'object')
+          ? (primeState ? { ...msg, primeState } : msg)
+          : { texto: String(msg || ''), ...(primeState ? { primeState } : {}) };
         try {
-          const raw = await (onMensaje ? onMensaje(msg) : Promise.resolve(respuestaDemo(msg)));
-          r = typeof raw === 'string' ? { texto: raw } : (raw || respuestaDemo(msg));
+          const raw = await (onMensaje ? onMensaje(payload) : Promise.resolve(respuestaDemo(payload)));
+          r = typeof raw === 'string' ? { texto: raw } : (raw || respuestaDemo(payload));
         } catch (err) {
           r = { texto: 'Hubo un problema al procesar tu consulta. Inténtalo de nuevo.', alerta: true };
         }
@@ -2290,7 +2308,6 @@
         const input = root.querySelector('#aip-input');
         const txt = input.value.trim();
         if (!txt) return;
-        yaInteractuo = true;
         sugerencias([]);
         pinta(txt.replace(/[<>]/g, ''), 'user');
         input.value = '';
