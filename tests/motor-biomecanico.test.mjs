@@ -43,8 +43,8 @@ function check(condition, label, detail = "") {
 
 console.log("=== [0] Evidencia, metadatos, retrocompatibilidad y limpieza ===");
 
-check(NEW_EVIDENCE_ENTRIES.length === 23, "Evidencia: 23 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
-check(Object.keys(NEW_EVIDENCE_KEYS).length === 23, "Evidencia: 23 claves en NEW_EVIDENCE_KEYS");
+check(NEW_EVIDENCE_ENTRIES.length === 27, "Evidencia: 27 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
+check(Object.keys(NEW_EVIDENCE_KEYS).length === 27, "Evidencia: 27 claves en NEW_EVIDENCE_KEYS");
 for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumenPorSesion", "coberturaArticular"]) {
   check(
     Boolean(NEW_EVIDENCE_IMPACT[param]?.fuentes?.length),
@@ -52,7 +52,7 @@ for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumen
   );
 }
 const merged = mergeEvidenceV2([{ id: "PMID 41843416" }], { acsm2026: "PMID 41843416" }, { orden: { fuentes: ["order2021"] } });
-check(merged.registry.length === 24, "mergeEvidenceV2 conserva base y agrega 23 nuevas fuentes");
+check(merged.registry.length === 28, "mergeEvidenceV2 conserva base y agrega 27 nuevas fuentes");
 
 // Verificar que TODOS los ejercicios en EXERCISE_LIBRARY_V2 tienen metadatos completos y sin duplicado "Búlgaras"
 let totalLibExercises = 0;
@@ -136,7 +136,7 @@ for (let days = 1; days <= 6; days++) {
               for (const ex of day.exercises) {
                 if (ex.mechanics === "cardio") continue;
                 const minS = deloadWeek && ex.mechanics !== "multiarticular" ? 1 : 2;
-                check(ex.sets >= minS && ex.sets <= motor.maxSetsForExerciseV2(ex, goal, "Intermedio", days, deloadWeek), `C0 series flexibles dentro de rango ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
+                check(ex.sets >= minS && ex.sets <= motor.maxSetsForExerciseV2(ex, goal, "Intermedio", days, deloadWeek) + (ex.capRelaxed ? 1 : 0), `C0 series flexibles dentro de rango ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
               }
             }
             // C0b: con 3+ días y 45+ min no se deja corto el volumen semanal de los grupos principales
@@ -156,12 +156,17 @@ for (let days = 1; days <= 6; days++) {
               }
             }
 
-            // C1: Cero ejercicios >4 series; cero aislamiento/core >3 series
+            // C1: Cero ejercicios >4 series; cero aislamiento/core >3 series. Única excepción: +1 serie
+            // marcada (capRelaxed) cuando no cabía otra variante; nunca en descarga y siempre con nota visible.
             for (const day of plan) {
               for (const ex of day.exercises) {
-                check(ex.sets <= 4, `C1 <=4 series ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
+                const extra = ex.capRelaxed ? 1 : 0;
+                if (ex.capRelaxed) {
+                  check(!deloadWeek && Boolean(ex.capRelaxedNote), `C1b serie extra solo como último recurso y anotada ${tag}`, `${day.title} ${ex.name}`);
+                }
+                check(ex.sets <= 4 + extra, `C1 <=4 series ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
                 if (ex.mechanics === "monoarticular" || ex.mechanics === "core") {
-                  check(ex.sets <= 3, `C1 <=3 series mono/core ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
+                  check(ex.sets <= 3 + extra, `C1 <=3 series mono/core ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
                 }
                 if (place === "Casa") {
                   check(isExerciseCompatibleV2(ex, profile), `C10 compatible Casa ${tag}`, `${day.title} ${ex.name}`);
@@ -221,7 +226,7 @@ for (let days = 1; days <= 6; days++) {
               check((stats.directPortions.recto_femoral || 0) > 0, `C3 recto_femoral >0 ${tag}`);
               check(hasHipHinge, `C3 bisagra de cadera >0 ${tag}`);
               check(hasKneeFlexion, `C3 flexión de rodilla (isquios) >0 ${tag}`);
-              check((stats.directPortions.gluteo_medio_abductores || 0) > 0, `C3 abductores/glúteo medio >0 ${tag}`);
+              check((stats.directPortions.gluteo_medio_menor || 0) > 0, `C3 abductores/glúteo medio >0 ${tag}`);
               check((stats.portions.aductores || 0) > 0 && (stats.directPortions.aductores || 0) > 0, `C3 aductores directos >0 ${tag}`);
               check(hasStraightCalf, `C3 gemelo rodilla extendida >0 ${tag}`);
 
@@ -231,10 +236,10 @@ for (let days = 1; days <= 6; days++) {
               check(straightSets >= bentSets, `C3 Kinoshita 2023 rodilla extendida >= sentado ${tag}`, `straight=${straightSets}, bent=${bentSets}`);
 
               // C4: Pecho y brazos
-              check((stats.directPortions.pectoral_medio || 0) > 0, `C4 pectoral_medio >0 ${tag}`);
-              check((stats.directPortions.pectoral_superior || 0) > 0, `C4 pectoral_superior >0 ${tag}`);
+              check((stats.directPortions.pectoral_esternocostal || 0) > 0, `C4 pectoral_esternocostal >0 ${tag}`);
+              check((stats.directPortions.pectoral_clavicular || 0) > 0, `C4 pectoral_clavicular >0 ${tag}`);
               if ((stats.direct["Pecho"] || 0) > 9 && weekIndex < 5) {
-                check((stats.directPortions.pectoral_aislado || 0) > 0, `C4 pectoral_aislado cuando Pecho >9s ${tag}`, `Pecho=${stats.direct["Pecho"]}`);
+                check(plan.some(d => d.exercises.some(e => e.pattern === "horizontal_adduction")), `C4 aperturas (aducción horizontal) cuando Pecho >9s ${tag}`, `Pecho=${stats.direct["Pecho"]}`);
               }
               if ((stats.direct["Tríceps"] || 0) > 0) {
                 check((stats.directPortions.triceps_cabeza_larga || 0) > 0, `C4 triceps_cabeza_larga cuando hay tríceps directo ${tag}`);
@@ -361,6 +366,111 @@ for (const goal of goals) {
 }
 
 /* ============================================================================
+ * [R] MAPA ANATÓMICO, COBERTURA REGIONAL E INFORME DE CUMPLIMIENTO
+ * ============================================================================ */
+
+console.log("=== [R] Mapa anatómico y cobertura regional ===");
+{
+  const {
+    ANATOMY_REGIONS_V2, PATTERN_REGIONS_V2, regionsOfGroupV2, exerciseRegionsV2,
+    calculateRegionCoverageV2, buildCoverageReportV2, patternFamilyV2, normalizePortionV2
+  } = motor;
+  const groupsAll = ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos", "Abdomen"];
+  // R1: ningún músculo fuera del mapa; cada región con nivel de certeza y evidencia existente
+  for (const g of groupsAll) check(regionsOfGroupV2(g).length > 0, `R1 ${g} tiene regiones en el mapa`);
+  // Las 45 fuentes publicadas en la app (data/evidencia-resumenes.json)
+  const fichas = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "evidencia-resumenes.json"), "utf8"));
+  check(fichas.fuentes.length === 45, "R0 45 fuentes en las fichas", `n=${fichas.fuentes.length}`);
+  fichas.fuentes.forEach(f => check(["estudio", "ilustrativo"].includes(f.grafico?.datos), `R0 gráfico de ${f.key} marcado como estudio o ilustrativo`));
+  const evidenceKeys = new Set([...Object.keys(NEW_EVIDENCE_KEYS), ...fichas.fuentes.map(f => f.key)]);
+  const registryKeys = evidenceKeys;
+  for (const [key, info] of Object.entries(ANATOMY_REGIONS_V2)) {
+    check(["A", "B", "C"].includes(info.tier), `R1 nivel de certeza válido en ${key}`);
+    check(Boolean(info.label && info.certeza && info.group), `R1 etiqueta y certeza en ${key}`);
+    check(Array.isArray(info.evidencia), `R1 lista de evidencia en ${key}`);
+    if (info.tier !== "C") check(info.evidencia.length > 0, `R1 región ${key} (nivel ${info.tier}) cita evidencia`);
+    info.evidencia.forEach(k => check(evidenceKeys.has(k) || registryKeys.has(k), `R1 evidencia ${k} de ${key} existe en el registro`));
+  }
+  const required = ["pectoral_clavicular", "pectoral_esternocostal", "dorsal_ancho", "espalda_media", "trapecio_superior",
+    "deltoide_anterior", "deltoide_lateral", "deltoide_posterior", "biceps_braquial", "braquial", "braquiorradial",
+    "triceps_cabeza_larga", "triceps_lateral_medial", "recto_femoral", "cuadriceps_vastos", "isquios_flexion_rodilla",
+    "isquios_extension_cadera", "gluteo_mayor", "gluteo_medio_menor", "aductores", "gastrocnemio", "soleo",
+    "abdomen_flexion", "abdomen_antiextension", "oblicuos_antirrotacion", "lumbares", "antebrazo"];
+  required.forEach(r => check(Boolean(ANATOMY_REGIONS_V2[r]), `R1 región obligatoria ${r} en el mapa`));
+  // R2: las etiquetas de porción de la biblioteca son anatómicas (están en el mapa)
+  for (const [group, list] of Object.entries(EXERCISE_LIBRARY_V2)) {
+    for (const ex of list) {
+      if (ex.mechanics === "cardio" || ex.pattern === "general") continue;
+      check(Boolean(ANATOMY_REGIONS_V2[ex.portion]), `R2 porción anatómica en ${group}::${ex.name}`, ex.portion);
+      check(exerciseRegionsV2(ex).primary.length > 0, `R2 ${group}::${ex.name} cubre al menos una región`);
+    }
+  }
+  check(normalizePortionV2("pectoral_superior") === "pectoral_clavicular", "R2 etiqueta antigua pectoral_superior se traduce");
+  check(normalizePortionV2("gluteo_medio_abductores") === "gluteo_medio_menor", "R2 etiqueta antigua de glúteo medio se traduce");
+
+  const goalsR = ["Ganar masa muscular", "Ganar fuerza general", "Recomposición corporal", "Bajar grasa", "Salud general", "Volver a entrenar"];
+  let reportsChecked = 0;
+  for (let days = 1; days <= 6; days++) {
+    for (const dist of DISTRIBUTION_POLICIES_V2[days]) {
+      for (const goal of goalsR) {
+        for (const place of ["Gimnasio", "Casa"]) {
+          for (const time of ["30 min", "45-60 min", "60-75 min", "75-90 min"]) {
+            for (const weekIndex of [0, 2, 5]) {
+              const profile = { place, time, painZone: "Ninguna", painLevel: 0, avoid: "" };
+              const plan = trainingEngineV2(days, "Intermedio", goal, "general", profile, weekIndex, dist.value);
+              const rep = buildCoverageReportV2(plan, { goal, level: "Intermedio", weekIndex, focus: "general", profile });
+              reportsChecked += 1;
+              const tag = `[${days}d ${dist.value} | ${goal} | ${place} | ${time} | S${weekIndex + 1}]`;
+              const roomy = days >= 3 && time !== "30 min";
+              // R3: el informe cubre todos los músculos y todas sus regiones
+              check(rep.groups.length === groupsAll.length, `R3 informe con los 9 grupos ${tag}`);
+              rep.groups.forEach(g => check(g.regions.length === regionsOfGroupV2(g.group).length, `R3 informe con todas las regiones de ${g.group} ${tag}`));
+              // R4: sin pattern+región repetido en el mismo día para un grupo
+              plan.forEach(day => {
+                const seen = new Set();
+                day.exercises.forEach(e => {
+                  const k = e.group + "::" + patternFamilyV2(e.pattern);
+                  check(!seen.has(k), `R4 sin repetir patrón del mismo grupo en el día ${tag}`, `${day.title}: ${e.name}`);
+                  seen.add(k);
+                });
+              });
+              // R5: con tiempo suficiente, ninguna región A/B queda sin estímulo; las regiones A de un grupo entrenado van directas
+              if (roomy) {
+                rep.groups.forEach(g => g.regions.forEach(r => {
+                  if (r.tier === "C") return;
+                  const trained = g.direct > 0 || g.group === "Abdomen";
+                  if (!trained) return;
+                  const listed = rep.uncovered.some(u => u.region === r.key);
+                  check(r.status !== "sin cobertura" || listed, `R5 región ${r.key} sin estímulo queda informada ${tag}`);
+                  if (time !== "45-60 min" && r.tier === "A") check(r.status === "directa", `R5 región A ${r.key} con trabajo directo ${tag}`, r.status);
+                  if (time !== "45-60 min") check(r.status !== "sin cobertura", `R5 región ${r.key} con estímulo ${tag}`);
+                }));
+              }
+              // R6: lo que falta se informa (y con 30 min o 2 días se atribuye al tiempo)
+              rep.groups.forEach(g => {
+                if (g.status === "corto") check(rep.warnings.some(w => w.group === g.group && w.type === "volumen"), `R6 volumen corto de ${g.group} informado ${tag}`);
+              });
+              if (time === "30 min" || days <= 2) check(rep.timeLimited === true, `R6 informe marca tiempo limitado ${tag}`);
+              rep.uncovered.forEach(u => check(u.reason === (rep.timeLimited ? "tiempo" : "espacio"), `R6 motivo de región sin cubrir ${tag}`));
+              // R7: techo efectivo (el hombro ya no queda sobreestimado)
+              rep.groups.forEach(g => check(g.status !== "alto", `R7 ${g.group} no queda sobre el techo efectivo recortable ${tag}`, `ef=${g.effective} techo=${g.ceiling}`));
+              // R8: tope por sesión
+              plan.forEach(day => ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos"].forEach(grp => {
+                const n = day.exercises.filter(e => e.group === grp).length;
+                if (n > 1) check(motor.dayGroupFractionalSetsV2(day, grp) <= motor.PER_SESSION_MUSCLE_CAP_V2 + 0.01, `R8 tope de ~11 series por sesión ${grp} ${tag}`, `${day.title}`);
+              }));
+            }
+          }
+        }
+      }
+    }
+  }
+  console.log(`Informes de cobertura revisados: ${reportsChecked}`);
+  check(calculateRegionCoverageV2([]).pectoral_clavicular.direct === 0, "R9 cobertura vacía no falla");
+  check(Boolean(PATTERN_REGIONS_V2.knee_extension), "R9 extensión de rodilla en el mapa de patrones");
+}
+
+/* ============================================================================
  * REPORTE FINAL Y MUESTRA LEGIBLE DE ESCENARIOS CLAVE
  * ============================================================================ */
 
@@ -375,15 +485,14 @@ for (const place of ["Gimnasio", "Casa"]) {
   });
   console.log("  Directas:", JSON.stringify(st.direct));
   console.log("  Porciones clave:", JSON.stringify({
-    pectoral_medio: st.directPortions.pectoral_medio || 0,
-    pectoral_superior: st.directPortions.pectoral_superior || 0,
-    pectoral_aislado: st.directPortions.pectoral_aislado || 0,
+    pectoral_esternocostal: st.directPortions.pectoral_esternocostal || 0,
+    pectoral_clavicular: st.directPortions.pectoral_clavicular || 0,
     deltoide_anterior_ef: st.portions.deltoide_anterior || 0,
     deltoide_lateral: st.directPortions.deltoide_lateral || 0,
     deltoide_posterior: st.directPortions.deltoide_posterior || 0,
     recto_femoral: st.directPortions.recto_femoral || 0,
-    isquios_largo: st.directPortions.isquios_longitud_larga || 0,
-    abductores: st.directPortions.gluteo_medio_abductores || 0,
+    isquios_rodilla: st.directPortions.isquios_flexion_rodilla || 0,
+    gluteo_medio: st.directPortions.gluteo_medio_menor || 0,
     aductores_dir: st.directPortions.aductores || 0,
     triceps_larga: st.directPortions.triceps_cabeza_larga || 0
   }));
@@ -394,6 +503,13 @@ console.log(`Aserciones aprobadas: ${checksPassed}`);
 console.log(`Aserciones fallidas: ${failures.length}`);
 
 if (failures.length > 0) {
+  const byKind = {};
+  failures.forEach(f => {
+    const kind = f.split(" → ")[0].replace(/\[[^\]]*\]/g, "").replace(/\([^)]*\)/g, "").trim();
+    byKind[kind] = (byKind[kind] || 0) + 1;
+  });
+  console.error("\nFALLOS POR TIPO:");
+  Object.entries(byKind).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => console.error(`  ${n} × ${k}`));
   console.error("\nFALLOS DETECTADOS (primeros 30):");
   failures.slice(0, 30).forEach(f => console.error("  - " + f));
   process.exit(1);

@@ -252,13 +252,50 @@ caso('respuesta de salud en el paso de prioridad se anota', [...inicioFlujo, '1'
 for (const [q, key] of [['evidencia sobre el tríceps sobre la cabeza', 'tricepsOverhead2023'], ['qué dice la evidencia de hip thrust vs sentadilla para glúteo', 'gluteHipThrust2023'], ['estudio de gemelos', 'calvesLength2023'], ['Evidencia sobre selección de ejercicios', 'variation2022']]) {
   caso(`evidencia nueva: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
 }
-caso('el bot habla de 41 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/41 fuentes/.test(plano(r.texto)), 'no menciona 30 fuentes'));
+caso('el bot habla de 45 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/45 fuentes/.test(plano(r.texto)), 'no menciona 45 fuentes'));
 
 caso('series: flexibles según volumen semanal y variantes', ['¿Cuántas series hago por músculo?'], r =>
   check(/No hay un número fijo de series por ejercicio/.test(plano(r.texto)) && /variante/.test(plano(r.texto)) && plano(r.fuente).includes('setsHypertrophy2010'), plano(r.texto).slice(0, 160)));
 caso('evidencia de la descarga', ['evidencia de la semana de descarga'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('deload2024'), `intent ${r.intent} ${plano(r.fuente)}`));
 caso('evidencia con poco tiempo', ['evidencia de entrenar con poco tiempo'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('timeEfficient2021'), `intent ${r.intent} ${plano(r.fuente)}`));
 caso('evidencia de variar ejercicios', ['evidencia de variar ejercicios'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('exerciseVariation2014'), `intent ${r.intent} ${plano(r.fuente)}`));
+
+/* ======================= Estudios nuevos (45 fuentes) y cobertura por región ======================= */
+for (const [q, key] of [
+  ['evidencia de las aperturas en pec deck', 'pecDeck2025'],
+  ['qué dice el estudio de extensión de piernas vs sentadilla para cuádriceps', 'quadSquatLE2026'],
+  ['evidencia del glúteo medio', 'gluteRegional2026'],
+  ['evidencia del curl predicador para el braquial', 'elbowFlexors2026']
+]) {
+  caso(`evidencia 45: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
+}
+{
+  require(path.join(__dirname, '..', '..', 'motor-biomecanico.js'));
+  const M = globalThis.PrimeBiomechanicsV2;
+  const plan = M.trainingEngineV2(4, 'Intermedio', 'Ganar masa muscular', 'general', { place: 'Gimnasio', time: '60-75 min' }, 0, 'upper-lower-4');
+  const dias = ['Lunes', 'Martes', 'Jueves', 'Viernes'];
+  const semana = {};
+  plan.forEach((d, i) => { semana[dias[i]] = { title: d.title, exercises: d.exercises }; });
+  const primeState = { routine: { 'Semana 1': semana }, selectedWeek: 'Semana 1', planMeta: { goal: 'Ganar masa muscular', level: 'Intermedio', focus: 'general', generated: true }, profile: { place: 'Gimnasio', time: '60-75 min' } };
+  const pregunta = (texto) => { const bot = Bot.createBot({}); return bot.responder({ texto, primeState }); };
+  for (const q of ['¿qué músculos cubre mi rutina?', 'cobertura de mi rutina', '¿falta algún músculo en mi rutina?', 'porciones de mi rutina']) {
+    try {
+      const r = pregunta(q);
+      const t = plano(r.texto);
+      const res = check(/Cumplimiento de tu rutina/.test(t) && /Pecho/.test(t) && /Abdomen/.test(t) && /Pierna posterior\/glúteo/.test(t), `sin informe: ${t.slice(0, 160)}`);
+      if (res === true) ok++; else fallos.push(`cobertura "${q}": ${res}`);
+    } catch (err) { fallos.push(`cobertura "${q}": excepción ${err && err.stack}`); }
+  }
+  // Sin rutina: lo dice y no inventa
+  caso('cobertura sin rutina', ['¿qué músculos cubre mi rutina?'], r => check(/Todavía no detecto una rutina/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+  // Con 30 min avisa que el tiempo no alcanza cuando falta algo
+  const plan30 = M.trainingEngineV2(2, 'Intermedio', 'Ganar masa muscular', 'general', { place: 'Casa', time: '30 min' }, 0, 'full-body-2');
+  const semana30 = {}; plan30.forEach((d, i) => { semana30[['Lunes', 'Jueves'][i]] = { title: d.title, exercises: d.exercises }; });
+  const ps30 = { routine: { 'Semana 1': semana30 }, selectedWeek: 'Semana 1', planMeta: { goal: 'Ganar masa muscular', level: 'Intermedio', generated: true }, profile: { place: 'Casa', time: '30 min' } };
+  const r30 = Bot.createBot({}).responder({ texto: '¿qué músculos cubre mi rutina?', primeState: ps30 });
+  if (/no alcanza para todo/.test(plano(r30.texto))) ok++; else fallos.push('cobertura 30 min: no avisa que el tiempo no alcanza → ' + plano(r30.texto).slice(0, 200));
+}
+caso('series: menciona reparto por regiones', ['¿Cuántas series hago por músculo?'], r => check(/regiones/.test(plano(r.texto)), plano(r.texto).slice(0, 160)));
 
 /* ======================= Robustez ======================= */
 for (const m of ['', '   ', 'asdfghjkl', '???', '1234567', 'a'.repeat(3000), '<script>alert(1)</script>', 'hola', 'gracias', 'chao']) {

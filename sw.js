@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime-os-v3.8";
+const CACHE_NAME = "prime-os-v3.9";
 
 const STATIC_ASSETS = [
   "./",
@@ -29,7 +29,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
+      // "reload": la instalación pide cada archivo al servidor, sin copias viejas de la caché HTTP.
+      .then((cache) => cache.addAll(STATIC_ASSETS.map((asset) => new Request(asset, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -75,8 +76,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // HTML, JS, CSS y JSON: siempre se revalidan con el servidor (cache "no-cache"), así un cambio publicado
+  // se ve con solo recargar. Sin conexión se usa la copia guardada.
+  const fresh = new Request(req.url, { cache: "no-cache", credentials: "same-origin" });
   event.respondWith(
-    fetch(req)
+    fetch(fresh)
       .then((response) => {
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
