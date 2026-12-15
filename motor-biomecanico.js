@@ -321,14 +321,135 @@ const NEW_EVIDENCE_ENTRIES = [
   },
   {
     key: "deltoidEmg2020",
-    source: "PubMed / J Hum Kinet & IJERPH",
-    type: "Estudios EMG de porciones del deltoides",
+    source: "PubMed / J Hum Kinet",
+    type: "Estudio EMG de porciones del deltoides",
     year: 2020,
-    authors: "Campos YA et al. (2020) · Coratella G et al. (2020)",
-    title: "Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals / An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",
-    id: "PMID 33312291 · DOI 10.2478/hukin-2020-0033 · PMID 32824894 · DOI 10.3390/ijerph17176015",
+    authors: "Campos YAC, Vianna JM, Guimarães MP, et al.",
+    title: "Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals",
+    id: "PMID 33312291 · DOI 10.2478/hukin-2020-0033",
     url: "https://pubmed.ncbi.nlm.nih.gov/33312291/",
-    use: "Estudios de activación (EMG): el press de hombro activa más el deltoide anterior y las elevaciones laterales el medio, mientras press banca y aperturas activan poco el medio y el posterior. Guía cubrir el deltoide lateral y posterior con trabajo directo."
+    use: "Estudio de activación (EMG): el press de hombro activa más el deltoide anterior y las elevaciones laterales el medio, mientras press banca y aperturas activan poco el medio y el posterior. Guía cubrir el deltoide lateral y posterior con trabajo directo."
+  },
+  {
+    key: "individualVolume2022",
+    source: "PubMed / J Strength Cond Res",
+    type: "Ensayo aleatorizado intra-sujeto",
+    year: 2022,
+    authors: "Scarpelli MC, Nóbrega SR, Santanielo N, et al.",
+    title: "Muscle Hypertrophy Response Is Affected by Previous Resistance Training Volume in Trained Individuals",
+    id: "PMID 32108724 · DOI 10.1519/JSC.0000000000003558",
+    url: "https://pubmed.ncbi.nlm.nih.gov/32108724/",
+    use: "Individualizar el volumen (1,2× las series habituales) dio más hipertrofia del vasto lateral que 22 series estándar: el motor parte de bandas y ajusta según el registro real."
+  },
+  {
+    key: "volumeJump2026",
+    source: "PubMed / J Appl Physiol",
+    type: "Ensayo aleatorizado intra-sujeto",
+    year: 2026,
+    authors: "Camargo JBB, Bittencourt D, Michel JM, et al.",
+    title: "Large increases in resistance training volume do not impair muscle hypertrophy or anabolic-catabolic molecular signaling in trained individuals",
+    id: "PMID 42461790 · DOI 10.1152/japplphysiol.00284.2026",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42461790/",
+    use: "Subir el volumen +120% no dio más hipertrofia que +20%: el motor progresa con reps y carga y solo suma 1–2 series al músculo estancado."
+  },
+  {
+    key: "deltoidRaise2020",
+    source: "PubMed / IJERPH",
+    type: "Estudio EMG transversal",
+    year: 2020,
+    authors: "Coratella G, Tornatore G, Longo S, Esposito F, Cè E",
+    title: "An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",
+    id: "PMID 32824894 · DOI 10.3390/ijerph17176015",
+    url: "https://pubmed.ncbi.nlm.nih.gov/32824894/",
+    use: "Activación (EMG, no hipertrofia medida): la elevación lateral con rotación neutra es el estímulo más directo del deltoide medio; la frontal activa sobre todo anterior y pectoral."
+  },
+  {
+    key: "gluteMeta2025",
+    source: "PubMed / Front Physiol",
+    type: "Systematic review + meta-analysis",
+    year: 2025,
+    authors: "Krause Neto W, Krause TLV, Gama EF",
+    title: "The impact of resistance training on gluteus maximus hypertrophy: a systematic review and meta-analysis",
+    id: "PMID 40276368 · DOI 10.3389/fphys.2025.1542334",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40276368/",
+    use: "Ejercicios de extensión de cadera, solos o combinados, hipertrofian el glúteo mayor (SMD 0,71): el motor combina sentadilla/prensa con hip thrust o patada según material."
+  },
+  {
+    key: "fatigueFramework2026",
+    source: "PubMed / J Funct Morphol Kinesiol",
+    type: "Narrative review",
+    year: 2026,
+    authors: "Tsartsapakis I, Trigonis I, Lyrtzis C, et al.",
+    title: "Resistance Training for Hypertrophy in Trained Populations: A Narrative Review and Fatigue-Management Framework (2020-2026)",
+    id: "PMID 43081354 · DOI 10.3390/jfmk11040454",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43081354/",
+    use: "Marco orientativo: 12–20 series semanales por grupo como punto de partida, RIR 1–3 sin fallo obligatorio, tensión en estiramiento y ajuste del volumen según fatiga."
+  },
+  {
+    key: "bicepsDose2019",
+    source: "PubMed / Int J Sports Physiol Perform",
+    type: "Randomized controlled trial",
+    year: 2019,
+    authors: "Heaselgrave SR, Blacker J, Smeuninx B, et al.",
+    title: "Dose-Response Relationship of Weekly Resistance-Training Volume and Frequency on Muscular Adaptations in Trained Men",
+    id: "PMID 30160627 · DOI 10.1123/ijspp.2018-0427",
+    url: "https://pubmed.ncbi.nlm.nih.gov/30160627/",
+    use: "Bíceps: 9, 18 o 27 series semanales hicieron crecer el músculo sin diferencias significativas; 9 series en una sesión bastaron."
+  },
+  {
+    key: "quadDose2022",
+    source: "PubMed / J Strength Cond Res",
+    type: "Randomized trial",
+    year: 2022,
+    authors: "Aube D, Wadhi T, Rauch J, et al.",
+    title: "Progressive Resistance Training Volume: Effects on Muscle Thickness, Mass, and Strength Adaptations in Resistance-Trained Individuals",
+    id: "PMID 32058362 · DOI 10.1519/JSC.0000000000003524",
+    url: "https://pubmed.ncbi.nlm.nih.gov/32058362/",
+    use: "Pierna en personas muy entrenadas: 12, 18 o 24 series semanales dieron crecimiento similar; 18 tendió a dar más fuerza que 24."
+  },
+  {
+    key: "highVolume2022",
+    source: "PubMed / J Strength Cond Res",
+    type: "Randomized controlled trial",
+    year: 2022,
+    authors: "Brigatto FA, Lima LEM, Germano MD, et al.",
+    title: "High Resistance-Training Volume Enhances Muscle Thickness in Resistance-Trained Men",
+    id: "PMID 31868813 · DOI 10.1519/JSC.0000000000003413",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31868813/",
+    use: "Con 32 series semanales hubo algo más de grosor y fuerza de pierna que con 16, con muestras muy pequeñas (9 por grupo)."
+  },
+  {
+    key: "setProgression2024",
+    source: "PubMed / Med Sci Sports Exerc",
+    type: "Randomized trial",
+    year: 2024,
+    authors: "Enes A, De Souza EO, Souza-Junior TP",
+    title: "Effects of Different Weekly Set Progressions on Muscular Adaptations in Trained Males: Is There a Dose-Response Effect?",
+    id: "PMID 37796222 · DOI 10.1249/MSS.0000000000003317",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37796222/",
+    use: "Sumar +4 o +6 series cada 2 semanas dio más 1RM que mantener el volumen; la hipertrofia no difirió entre grupos."
+  },
+  {
+    key: "progressionFreq2026",
+    source: "PubMed / J Strength Cond Res",
+    type: "Within-subject trial",
+    year: 2026,
+    authors: "Enes A, Macedo ACG, Nass G, et al.",
+    title: "How Often Should Volume Increase? Effects of Different Volume-Progression Frequencies on Strength and Hypertrophy Adaptations in Women",
+    id: "PMID 43044063 · DOI 10.1519/JSC.0000000000005747",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43044063/",
+    use: "Sumar 2 series cada 2 o cada 4 semanas dio la misma fuerza y el mismo crecimiento del cuádriceps en mujeres entrenadas."
+  },
+  {
+    key: "calfDose2024",
+    source: "PubMed / Int J Sports Med",
+    type: "Randomized controlled trial",
+    year: 2024,
+    authors: "Kassiano W, Costa BDV, Kunevaliki G, et al.",
+    title: "Bigger Calves from Doing Higher Resistance Training Volume?",
+    id: "PMID 38684187 · DOI 10.1055/a-2316-7885",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38684187/",
+    use: "Gemelos: 12 series semanales hicieron crecer más el tríceps sural que 6 en mujeres no entrenadas; 9 no difirió de ninguna."
   }
 ];
 
@@ -344,7 +465,18 @@ const NEW_EVIDENCE_KEYS = {
   calvesLength2023: "PMID 38156065",
   inclineBench2020: "PMID 32922646",
   gluteHipThrust2023: "PMID 37877099",
-  deltoidEmg2020: "PMID 33312291 · PMID 32824894",
+  deltoidEmg2020: "PMID 33312291",
+  individualVolume2022: "PMID 32108724",
+  volumeJump2026: "PMID 42461790",
+  deltoidRaise2020: "PMID 32824894",
+  gluteMeta2025: "PMID 40276368",
+  fatigueFramework2026: "PMID 43081354",
+  bicepsDose2019: "PMID 30160627",
+  quadDose2022: "PMID 32058362",
+  highVolume2022: "PMID 31868813",
+  setProgression2024: "PMID 37796222",
+  progressionFreq2026: "PMID 43044063",
+  calfDose2024: "PMID 38684187",
   weeklyDose2017: "PMID 27433992",
   frequency2019: "PMID 30558493",
   exerciseVariation2014: "PMID 24832974",
@@ -364,7 +496,7 @@ const NEW_EVIDENCE_KEYS = {
 
 const NEW_EVIDENCE_IMPACT = {
   variedadRegional: {
-    fuentes: ["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020"],
+    fuentes: ["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020", "deltoidRaise2020"],
     porQue: "Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."
   },
   longitudMuscularBiarticular: {
@@ -372,15 +504,15 @@ const NEW_EVIDENCE_IMPACT = {
     porQue: "Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."
   },
   volumenPorSesion: {
-    fuentes: ["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026"],
+    fuentes: ["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026", "bicepsDose2019", "quadDose2022", "calfDose2024", "progressionFreq2026"],
     porQue: "Conclusión de la evidencia: no hay un número fijo de series por ejercicio ni de ejercicios por músculo. Manda el volumen semanal de cada músculo (weeklyDose2017, weeklySets2017, dose2026), que sale del objetivo, el nivel y la semana del bloque; repartirlo en más o menos días rinde parecido (frequency2019). Por ejercicio, 2-3 series dan la mayor parte del beneficio y 4-6 no difieren de 2-3 (setsStrength2009, setsHypertrophy2010), y en una misma sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo). Por eso el motor sube primero cada ejercicio a 3 series, luego suma una variante que aporte un patrón o porción nueva (exerciseVariation2014, variedExercises2025) y solo si aún falta volumen llega a 4 series en multiarticulares (3 en aislamiento y en principiantes). Con poco tiempo prioriza multiarticulares con más series (timeEfficient2021, singleMultiJoint2017) y en la descarga reduce volumen sin dejar de entrenar (deload2024, maintenance2011)."
   },
   coberturaRegional: {
-    fuentes: ["inclineBench2020", "pecDeck2025", "quadSquatLE2026", "rectusFemoris2021", "gluteRegional2026", "gluteHipThrust2023", "hamstringsLength2021", "elbowFlexors2026", "tricepsOverhead2023", "calvesLength2023", "deltoidEmg2020", "squatDepth2019", "variation2022", "singleMultiJoint2017", "acsm2026"],
+    fuentes: ["inclineBench2020", "pecDeck2025", "quadSquatLE2026", "rectusFemoris2021", "gluteRegional2026", "gluteHipThrust2023", "hamstringsLength2021", "elbowFlexors2026", "tricepsOverhead2023", "calvesLength2023", "deltoidEmg2020", "squatDepth2019", "variation2022", "singleMultiJoint2017", "acsm2026", "gluteMeta2025", "deltoidRaise2020"],
     porQue: "Cada región muscular con evidencia se cubre sin redundancia: pectoral clavicular y esternocostal (inclineBench2020, pecDeck2025), vastos y recto femoral (quadSquatLE2026, rectusFemoris2021), glúteo mayor y medio (gluteRegional2026, gluteHipThrust2023), isquios por flexión de rodilla (hamstringsLength2021), bíceps, braquial y braquiorradial (elbowFlexors2026), cabeza larga del tríceps (tricepsOverhead2023) y gastrocnemio (calvesLength2023). Las regiones con solo biomecánica o EMG se cubren con menor exigencia, y no se inventan dosis por porción."
   },
   coberturaArticular: {
-    fuentes: ["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],
+    fuentes: ["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020", "deltoidRaise2020", "gluteMeta2025"],
     porQue: "Asegura equilibrio articular y cobertura de abductores (glúteo medio), aductores y las tres cabezas del deltoides, corrigiendo sinergistas reales."
   }
 };
@@ -3621,7 +3753,156 @@ function trainingEngineV2(days, level, goal, focus = "general", profile = {}, we
  * EXPORTACIÓN DUAL (NAVEGADOR CLÁSICO + NODE.JS)
  * ---------------------------------------------------------------------------- */
 
+/* ----------------------------------------------------------------------------
+ * PROGRESIÓN POR RENDIMIENTO: 1RM (Epley), DOBLE PROGRESIÓN Y ESTANCAMIENTO
+ * 1RM estimado = peso + peso × reps × 0,03.
+ * Primero se suman repeticiones dentro del rango; al llegar al tope en todas las
+ * series con el RIR objetivo se sube la carga mínima disponible y se vuelve al
+ * inicio del rango. Solo se suman series a un grupo estancado (volumeJump2026,
+ * individualVolume2022, setProgression2025).
+ * ---------------------------------------------------------------------------- */
+const EPLEY_FACTOR_V2 = 0.03;
+
+function numV2(x) {
+  if (x === null || x === undefined) return NaN;
+  const s = String(x).trim().replace(",", ".");
+  if (!s) return NaN;
+  return Number(s);
+}
+
+function epley1RMV2(weight, reps) {
+  const w = numV2(weight), r = numV2(reps);
+  if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(r) || r <= 0 || r > 30) return null;
+  return w + w * r * EPLEY_FACTOR_V2;
+}
+
+function fmtNumV2(n) {
+  return String(Math.round(Number(n) * 100) / 100).replace(".", ",");
+}
+
+function roundToStepV2(x, step) {
+  if (!step) return Math.round(x * 10) / 10;
+  return Math.round(Math.round(x / step) * step * 100) / 100;
+}
+
+function percentTableV2(oneRm) {
+  const rm = numV2(oneRm);
+  if (!Number.isFinite(rm) || rm <= 0) return [];
+  return [95, 90, 85, 80, 75, 70].map(pct => {
+    const load = rm * pct / 100;
+    // reps aproximadas despejando Epley: reps = (1RM/peso − 1) / 0,03
+    const reps = pct >= 100 ? 1 : Math.max(1, Math.round((rm / load - 1) / EPLEY_FACTOR_V2));
+    return { pct, kg: Math.round(load * 2) / 2, reps };
+  });
+}
+
+function parseRangeV2(text, fallback) {
+  const nums = String(text ?? "").replace(/,/g, ".").match(/\d+(?:\.\d+)?/g);
+  if (!nums || !nums.length) return fallback ? fallback.slice() : null;
+  const a = Number(nums[0]), b = Number(nums[1] ?? nums[0]);
+  return [Math.min(a, b), Math.max(a, b)];
+}
+
+function loadStepForExerciseV2(ex) {
+  const t = `${ex?.equipment || ""} ${ex?.name || ""}`.toLowerCase();
+  if (/peso corporal|sin equipo|banda|plancha|dominada(?! asistida)|fondos|flexiones|crunch|elevaci[oó]n de piernas|rueda abdominal|dead bug|bird dog|pallof/.test(t) && !/lastre|m[aá]quina|polea|mancuerna|barra/.test(t)) return 0;
+  if (/mancuerna|kettlebell|pesa rusa/.test(t)) return 2;
+  if (/barra|smith|ez|hexagonal/.test(t)) return 2.5;
+  if (/polea|cable|m[aá]quina|prensa|hack|pec deck|contractora/.test(t)) return 2.5;
+  return 2.5;
+}
+
+function workSetsV2(sets) {
+  return (sets || []).map(s => ({
+    weight: numV2(s?.weight), reps: numV2(s?.reps ?? s?.repsDone), rir: numV2(s?.rir), done: s?.done !== false
+  })).filter(s => s.done && Number.isFinite(s.reps) && s.reps > 0);
+}
+
+/**
+ * history: exposiciones del ejercicio, la más reciente primero: [{date, sets:[{weight,reps,rir,done}]}]
+ * ex: {name, equipment, reps:"8-12", targetRir:"1-3", sets}
+ * opts: {deload:boolean}
+ */
+function suggestNextDoseV2(history, ex, opts = {}) {
+  const range = parseRangeV2(ex?.reps, [8, 12]);
+  const rirT = parseRangeV2(ex?.targetRir, [1, 3]);
+  const sets = Math.max(1, Number(ex?.sets) || 3);
+  const step = loadStepForExerciseV2(ex);
+  const base = { sets, repsRange: range, rir: rirT, step };
+  const last = (history || []).find(h => workSetsV2(h.sets).length);
+  if (!last) return { ...base, status: "pendiente", weight: null, reps: range[0], reason: "Registra peso, repeticiones y RIR de este ejercicio para calcular la próxima carga." };
+  const work = workSetsV2(last.sets);
+  const loaded = work.filter(s => Number.isFinite(s.weight) && s.weight > 0);
+  const top = loaded.length ? Math.max(...loaded.map(s => s.weight)) : 0;
+  const atTop = loaded.length ? loaded.filter(s => s.weight === top) : work;
+  const rirs = atTop.map(s => s.rir).filter(Number.isFinite);
+  const avgRir = rirs.length ? rirs.reduce((a, b) => a + b, 0) / rirs.length : null;
+  const minReps = Math.min(...atTop.map(s => s.reps));
+  const best1RM = loaded.reduce((m, s) => Math.max(m, epley1RMV2(s.weight, s.reps) || 0), 0) || null;
+  const out = { ...base, lastDate: last.date || "", lastWeight: top || null, lastReps: atTop.map(s => s.reps), avgRir, e1rm: best1RM };
+  if (opts.deload) {
+    const w = top ? roundToStepV2(top * 0.9, step) : null;
+    return { ...out, status: "descarga", weight: w, reps: range[0], reason: "Semana de descarga: baja ~10% la carga y deja más repeticiones en reserva." };
+  }
+  const tooHard = avgRir !== null && avgRir < rirT[0] - 0.5;
+  const allTop = atTop.every(s => s.reps >= range[1]);
+  if (minReps < range[0] - 1 && atTop.filter(s => s.reps < range[0]).length >= Math.ceil(atTop.length / 2)) {
+    const w = top ? roundToStepV2(Math.max(step || 0, top * 0.95), step) : null;
+    return { ...out, status: "bajar", weight: w, reps: range[0], reason: `Quedaste bajo el rango (${atTop.map(s => s.reps).join(", ")} reps): baja ~5% y vuelve a ${range[0]}–${range[1]}.` };
+  }
+  if (tooHard) {
+    return { ...out, status: "mantener", weight: top || null, reps: Math.min(range[1], Math.max(range[0], minReps)), reason: `RIR ${fmtNumV2(Math.round(avgRir * 10) / 10)} bajo el objetivo (${rirT[0]}–${rirT[1]}): mantén la carga y busca el RIR objetivo antes de subir.` };
+  }
+  if (allTop) {
+    if (!top || !step) {
+      return { ...out, status: "subir_dificultad", weight: top || null, reps: range[1], reason: "Llegaste al tope del rango: suma lastre, una pausa o una variante más difícil." };
+    }
+    let next = roundToStepV2(top + Math.max(step, top * 0.025), step);
+    if (next <= top) next = Math.round((top + step) * 100) / 100;
+    const inc = Math.round((next - top) * 100) / 100;
+    return { ...out, status: "subir_carga", weight: next, reps: range[0], reason: `Hiciste ${range[1]}+ reps en todas las series${avgRir !== null ? " con el RIR objetivo" : ""}: sube ${fmtNumV2(inc)} kg y vuelve a ${range[0]} reps.` };
+  }
+  const target = Math.min(range[1], Math.max(range[0], minReps + 1));
+  return { ...out, status: "sumar_reps", weight: top || null, reps: target, reason: `Mantén ${top ? fmtNumV2(top) + " kg" : "la carga"} y suma 1–2 reps hasta llegar a ${range[1]} en todas las series.` };
+}
+
+/**
+ * exposures: por ejercicio del grupo, lista de exposiciones (más reciente primero).
+ * Estancado = al menos un ejercicio con 2 exposiciones, ninguno mejora (1RM > +1% o más reps
+ * con la misma carga) y el RIR registrado está en el objetivo (±1).
+ */
+function groupProgressStatusV2(exposuresByExercise, targetRir) {
+  const rirT = parseRangeV2(targetRir, [1, 3]);
+  let evaluable = 0, improved = 0, rirOk = true, missingRir = false;
+  for (const list of exposuresByExercise || []) {
+    const valid = (list || []).map(h => workSetsV2(h.sets)).filter(w => w.length);
+    if (valid.length < 2) continue;
+    const [a, b] = valid;
+    const rirsA = a.map(s => s.rir).filter(Number.isFinite);
+    if (!rirsA.length) { missingRir = true; continue; }
+    evaluable++;
+    const best = w => w.reduce((m, s) => Math.max(m, epley1RMV2(s.weight, s.reps) || 0), 0);
+    const reps = w => w.reduce((m, s) => m + s.reps, 0);
+    const topW = w => Math.max(0, ...w.map(s => Number.isFinite(s.weight) ? s.weight : 0));
+    const ea = best(a), eb = best(b);
+    if ((ea && eb && ea > eb * 1.01) || (topW(a) === topW(b) && reps(a) > reps(b)) || topW(a) > topW(b)) improved++;
+    const avg = rirsA.reduce((x, y) => x + y, 0) / rirsA.length;
+    if (avg < rirT[0] - 1 || avg > rirT[1] + 1) rirOk = false;
+  }
+  if (!evaluable) return { status: "pendiente", reason: missingRir ? "Falta registrar RIR en las series." : "Se necesitan al menos 2 sesiones registradas de un ejercicio del grupo." };
+  if (improved) return { status: "progresa", reason: "Subió la carga, las repeticiones o el 1RM estimado: se mantiene el volumen." };
+  if (!rirOk) return { status: "revisar_esfuerzo", reason: "Sin mejora, pero el RIR registrado está fuera del objetivo: primero ajusta el esfuerzo." };
+  return { status: "estancado", reason: "Sin mejora en 2 sesiones con el RIR objetivo: se puede sumar 1 serie." };
+}
+
 const PrimeBiomechanicsV2 = {
+  EPLEY_FACTOR_V2,
+  epley1RMV2,
+  percentTableV2,
+  parseRangeV2,
+  loadStepForExerciseV2,
+  suggestNextDoseV2,
+  groupProgressStatusV2,
   PER_SESSION_MUSCLE_CAP_V2,
   MIN_SETS_PER_EXERCISE_V2,
   COMFORT_SETS_PER_EXERCISE_V2,

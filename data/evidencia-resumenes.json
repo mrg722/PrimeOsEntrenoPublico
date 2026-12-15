@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "proposito": "Resúmenes amigables de las 45 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
+    "proposito": "Resúmenes amigables de las 56 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
     "autor": "Prime OS",
-    "version": "2026-12-15c",
+    "version": "2026-12-15e",
     "comoSeUsa": "Cada entrada se une al EVIDENCE_REGISTRY existente por su campo 'key', que coincide con las claves de EVIDENCE_KEYS en app.js. NO se modifica el registro original: se añade este archivo como capa de contenido.",
-    "aviso": "Las 45 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
+    "aviso": "Las 56 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
     "licencia": "Texto original redactado para Prime OS. No reproduce los artículos."
   },
   "fuentes": [
@@ -15,10 +15,10 @@
       "etiqueta": "El marco general",
       "tema": "marco",
       "icono": "brujula",
-      "queDice": "Es el documento paraguas: resume lo que dicen muchas revisiones a la vez sobre cómo prescribir entrenamiento de fuerza en adultos sanos, y lo traduce a recomendaciones prácticas.",
+      "queDice": "Es el documento paraguas: resume lo que dicen muchas revisiones a la vez sobre cómo prescribir entrenamiento de fuerza en adultos sanos, y lo traduce a recomendaciones prácticas. Para hipertrofia, volúmenes de ≥10 series semanales por grupo se asociaron a más crecimiento.",
       "queSignifica": "No inventa una rutina concreta. Da el terreno de juego: rangos razonables de volumen, intensidad y frecuencia dentro de los cuales casi cualquier programa bien hecho funciona.",
       "comoLoUsaPrimeOS": "Es la base de TODOS los objetivos. Cuando Prime OS elige un rango de repeticiones o un RIR objetivo, parte de aquí y luego lo afina con las fuentes específicas.",
-      "queNoDice": "No dice que exista una única rutina óptima, ni un número mágico de series.",
+      "queNoDice": "No dice que exista una única rutina óptima, ni un número mágico de series. Tampoco fija un máximo de series ni un estancamiento en 18–20 series.",
       "certeza": "alta",
       "verificado": true,
       "grafico": {
@@ -1039,10 +1039,10 @@
       "etiqueta": "Hombro: cada porción pide su ejercicio",
       "tema": "seleccion",
       "icono": "red",
-      "queDice": "Dos estudios de activación muscular (EMG) en personas entrenadas. El press de hombro activa más el deltoide anterior y las elevaciones laterales el medio; el press banca y las aperturas activan poco el deltoide medio y posterior.",
+      "queDice": "Estudio de activación muscular (EMG) en personas entrenadas (Campos 2020). El press de hombro activa más el deltoide anterior y las elevaciones laterales el medio; el press banca y las aperturas activan poco el deltoide medio y posterior.",
       "queSignifica": "Si solo haces presses, el hombro lateral y posterior quedan poco trabajados. Necesitan elevaciones laterales y trabajo de posterior.",
       "comoLoUsaPrimeOS": "El motor asegura en la semana elevaciones laterales y un ejercicio de deltoide posterior, sin acumular demasiado press para el deltoide anterior.",
-      "queNoDice": "La activación eléctrica no mide crecimiento muscular directamente; es una guía para elegir ejercicios.",
+      "queNoDice": "La activación eléctrica no mide crecimiento muscular directamente; es una guía para elegir ejercicios. La variante de elevación lateral más directa se detalla en la ficha de Coratella 2020.",
       "certeza": "moderada",
       "verificado": true,
       "grafico": {
@@ -1187,7 +1187,7 @@
         "tipo": "balanza",
         "izquierda": "Ejercicios rotados",
         "derecha": "Ejercicios fijos",
-        "inclinacion": 0.0,
+        "inclinacion": 0,
         "nota": "Hipertrofia y fuerza similares en ambos grupos.",
         "datos": "ilustrativo"
       }
@@ -1407,7 +1407,7 @@
         "tipo": "balanza",
         "izquierda": "Solo multiarticulares",
         "derecha": "Multi + aislamiento",
-        "inclinacion": 0.0,
+        "inclinacion": 0,
         "nota": "Brazos: resultados similares a largo plazo.",
         "datos": "ilustrativo"
       }
@@ -1559,6 +1559,309 @@
         ],
         "nota": "Aumento de volumen muscular (%) según el estudio."
       }
+    },
+    {
+      "key": "individualVolume2022",
+      "pmid": "32108724",
+      "etiqueta": "Tu volumen habitual manda",
+      "tema": "volumen",
+      "icono": "dial",
+      "queDice": "Ensayo en personas entrenadas (8 semanas, una pierna contra la otra). Entrenar con 1,2 veces las series semanales que cada persona ya hacía hizo crecer más el cuádriceps (vasto lateral) que una cifra estándar de 22 series para todos.",
+      "queSignifica": "No existe una cifra mágica de series que sirva a todos. Partir de lo que ya haces y subir poco a poco rinde más que copiar un número de un estudio.",
+      "comoLoUsaPrimeOS": "Prime OS usa bandas por músculo como punto de partida y ajusta según tu registro real: si progresas, mantiene el volumen; solo suma series a un músculo estancado.",
+      "queNoDice": "Midió solo el vasto lateral en 16 personas entrenadas; no fija el multiplicador ideal para cada músculo ni para principiantes.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Volumen individualizado (1,2× habitual)",
+            100
+          ],
+          [
+            "Volumen estándar (22 series)",
+            80
+          ]
+        ],
+        "nota": "El individualizado ganó ~1,08 cm² más de sección del vasto lateral. Barras relativas.",
+        "datos": "ilustrativo"
+      },
+      "orden": 46
+    },
+    {
+      "key": "volumeJump2026",
+      "pmid": "42461790",
+      "etiqueta": "Subir mucho el volumen no suma más",
+      "tema": "progresion",
+      "icono": "escalera",
+      "queDice": "Ensayo aleatorizado en 25 personas entrenadas (8 semanas, una pierna contra la otra). Aumentar de golpe el volumen semanal un 120% no dio más crecimiento del cuádriceps que subirlo un 20%, ni empeoró las señales moleculares.",
+      "queSignifica": "Duplicar series no acelera el crecimiento. Un aumento pequeño rinde lo mismo con menos fatiga y menos tiempo.",
+      "comoLoUsaPrimeOS": "Por eso Prime OS progresa primero con repeticiones y carga, y cuando suma series lo hace de a 1–2 en el músculo estancado, nunca saltos grandes.",
+      "queNoDice": "No dice que más volumen sea dañino a corto plazo ni estudió músculos del tren superior o periodos más largos.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "+120% de series",
+        "derecha": "+20% de series",
+        "inclinacion": 0,
+        "nota": "Crecimiento del cuádriceps similar en ambas piernas.",
+        "datos": "ilustrativo"
+      },
+      "orden": 47
+    },
+    {
+      "key": "deltoidRaise2020",
+      "pmid": "32824894",
+      "etiqueta": "Elevación lateral: cómo rotar el brazo",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "Estudio de activación eléctrica (EMG) en 10 culturistas. La elevación lateral con el brazo en rotación neutra activó más el deltoide medio; la elevación frontal activó sobre todo el anterior y el pectoral; con rotación interna subió el posterior y el trapecio superior.",
+      "queSignifica": "Para el hombro lateral, la elevación lateral clásica con brazo neutro es la opción más directa. El deltoide anterior ya recibe trabajo de los presses.",
+      "comoLoUsaPrimeOS": "El motor prioriza elevaciones laterales y trabajo de posterior para las porciones que los presses no cubren. Es una regla de EMG/biomecánica, no de crecimiento medido.",
+      "queNoDice": "La activación eléctrica no mide hipertrofia; es una guía para elegir ejercicios, con muestra pequeña.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Lateral neutra",
+            100
+          ],
+          [
+            "Lateral rot. externa",
+            85
+          ],
+          [
+            "Lateral codo flexionado",
+            55
+          ],
+          [
+            "Elevación frontal",
+            30
+          ]
+        ],
+        "nota": "Activación relativa del deltoide medio (orden según el estudio; valores aproximados).",
+        "datos": "ilustrativo"
+      },
+      "orden": 48
+    },
+    {
+      "key": "gluteMeta2025",
+      "pmid": "40276368",
+      "etiqueta": "Glúteo mayor: varios ejercicios sirven",
+      "tema": "seleccion",
+      "icono": "balanza",
+      "queDice": "Revisión sistemática con metaanálisis (12 estudios). El entrenamiento con extensión de cadera hizo crecer el glúteo mayor con efecto moderado (SMD 0,71), tanto con un solo ejercicio (0,74) como combinando varios (0,68). Sentadilla profunda, hip thrust, prensa y patada de cadera funcionaron.",
+      "queSignifica": "No hay un único ejercicio obligatorio para el glúteo. Varias extensiones de cadera bien hechas sirven; el hip thrust ayuda si quieres enfocarlo sin cargar tanto el muslo.",
+      "comoLoUsaPrimeOS": "El motor combina sentadilla/prensa con hip thrust o patada según material y días, y suma abducción para el glúteo medio.",
+      "queNoDice": "No compara volúmenes semanales ni fija series por músculo; los estudios incluidos son pocos y en su mayoría con personas no entrenadas.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Global (11 estudios)",
+            0.71
+          ],
+          [
+            "Un solo ejercicio",
+            0.74
+          ],
+          [
+            "Ejercicios combinados",
+            0.68
+          ]
+        ],
+        "nota": "Tamaño del efecto (SMD) sobre la hipertrofia del glúteo mayor.",
+        "datos": "estudio"
+      },
+      "orden": 49
+    },
+    {
+      "key": "fatigueFramework2026",
+      "pmid": "43081354",
+      "etiqueta": "Marco de fatiga para entrenados",
+      "tema": "marco",
+      "icono": "brujula",
+      "queDice": "Revisión narrativa 2020–2026 en personas entrenadas. Propone 12–20 series semanales por grupo como punto de partida defendible, quedar a 1–3 repeticiones del fallo (RIR 1–3), priorizar tensión en posiciones de estiramiento y ajustar el volumen según la fatiga.",
+      "queSignifica": "El fallo no es necesario si el volumen es suficiente. Lo importante es progresar con buena técnica y controlar la fatiga.",
+      "comoLoUsaPrimeOS": "Coincide con las reglas de RIR, la preferencia por ejercicios en estiramiento y la progresión condicional del motor; se suma al resto de la evidencia, no la reemplaza.",
+      "queNoDice": "Es una revisión narrativa: su algoritmo no ha sido validado en ensayos y sus rangos son orientativos.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "banda",
+        "x": "Series semanales por grupo",
+        "banda": [
+          12,
+          20
+        ],
+        "nota": "Rango inicial propuesto de series semanales por grupo (orientativo).",
+        "datos": "ilustrativo"
+      },
+      "orden": 50
+    },
+    {
+      "key": "bicepsDose2019",
+      "pmid": "30160627",
+      "etiqueta": "Bíceps: 9 series ya bastan",
+      "tema": "volumen",
+      "icono": "barras",
+      "queDice": "Ensayo aleatorizado en 49 hombres entrenados (6 semanas). Con 9, 18 o 27 series semanales de bíceps el grosor creció +4,3 %, +9,5 % y +5,4 %, sin diferencias significativas entre grupos. 9 series en una sola sesión bastaron para crecer.",
+      "queSignifica": "No todo músculo necesita 15–20 series directas para crecer. En músculos pequeños, un volumen moderado ya da resultados.",
+      "comoLoUsaPrimeOS": "Por eso la banda de músculos pequeños parte de 6–10 series y cuenta como medias series el trabajo indirecto de remos y jalones.",
+      "queNoDice": "No prueba que más volumen sea inútil: duró 6 semanas y la frecuencia también cambió entre grupos (1 vs 2 sesiones).",
+      "certeza": "moderada",
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "9 series/sem",
+            4.3
+          ],
+          [
+            "18 series/sem",
+            9.5
+          ],
+          [
+            "27 series/sem",
+            5.4
+          ]
+        ],
+        "nota": "Aumento del grosor del bíceps (%). Las diferencias entre grupos no fueron significativas.",
+        "datos": "estudio"
+      },
+      "verificado": true,
+      "orden": 51
+    },
+    {
+      "key": "quadDose2022",
+      "pmid": "32058362",
+      "etiqueta": "Pierna: 12, 18 o 24 series, crecimiento parecido",
+      "tema": "volumen",
+      "icono": "barras",
+      "queDice": "Ensayo en 35 personas muy entrenadas (sentadilla ≈2 veces su peso, 8 semanas). Con 12, 18 y 24 series semanales de pierna, el grosor del muslo subió +7,7 %, +6,7 % y +6,1 %, sin diferencias. En fuerza, 18 series tendió a superar a 24.",
+      "queSignifica": "Pasar de unas 12–18 series semanales por grupo rara vez compensa: más series no dieron más músculo y pudieron restar fuerza.",
+      "comoLoUsaPrimeOS": "Respalda el techo moderado de la banda de grupos grandes y que Prime OS no suba series por calendario.",
+      "queNoDice": "Solo incluye personas muy fuertes; no se puede trasladar tal cual a principiantes ni a otros músculos.",
+      "certeza": "moderada",
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "12 series/sem",
+            7.7
+          ],
+          [
+            "18 series/sem",
+            6.7
+          ],
+          [
+            "24 series/sem",
+            6.1
+          ]
+        ],
+        "nota": "Aumento de la suma de grosores del muslo (%). Sin diferencias entre grupos.",
+        "datos": "estudio"
+      },
+      "verificado": true,
+      "orden": 52
+    },
+    {
+      "key": "highVolume2022",
+      "pmid": "31868813",
+      "etiqueta": "Mucho volumen puede funcionar",
+      "tema": "volumen",
+      "icono": "curva",
+      "queDice": "Ensayo aleatorizado en 27 hombres entrenados (9 por grupo, 8 semanas) con 16, 24 o 32 series semanales por grupo. Todos mejoraron; con 32 series hubo más grosor de vasto lateral y tríceps y más fuerza de pierna que con 16.",
+      "queSignifica": "El volumen alto es una opción para quien recupera bien, no una obligación para crecer.",
+      "comoLoUsaPrimeOS": "Justifica que una persona avanzada pueda subir dentro de su banda si progresa y recupera, nunca por defecto.",
+      "queNoDice": "Con solo 9 personas por grupo y 8 semanas, no demuestra que 32 series sea lo óptimo ni que sirva a todos.",
+      "certeza": "baja",
+      "grafico": {
+        "tipo": "curva-rendimientos-decrecientes",
+        "nota": "Más series pueden sumar algo en personas entrenadas, con beneficio cada vez menor.",
+        "datos": "ilustrativo"
+      },
+      "verificado": true,
+      "orden": 53
+    },
+    {
+      "key": "setProgression2024",
+      "pmid": "37796222",
+      "etiqueta": "Sumar series: más fuerza, músculo incierto",
+      "tema": "progresion",
+      "icono": "escalera",
+      "queDice": "Ensayo aleatorizado en 31 hombres entrenados (12 semanas). Añadir +4 o +6 series de pierna cada 2 semanas dio más 1RM en sentadilla que mantener el volumen constante. El crecimiento muscular no difirió entre grupos.",
+      "queSignifica": "Subir series progresivamente ayuda sobre todo a la fuerza; para el músculo, el beneficio es pequeño e incierto.",
+      "comoLoUsaPrimeOS": "Prime OS progresa primero con reps y carga, y solo suma 1–2 series al músculo que se estanca.",
+      "queNoDice": "No demuestra que subir series sea necesario para crecer. Solo hombres y solo pierna.",
+      "certeza": "moderada",
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "Sumar series",
+        "derecha": "Volumen fijo",
+        "inclinacion": 0.03,
+        "nota": "Más fuerza al sumar series; crecimiento muscular similar.",
+        "datos": "ilustrativo"
+      },
+      "verificado": true,
+      "orden": 54
+    },
+    {
+      "key": "progressionFreq2026",
+      "pmid": "43044063",
+      "etiqueta": "Subir cada 2 o cada 4 semanas: igual",
+      "tema": "progresion",
+      "icono": "balanza",
+      "queDice": "Estudio intra-sujeto en 21 mujeres con experiencia recreativa (12 semanas, una pierna contra la otra). Sumar 2 series semanales de cuádriceps cada 2 semanas o cada 4 semanas dio la misma fuerza y el mismo grosor.",
+      "queSignifica": "No hay un calendario obligatorio para subir el volumen: hacerlo más seguido no rinde más.",
+      "comoLoUsaPrimeOS": "Prime OS no sube series por calendario: las semanas 3 y 5 son solo ventanas de revisión, y la serie extra llega solo si el músculo se estanca.",
+      "queNoDice": "Publicado en avance (ahead-of-print), un solo músculo y una muestra pequeña; no fija la frecuencia ideal para todos.",
+      "certeza": "moderada",
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "+2 series cada 2 sem",
+        "derecha": "+2 series cada 4 sem",
+        "inclinacion": 0,
+        "nota": "Fuerza y grosor similares en ambas piernas.",
+        "datos": "ilustrativo"
+      },
+      "verificado": true,
+      "orden": 55
+    },
+    {
+      "key": "calfDose2024",
+      "pmid": "38684187",
+      "etiqueta": "Gemelos: 12 series mejor que 6",
+      "tema": "volumen",
+      "icono": "barras",
+      "queDice": "Ensayo aleatorizado en 61 mujeres jóvenes no entrenadas (6 semanas, 3 días por semana, series de 15–20 repeticiones). 12 series semanales hicieron crecer más que 6 el gemelo lateral, el sóleo y el total de la pantorrilla (+12,0 % frente a +6,9 %). 9 series no difirieron de 6 ni de 12.",
+      "queSignifica": "Las pantorrillas pueden agradecer un volumen moderado-alto; quedarse en el mínimo puede rendir menos.",
+      "comoLoUsaPrimeOS": "Apoya que la banda de gemelos no quede en su mínimo cuando son prioridad o están rezagados.",
+      "queNoDice": "Son mujeres no entrenadas; no se aplica directamente a personas entrenadas. En el gemelo medial la diferencia no fue significativa.",
+      "certeza": "moderada",
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "6 series/sem",
+            6.9
+          ],
+          [
+            "12 series/sem",
+            12
+          ]
+        ],
+        "nota": "Aumento del grosor total de la pantorrilla (tríceps sural, %).",
+        "datos": "estudio"
+      },
+      "verificado": true,
+      "orden": 56
     }
   ]
 }
