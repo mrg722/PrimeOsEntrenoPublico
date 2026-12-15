@@ -252,7 +252,7 @@ caso('respuesta de salud en el paso de prioridad se anota', [...inicioFlujo, '1'
 for (const [q, key] of [['evidencia sobre el tríceps sobre la cabeza', 'tricepsOverhead2023'], ['qué dice la evidencia de hip thrust vs sentadilla para glúteo', 'gluteHipThrust2023'], ['estudio de gemelos', 'calvesLength2023'], ['Evidencia sobre selección de ejercicios', 'variation2022']]) {
   caso(`evidencia nueva: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
 }
-caso('el bot habla de 45 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/45 fuentes/.test(plano(r.texto)), 'no menciona 45 fuentes'));
+caso('el bot habla de 50 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/50 fuentes/.test(plano(r.texto)), 'no menciona 50 fuentes'));
 
 caso('series: flexibles según volumen semanal y variantes', ['¿Cuántas series hago por músculo?'], r =>
   check(/No hay un número fijo de series por ejercicio/.test(plano(r.texto)) && /variante/.test(plano(r.texto)) && plano(r.fuente).includes('setsHypertrophy2010'), plano(r.texto).slice(0, 160)));
@@ -260,14 +260,14 @@ caso('evidencia de la descarga', ['evidencia de la semana de descarga'], r => ch
 caso('evidencia con poco tiempo', ['evidencia de entrenar con poco tiempo'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('timeEfficient2021'), `intent ${r.intent} ${plano(r.fuente)}`));
 caso('evidencia de variar ejercicios', ['evidencia de variar ejercicios'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('exerciseVariation2014'), `intent ${r.intent} ${plano(r.fuente)}`));
 
-/* ======================= Estudios nuevos (45 fuentes) y cobertura por región ======================= */
+/* ======================= Estudios nuevos (50 fuentes) y cobertura por región ======================= */
 for (const [q, key] of [
   ['evidencia de las aperturas en pec deck', 'pecDeck2025'],
   ['qué dice el estudio de extensión de piernas vs sentadilla para cuádriceps', 'quadSquatLE2026'],
   ['evidencia del glúteo medio', 'gluteRegional2026'],
   ['evidencia del curl predicador para el braquial', 'elbowFlexors2026']
 ]) {
-  caso(`evidencia 45: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
+  caso(`evidencia 45+: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
 }
 {
   require(path.join(__dirname, '..', '..', 'motor-biomecanico.js'));
@@ -296,6 +296,38 @@ for (const [q, key] of [
   if (/no alcanza para todo/.test(plano(r30.texto))) ok++; else fallos.push('cobertura 30 min: no avisa que el tiempo no alcanza → ' + plano(r30.texto).slice(0, 200));
 }
 caso('series: menciona reparto por regiones', ['¿Cuántas series hago por músculo?'], r => check(/regiones/.test(plano(r.texto)), plano(r.texto).slice(0, 160)));
+
+
+/* ======================= 1RM (Epley 0,03) y próxima carga ======================= */
+caso('1RM: "100 kg x 8" → 124 y no guarda peso corporal', ['100 kg x 8'], (r, perfil) => check(r.intent === 'calcular_1rm' && /124 kg/.test(plano(r.texto)) && !perfil.pesoKg, `intent ${r.intent} peso ${perfil.pesoKg}`));
+caso('1RM: "62,5 x 10" → 81,3', ['62,5 x 10'], r => check(r.intent === 'calcular_1rm' && /81,3 kg/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+caso('1RM: "1rm con 80 kg a 5 reps" → 92', ['1rm con 80 kg a 5 reps'], r => check(r.intent === 'calcular_1rm' && /92 kg/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+caso('1RM: "hice 8 reps con 60 kg" → 74,4', ['hice 8 reps con 60 kg'], r => check(r.intent === 'calcular_1rm' && /74,4 kg/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+caso('1RM: "100 × 8" con signo por', ['press banca 100 × 8'], r => check(r.intent === 'calcular_1rm' && /124 kg/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+caso('1RM: más de 12 reps avisa precisión', ['40 kg x 20'], r => check(/pierde precisión/.test(plano(r.texto)), plano(r.texto).slice(0, 160)));
+caso('1RM: "3x10" sigue siendo series × reps', ['que es 3x10'], r => check(r.intent !== 'calcular_1rm', `intent ${r.intent}`));
+caso('1RM: "4 series de 12" no es 1RM', ['hago 4 series de 12'], r => check(r.intent !== 'calcular_1rm', `intent ${r.intent}`));
+caso('peso corporal en flujo de rutina no se confunde', ['quiero una rutina', '3 días', '30 años y 70 kg'], (r, perfil) => check(r.intent !== 'calcular_1rm', `intent ${r.intent}`));
+caso('próxima carga sin datos → pendiente', ['¿qué peso uso la próxima vez?'], r => check(r.intent === 'que_peso_proxima' && /pendiente/.test(plano(r.texto)), plano(r.texto).slice(0, 120)));
+caso('progresión: reps primero, no series por calendario', ['¿Cómo progreso si me estanco?'], r => check(/Primero reps/.test(plano(r.texto)) && /pendiente/.test(plano(r.texto)) && !/añade 1 serie si te recupe/.test(plano(r.texto)), plano(r.texto).slice(0, 200)));
+{
+  require(path.join(__dirname, '..', '..', 'motor-biomecanico.js'));
+  const ex = { name: 'Press banca', group: 'Pecho', equipment: 'Barra', reps: '6-8', targetRir: '1-2', sets: 3 };
+  const ses = (id, fecha, reps) => ({ id, week: 'Semana 1', day: 'Lunes', performedDate: fecha, blockId: 'b1', exercises: [{ name: 'Press banca', group: 'Pecho', sets: reps.map(r => ({ weight: '60', reps: String(r), rir: '2', done: true })) }] });
+  const base = (sesiones) => ({ routine: { 'Semana 2': { Lunes: { title: 'Torso', exercises: [ex] } } }, selectedWeek: 'Semana 2', planMeta: { blockId: 'b1', generated: true }, sessions: sesiones });
+  const q = (ps, t) => Bot.createBot({}).responder({ texto: t, primeState: ps });
+  const r1 = q(base([ses(1, '2026-11-02', [8, 8, 8])]), '¿qué peso uso la próxima vez en press banca?');
+  if (r1.intent === 'que_peso_proxima' && /62,5 kg/.test(plano(r1.texto))) ok++; else fallos.push('próxima carga tope de rango → 62,5: ' + plano(r1.texto).slice(0, 200));
+  const r2 = q(base([ses(1, '2026-11-02', [7, 6, 6])]), '¿cuánto peso le subo la próxima semana?');
+  if (r2.intent === 'que_peso_proxima' && /60 kg/.test(plano(r2.texto)) && /suma 1–2 reps/.test(plano(r2.texto))) ok++; else fallos.push('próxima carga dentro del rango → mantener y sumar reps: ' + plano(r2.texto).slice(0, 200));
+}
+for (const [q, key] of [
+  ['¿qué dice el estudio de subir mucho el volumen?', 'volumeJump2026'],
+  ['evidencia del glúteo mayor', 'gluteMeta2025'],
+  ['evidencia de las elevaciones laterales', 'deltoidRaise2020']
+]) {
+  caso(`evidencia 50: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
+}
 
 /* ======================= Robustez ======================= */
 for (const m of ['', '   ', 'asdfghjkl', '???', '1234567', 'a'.repeat(3000), '<script>alert(1)</script>', 'hola', 'gracias', 'chao']) {

@@ -43,8 +43,8 @@ function check(condition, label, detail = "") {
 
 console.log("=== [0] Evidencia, metadatos, retrocompatibilidad y limpieza ===");
 
-check(NEW_EVIDENCE_ENTRIES.length === 27, "Evidencia: 27 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
-check(Object.keys(NEW_EVIDENCE_KEYS).length === 27, "Evidencia: 27 claves en NEW_EVIDENCE_KEYS");
+check(NEW_EVIDENCE_ENTRIES.length === 32, "Evidencia: 32 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
+check(Object.keys(NEW_EVIDENCE_KEYS).length === 32, "Evidencia: 32 claves en NEW_EVIDENCE_KEYS");
 for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumenPorSesion", "coberturaArticular"]) {
   check(
     Boolean(NEW_EVIDENCE_IMPACT[param]?.fuentes?.length),
@@ -52,7 +52,7 @@ for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumen
   );
 }
 const merged = mergeEvidenceV2([{ id: "PMID 41843416" }], { acsm2026: "PMID 41843416" }, { orden: { fuentes: ["order2021"] } });
-check(merged.registry.length === 28, "mergeEvidenceV2 conserva base y agrega 27 nuevas fuentes");
+check(merged.registry.length === 33, "mergeEvidenceV2 conserva base y agrega 32 nuevas fuentes");
 
 // Verificar que TODOS los ejercicios en EXERCISE_LIBRARY_V2 tienen metadatos completos y sin duplicado "Búlgaras"
 let totalLibExercises = 0;
@@ -378,9 +378,9 @@ console.log("=== [R] Mapa anatómico y cobertura regional ===");
   const groupsAll = ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos", "Abdomen"];
   // R1: ningún músculo fuera del mapa; cada región con nivel de certeza y evidencia existente
   for (const g of groupsAll) check(regionsOfGroupV2(g).length > 0, `R1 ${g} tiene regiones en el mapa`);
-  // Las 45 fuentes publicadas en la app (data/evidencia-resumenes.json)
+  // Las 50 fuentes publicadas en la app (data/evidencia-resumenes.json)
   const fichas = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "evidencia-resumenes.json"), "utf8"));
-  check(fichas.fuentes.length === 45, "R0 45 fuentes en las fichas", `n=${fichas.fuentes.length}`);
+  check(fichas.fuentes.length === 50, "R0 50 fuentes en las fichas", `n=${fichas.fuentes.length}`);
   fichas.fuentes.forEach(f => check(["estudio", "ilustrativo"].includes(f.grafico?.datos), `R0 gráfico de ${f.key} marcado como estudio o ilustrativo`));
   const evidenceKeys = new Set([...Object.keys(NEW_EVIDENCE_KEYS), ...fichas.fuentes.map(f => f.key)]);
   const registryKeys = evidenceKeys;
@@ -498,6 +498,43 @@ for (const place of ["Gimnasio", "Casa"]) {
   }));
 }
 
+
+/* ============================================================================
+ * P. PROGRESIÓN POR RENDIMIENTO: 1RM (Epley 0,03), DOBLE PROGRESIÓN Y ESTANCAMIENTO
+ * ============================================================================ */
+console.log("=== [P] 1RM, doble progresión y estancamiento ===");
+{
+  const { epley1RMV2, suggestNextDoseV2, groupProgressStatusV2, percentTableV2, loadStepForExerciseV2 } = motor;
+  check(epley1RMV2(100, 8) === 124, "P1 Epley 100 kg × 8 = 124 (peso + peso × reps × 0,03)", epley1RMV2(100, 8));
+  check(Math.abs(epley1RMV2("62,5", 10) - 81.25) < 1e-9, "P1 acepta coma decimal");
+  check(epley1RMV2(0, 5) === null && epley1RMV2(50, 0) === null && epley1RMV2(50, 31) === null, "P1 valores inválidos → null");
+  check(percentTableV2(124).length === 6 && percentTableV2(124)[0].pct === 95, "P1 tabla de porcentajes 95–70");
+  check(loadStepForExerciseV2({ name: "Press banca", equipment: "Barra" }) === 2.5, "P2 barra: 2,5 kg");
+  check(loadStepForExerciseV2({ name: "Curl", equipment: "Mancuernas" }) === 2, "P2 mancuernas: 2 kg");
+  check(loadStepForExerciseV2({ name: "Flexiones", equipment: "Peso corporal" }) === 0, "P2 peso corporal: solo reps");
+  const ex = { name: "Press banca", equipment: "Barra", reps: "6-8", targetRir: "1-2", sets: 3 };
+  const h = (w, reps, rir = 2) => ({ date: "d", sets: reps.map(r => ({ weight: w, reps: r, rir, done: true })) });
+  let d = suggestNextDoseV2([h(60, [8, 8, 8])], ex);
+  check(d.status === "subir_carga" && d.weight === 62.5 && d.reps === 6, "P3 tope del rango con RIR → +carga y vuelve al inicio", JSON.stringify(d));
+  d = suggestNextDoseV2([h(60, [7, 6, 6])], ex);
+  check(d.status === "sumar_reps" && d.weight === 60, "P3 dentro del rango → misma carga, más reps", d.status);
+  d = suggestNextDoseV2([h(60, [8, 8, 8], 0)], ex);
+  check(d.status === "mantener", "P3 RIR bajo el objetivo → mantener", d.status);
+  d = suggestNextDoseV2([h(60, [4, 4, 5], 1)], ex);
+  check(d.status === "bajar" && d.weight < 60, "P3 bajo el rango → bajar ~5%", d.status);
+  d = suggestNextDoseV2([], ex);
+  check(d.status === "pendiente", "P3 sin registros → pendiente");
+  d = suggestNextDoseV2([h(60, [8, 8, 8])], ex, { deload: true });
+  check(d.status === "descarga" && d.weight < 60, "P3 semana de descarga → ~-10%");
+  d = suggestNextDoseV2([h(0, [15, 15, 15])], { name: "Flexiones", equipment: "Peso corporal", reps: "10-15", targetRir: "2" });
+  check(d.status === "subir_dificultad", "P3 peso corporal en el tope → más dificultad", d.status);
+  check(groupProgressStatusV2([[h(60, [8, 7, 6])]], "1-2").status === "pendiente", "P4 una sola exposición → pendiente");
+  check(groupProgressStatusV2([[h(60, [7, 7, 6]), h(60, [7, 7, 6])]], "1-2").status === "estancado", "P4 sin mejora con RIR en objetivo → estancado");
+  check(groupProgressStatusV2([[h(60, [8, 7, 6]), h(60, [7, 7, 6])]], "1-2").status === "progresa", "P4 más reps → progresa");
+  check(groupProgressStatusV2([[h(62.5, [6, 6, 6]), h(60, [8, 8, 8])]], "1-2").status === "progresa", "P4 más carga → progresa");
+  check(groupProgressStatusV2([[h(60, [7, 7, 6], 4), h(60, [7, 7, 6], 4)]], "1-2").status === "revisar_esfuerzo", "P4 sin mejora con RIR fuera de objetivo → revisar esfuerzo");
+  check(groupProgressStatusV2([[{ sets: [{ weight: 60, reps: 8, done: true }] }, { sets: [{ weight: 60, reps: 8, done: true }] }]], "1-2").status === "pendiente", "P4 sin RIR → pendiente");
+}
 console.log(`\nEscenarios completos barridos: ${scenariosTested}`);
 console.log(`Aserciones aprobadas: ${checksPassed}`);
 console.log(`Aserciones fallidas: ${failures.length}`);

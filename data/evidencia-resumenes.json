@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "proposito": "Resúmenes amigables de las 45 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
+    "proposito": "Resúmenes amigables de las 50 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
     "autor": "Prime OS",
-    "version": "2026-12-15c",
+    "version": "2026-12-15d",
     "comoSeUsa": "Cada entrada se une al EVIDENCE_REGISTRY existente por su campo 'key', que coincide con las claves de EVIDENCE_KEYS en app.js. NO se modifica el registro original: se añade este archivo como capa de contenido.",
-    "aviso": "Las 45 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
+    "aviso": "Las 50 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
     "licencia": "Texto original redactado para Prime OS. No reproduce los artículos."
   },
   "fuentes": [
@@ -1039,10 +1039,10 @@
       "etiqueta": "Hombro: cada porción pide su ejercicio",
       "tema": "seleccion",
       "icono": "red",
-      "queDice": "Dos estudios de activación muscular (EMG) en personas entrenadas. El press de hombro activa más el deltoide anterior y las elevaciones laterales el medio; el press banca y las aperturas activan poco el deltoide medio y posterior.",
+      "queDice": "Estudio de activación muscular (EMG) en personas entrenadas (Campos 2020). El press de hombro activa más el deltoide anterior y las elevaciones laterales el medio; el press banca y las aperturas activan poco el deltoide medio y posterior.",
       "queSignifica": "Si solo haces presses, el hombro lateral y posterior quedan poco trabajados. Necesitan elevaciones laterales y trabajo de posterior.",
       "comoLoUsaPrimeOS": "El motor asegura en la semana elevaciones laterales y un ejercicio de deltoide posterior, sin acumular demasiado press para el deltoide anterior.",
-      "queNoDice": "La activación eléctrica no mide crecimiento muscular directamente; es una guía para elegir ejercicios.",
+      "queNoDice": "La activación eléctrica no mide crecimiento muscular directamente; es una guía para elegir ejercicios. La variante de elevación lateral más directa se detalla en la ficha de Coratella 2020.",
       "certeza": "moderada",
       "verificado": true,
       "grafico": {
@@ -1187,7 +1187,7 @@
         "tipo": "balanza",
         "izquierda": "Ejercicios rotados",
         "derecha": "Ejercicios fijos",
-        "inclinacion": 0.0,
+        "inclinacion": 0,
         "nota": "Hipertrofia y fuerza similares en ambos grupos.",
         "datos": "ilustrativo"
       }
@@ -1407,7 +1407,7 @@
         "tipo": "balanza",
         "izquierda": "Solo multiarticulares",
         "derecha": "Multi + aislamiento",
-        "inclinacion": 0.0,
+        "inclinacion": 0,
         "nota": "Brazos: resultados similares a largo plazo.",
         "datos": "ilustrativo"
       }
@@ -1559,6 +1559,151 @@
         ],
         "nota": "Aumento de volumen muscular (%) según el estudio."
       }
+    },
+    {
+      "key": "individualVolume2022",
+      "pmid": "32108724",
+      "etiqueta": "Tu volumen habitual manda",
+      "tema": "volumen",
+      "icono": "dial",
+      "queDice": "Ensayo en personas entrenadas (8 semanas, una pierna contra la otra). Entrenar con 1,2 veces las series semanales que cada persona ya hacía hizo crecer más el cuádriceps (vasto lateral) que una cifra estándar de 22 series para todos.",
+      "queSignifica": "No existe una cifra mágica de series que sirva a todos. Partir de lo que ya haces y subir poco a poco rinde más que copiar un número de un estudio.",
+      "comoLoUsaPrimeOS": "Prime OS usa bandas por músculo como punto de partida y ajusta según tu registro real: si progresas, mantiene el volumen; solo suma series a un músculo estancado.",
+      "queNoDice": "Midió solo el vasto lateral en 16 personas entrenadas; no fija el multiplicador ideal para cada músculo ni para principiantes.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Volumen individualizado (1,2× habitual)",
+            100
+          ],
+          [
+            "Volumen estándar (22 series)",
+            80
+          ]
+        ],
+        "nota": "El individualizado ganó ~1,08 cm² más de sección del vasto lateral. Barras relativas.",
+        "datos": "ilustrativo"
+      },
+      "orden": 46
+    },
+    {
+      "key": "volumeJump2026",
+      "pmid": "42461790",
+      "etiqueta": "Subir mucho el volumen no suma más",
+      "tema": "progresion",
+      "icono": "escalera",
+      "queDice": "Ensayo aleatorizado en 25 personas entrenadas (8 semanas, una pierna contra la otra). Aumentar de golpe el volumen semanal un 120% no dio más crecimiento del cuádriceps que subirlo un 20%, ni empeoró las señales moleculares.",
+      "queSignifica": "Duplicar series no acelera el crecimiento. Un aumento pequeño rinde lo mismo con menos fatiga y menos tiempo.",
+      "comoLoUsaPrimeOS": "Por eso Prime OS progresa primero con repeticiones y carga, y cuando suma series lo hace de a 1–2 en el músculo estancado, nunca saltos grandes.",
+      "queNoDice": "No dice que más volumen sea dañino a corto plazo ni estudió músculos del tren superior o periodos más largos.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "+120% de series",
+        "derecha": "+20% de series",
+        "inclinacion": 0,
+        "nota": "Crecimiento del cuádriceps similar en ambas piernas.",
+        "datos": "ilustrativo"
+      },
+      "orden": 47
+    },
+    {
+      "key": "deltoidRaise2020",
+      "pmid": "32824894",
+      "etiqueta": "Elevación lateral: cómo rotar el brazo",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "Estudio de activación eléctrica (EMG) en 10 culturistas. La elevación lateral con el brazo en rotación neutra activó más el deltoide medio; la elevación frontal activó sobre todo el anterior y el pectoral; con rotación interna subió el posterior y el trapecio superior.",
+      "queSignifica": "Para el hombro lateral, la elevación lateral clásica con brazo neutro es la opción más directa. El deltoide anterior ya recibe trabajo de los presses.",
+      "comoLoUsaPrimeOS": "El motor prioriza elevaciones laterales y trabajo de posterior para las porciones que los presses no cubren. Es una regla de EMG/biomecánica, no de crecimiento medido.",
+      "queNoDice": "La activación eléctrica no mide hipertrofia; es una guía para elegir ejercicios, con muestra pequeña.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Lateral neutra",
+            100
+          ],
+          [
+            "Lateral rot. externa",
+            85
+          ],
+          [
+            "Lateral codo flexionado",
+            55
+          ],
+          [
+            "Elevación frontal",
+            30
+          ]
+        ],
+        "nota": "Activación relativa del deltoide medio (orden según el estudio; valores aproximados).",
+        "datos": "ilustrativo"
+      },
+      "orden": 48
+    },
+    {
+      "key": "gluteMeta2025",
+      "pmid": "40276368",
+      "etiqueta": "Glúteo mayor: varios ejercicios sirven",
+      "tema": "seleccion",
+      "icono": "balanza",
+      "queDice": "Revisión sistemática con metaanálisis (12 estudios). El entrenamiento con extensión de cadera hizo crecer el glúteo mayor con efecto moderado (SMD 0,71), tanto con un solo ejercicio (0,74) como combinando varios (0,68). Sentadilla profunda, hip thrust, prensa y patada de cadera funcionaron.",
+      "queSignifica": "No hay un único ejercicio obligatorio para el glúteo. Varias extensiones de cadera bien hechas sirven; el hip thrust ayuda si quieres enfocarlo sin cargar tanto el muslo.",
+      "comoLoUsaPrimeOS": "El motor combina sentadilla/prensa con hip thrust o patada según material y días, y suma abducción para el glúteo medio.",
+      "queNoDice": "No compara volúmenes semanales ni fija series por músculo; los estudios incluidos son pocos y en su mayoría con personas no entrenadas.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Global (11 estudios)",
+            0.71
+          ],
+          [
+            "Un solo ejercicio",
+            0.74
+          ],
+          [
+            "Ejercicios combinados",
+            0.68
+          ]
+        ],
+        "nota": "Tamaño del efecto (SMD) sobre la hipertrofia del glúteo mayor.",
+        "datos": "estudio"
+      },
+      "orden": 49
+    },
+    {
+      "key": "fatigueFramework2026",
+      "pmid": "43081354",
+      "etiqueta": "Marco de fatiga para entrenados",
+      "tema": "marco",
+      "icono": "brujula",
+      "queDice": "Revisión narrativa 2020–2026 en personas entrenadas. Propone 12–20 series semanales por grupo como punto de partida defendible, quedar a 1–3 repeticiones del fallo (RIR 1–3), priorizar tensión en posiciones de estiramiento y ajustar el volumen según la fatiga.",
+      "queSignifica": "El fallo no es necesario si el volumen es suficiente. Lo importante es progresar con buena técnica y controlar la fatiga.",
+      "comoLoUsaPrimeOS": "Coincide con las reglas de RIR, la preferencia por ejercicios en estiramiento y la progresión condicional del motor; se suma al resto de la evidencia, no la reemplaza.",
+      "queNoDice": "Es una revisión narrativa: su algoritmo no ha sido validado en ensayos y sus rangos son orientativos.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "banda",
+        "x": "Series semanales por grupo",
+        "banda": [
+          12,
+          20
+        ],
+        "nota": "Rango inicial propuesto de series semanales por grupo (orientativo).",
+        "datos": "ilustrativo"
+      },
+      "orden": 50
     }
   ]
 }

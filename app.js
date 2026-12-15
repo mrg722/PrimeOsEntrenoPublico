@@ -34,7 +34,12 @@ const EVIDENCE_REGISTRY=[
 {source:"PubMed / Front Physiol",type:"Randomized controlled trial (MRI)",year:2023,title:"Triceps surae muscle hypertrophy is greater after standing versus seated calf-raise training",id:"PMID 38156065 · DOI 10.3389/fphys.2023.1272106",url:"https://pubmed.ncbi.nlm.nih.gov/38156065/",use:"Gemelos con rodilla extendida superó ampliamente a sentado en gastrocnemio lateral (+12.4% vs +1.7%) y medial (+9.2% vs +0.6%) con sóleo similar; se prioriza rodilla extendida como base semanal."},
 {source:"PubMed / Int J Exerc Sci",type:"Randomized controlled trial",year:2020,title:"Effects of Horizontal and Incline Bench Press on Neuromuscular Adaptations in Untrained Young Men",id:"PMID 32922646 · PMCID PMC7449336 · DOI 10.70252/FDNB1158",url:"https://pubmed.ncbi.nlm.nih.gov/32922646/",use:"En hombres no entrenados, la fuerza mejoró igual con press plano, inclinado o ambos; el inclinado aumentó más el grosor en la zona superior del pectoral (2.º espacio intercostal). Sustenta mantener empuje inclinado junto al plano."},
 {source:"PubMed / Front Physiol",type:"Randomized controlled trial (MRI)",year:2023,title:"Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift",id:"PMID 37877099 · PMCID PMC10593473 · DOI 10.3389/fphys.2023.1279170",url:"https://pubmed.ncbi.nlm.nih.gov/37877099/",use:"Hip thrust y sentadilla lograron hipertrofia de glúteo similar; la sentadilla hipertrofió más cuádriceps y aductores, y el glúteo medio/menor creció poco con ambos. Apoya sumar trabajo específico de abductores."},
-{source:"PubMed / J Hum Kinet & IJERPH",type:"Estudios EMG de porciones del deltoides",year:2020,title:"Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals / An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",id:"PMID 33312291 · DOI 10.2478/hukin-2020-0033 · PMID 32824894 · DOI 10.3390/ijerph17176015",url:"https://pubmed.ncbi.nlm.nih.gov/33312291/",use:"Estudios de activación (EMG): el press de hombro activa más el deltoide anterior y las elevaciones laterales el medio, mientras press banca y aperturas activan poco el medio y el posterior. Guía cubrir el deltoide lateral y posterior con trabajo directo."},
+{source:"PubMed / J Hum Kinet",type:"Estudio EMG de porciones del deltoides",year:2020,title:"Different Shoulder Exercises Affect the Activation of Deltoid Portions in Resistance-Trained Individuals",id:"PMID 33312291 · DOI 10.2478/hukin-2020-0033",url:"https://pubmed.ncbi.nlm.nih.gov/33312291/",use:"Estudio de activación (EMG): el press de hombro activa más el deltoide anterior y las elevaciones laterales el medio, mientras press banca y aperturas activan poco el medio y el posterior. Guía cubrir el deltoide lateral y posterior con trabajo directo."},
+{source:"PubMed / J Strength Cond Res",type:"Ensayo aleatorizado intra-sujeto",year:2022,title:"Muscle Hypertrophy Response Is Affected by Previous Resistance Training Volume in Trained Individuals",id:"PMID 32108724 · DOI 10.1519/JSC.0000000000003558",url:"https://pubmed.ncbi.nlm.nih.gov/32108724/",use:"Individualizar el volumen (1,2× las series habituales) dio más hipertrofia del vasto lateral que 22 series estándar: el motor parte de bandas y ajusta según el registro real."},
+{source:"PubMed / J Appl Physiol",type:"Ensayo aleatorizado intra-sujeto",year:2026,title:"Large increases in resistance training volume do not impair muscle hypertrophy or anabolic-catabolic molecular signaling in trained individuals",id:"PMID 42461790 · DOI 10.1152/japplphysiol.00284.2026",url:"https://pubmed.ncbi.nlm.nih.gov/42461790/",use:"Subir el volumen +120% no dio más hipertrofia que +20%: el motor progresa con reps y carga y solo suma 1–2 series al músculo estancado."},
+{source:"PubMed / IJERPH",type:"Estudio EMG transversal",year:2020,title:"An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",id:"PMID 32824894 · DOI 10.3390/ijerph17176015",url:"https://pubmed.ncbi.nlm.nih.gov/32824894/",use:"Activación (EMG, no hipertrofia medida): la elevación lateral con rotación neutra es el estímulo más directo del deltoide medio; la frontal activa sobre todo anterior y pectoral."},
+{source:"PubMed / Front Physiol",type:"Systematic review + meta-analysis",year:2025,title:"The impact of resistance training on gluteus maximus hypertrophy: a systematic review and meta-analysis",id:"PMID 40276368 · DOI 10.3389/fphys.2025.1542334",url:"https://pubmed.ncbi.nlm.nih.gov/40276368/",use:"Ejercicios de extensión de cadera, solos o combinados, hipertrofian el glúteo mayor (SMD 0,71): el motor combina sentadilla/prensa con hip thrust o patada según material."},
+{source:"PubMed / J Funct Morphol Kinesiol",type:"Narrative review",year:2026,title:"Resistance Training for Hypertrophy in Trained Populations: A Narrative Review and Fatigue-Management Framework (2020-2026)",id:"PMID 43081354 · DOI 10.3390/jfmk11040454",url:"https://pubmed.ncbi.nlm.nih.gov/43081354/",use:"Marco orientativo: 12–20 series semanales por grupo como punto de partida, RIR 1–3 sin fallo obligatorio, tensión en estiramiento y ajuste del volumen según fatiga."},
 {source:"PubMed / J Sports Sci",type:"Systematic review + meta-analysis",year:2017,title:"Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",id:"PMID 27433992 · DOI 10.1080/02640414.2016.1210197",url:"https://pubmed.ncbi.nlm.nih.gov/27433992/",use:"Cada serie semanal adicional se asoció a más crecimiento muscular (relación dosis-respuesta graduada): por eso el motor completa el volumen semanal objetivo en vez de recortarlo."},
 {source:"PubMed / J Sports Sci",type:"Systematic review + meta-analysis",year:2019,title:"How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency",id:"PMID 30558493 · DOI 10.1080/02640414.2018.1555906",url:"https://pubmed.ncbi.nlm.nih.gov/30558493/",use:"Con el mismo volumen semanal, la frecuencia no cambió de forma relevante la hipertrofia: el motor puede repartir las series de un músculo en varios días y variantes sin perder estímulo."},
 {source:"PubMed / J Strength Cond Res",type:"Randomized controlled trial (MRI)",year:2014,title:"Changes in exercises are more effective than in loading schemes to improve muscle strength",id:"PMID 24832974 · DOI 10.1519/JSC.0000000000000539",url:"https://pubmed.ncbi.nlm.nih.gov/24832974/",use:"Variar los ejercicios del cuádriceps logró hipertrofia en todas sus cabezas, mientras un único ejercicio no hizo crecer el vasto medial ni el recto femoral; el crecimiento total fue similar."},
@@ -69,7 +74,7 @@ const EVIDENCE_KEYS={
  acsm2026:"PMID 41843416",dose2026:"PMID 41343037",bjsm2023:"PMID 37414459",rir2024:"PMID 38970765",
  failure2023:"PMID 36334240",failure2022:"PMID 33497853",rest2024:"PMID 39205815",periodization2022:"PMID 35044672",
  fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246",
- perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291 · PMID 32824894",
+ perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291",individualVolume2022:"PMID 32108724",volumeJump2026:"PMID 42461790",deltoidRaise2020:"PMID 32824894",gluteMeta2025:"PMID 40276368",fatigueFramework2026:"PMID 43081354",
  weeklyDose2017:"PMID 27433992",frequency2019:"PMID 30558493",exerciseVariation2014:"PMID 24832974",variedExercises2025:"PMID 39388663",
  setsStrength2009:"PMID 19661829",setsHypertrophy2010:"PMID 20300012",weeklySets2017:"PMID 28755103",timeEfficient2021:"PMID 34125411",deload2024:"PMID 38274324",maintenance2011:"PMID 21131862",singleMultiJoint2017:"PMID 27677913",
  pecDeck2025:"PMID 40266636",quadSquatLE2026:"PMID 41379528",gluteRegional2026:"PMID 42842490",elbowFlexors2026:"PMID 42829982"
@@ -77,21 +82,21 @@ const EVIDENCE_KEYS={
 const EVIDENCE_IMPACT={
  marcoGeneral:{fuentes:["acsm2026","bjsm2023"],porQue:"Marco general de prescripción de fuerza en adultos sanos y validez de múltiples configuraciones."},
  repRange:{fuentes:["load2021","acsm2026"],porQue:"Cargas altas favorecen fuerza máxima; hipertrofia responde a un espectro amplio de repeticiones."},
- targetRir:{fuentes:["rir2024","failure2023","failure2022"],porQue:"Proximidad al fallo controlada mediante RIR sin exigir fallo muscular obligatorio."},
+ targetRir:{fuentes:["rir2024","failure2023","failure2022", "fatigueFramework2026"],porQue:"Proximidad al fallo controlada mediante RIR sin exigir fallo muscular obligatorio."},
  rest:{fuentes:["rest2024"],porQue:"Descanso entre series como objetivo adaptable al contexto y al nivel de carga."},
- volumeDose:{fuentes:["dose2026","volumeModel2024","individualDose2026","weeklyDose2017","weeklySets2017","volumeReview2022"],porQue:"Dosis semanal modelada con rendimientos decrecientes y ajuste no lineal según nivel."},
+ volumeDose:{fuentes:["dose2026","volumeModel2024","individualDose2026","weeklyDose2017","weeklySets2017","volumeReview2022", "individualVolume2022", "fatigueFramework2026"],porQue:"Dosis semanal modelada con rendimientos decrecientes y ajuste no lineal según nivel."},
  distribucion:{fuentes:["fullbody2024","frequency2019","bjsm2023"],porQue:"Full Body o Split según días y preferencias manteniendo una dosis semanal equivalente."},
  orden:{fuentes:["order2021"],porQue:"Ejercicios prioritarios al inicio de la sesión cuando el objetivo es fuerza."},
  faseSemanal:{fuentes:["periodization2022"],porQue:"Estructura progresiva de 6 semanas para modular carga, RIR y fatiga."},
- progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022"],porQue:"Progresión condicional de +1 serie en semanas 3 y 5 solo si el rendimiento y RIR previo lo permiten."},
+ progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022", "volumeJump2026", "individualVolume2022"],porQue:"Progresión primero con repeticiones y carga (doble progresión). Las semanas 3 y 5 son puntos de revisión: solo se suma +1 serie al grupo que se estancó con el RIR objetivo; si faltan registros queda pendiente."},
  descargaFatiga:{fuentes:["autoregulation2022","periodization2022","failure2022","deload2024","maintenance2011"],porQue:"Reducción de dosis (×0.65) y RIR conservador en Semana 6 para disipar fatiga sin fallo."},
  cardioConcurrente:{fuentes:["concurrent2026"],porQue:"Cardio de bajo impacto con modalidad, volumen semanal y separación respecto a fuerza."},
  cribado:{fuentes:["screening2015"],porQue:"Cribado orientativo de salud y síntomas previos; no constituye autorización médica."},
- variedadRegional:{fuentes:["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020"],porQue:"Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."},
+ variedadRegional:{fuentes:["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020", "deltoidRaise2020"],porQue:"Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."},
  longitudMuscularBiarticular:{fuentes:["rectusFemoris2021", "hamstringsLength2021", "tricepsOverhead2023", "calvesLength2023"],porQue:"Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."},
  volumenPorSesion:{fuentes:["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026"],porQue:"Conclusión de la evidencia: no hay un número fijo de series por ejercicio ni de ejercicios por músculo. Manda el volumen semanal de cada músculo (weeklyDose2017, weeklySets2017, dose2026), que sale del objetivo, el nivel y la semana del bloque; repartirlo en más o menos días rinde parecido (frequency2019). Por ejercicio, 2-3 series dan la mayor parte del beneficio y 4-6 no difieren de 2-3 (setsStrength2009, setsHypertrophy2010), y en una misma sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo). Por eso el motor sube primero cada ejercicio a 3 series, luego suma una variante que aporte un patrón o porción nueva (exerciseVariation2014, variedExercises2025) y solo si aún falta volumen llega a 4 series en multiarticulares (3 en aislamiento y en principiantes). Con poco tiempo prioriza multiarticulares con más series (timeEfficient2021, singleMultiJoint2017) y en la descarga reduce volumen sin dejar de entrenar (deload2024, maintenance2011)."},
- coberturaRegional:{fuentes:["inclineBench2020","pecDeck2025","quadSquatLE2026","rectusFemoris2021","gluteRegional2026","gluteHipThrust2023","hamstringsLength2021","elbowFlexors2026","tricepsOverhead2023","calvesLength2023","deltoidEmg2020","squatDepth2019","variation2022","singleMultiJoint2017","acsm2026"],porQue:"Cada región muscular con evidencia se cubre sin redundancia: pectoral clavicular y esternocostal (inclineBench2020, pecDeck2025), vastos y recto femoral (quadSquatLE2026, rectusFemoris2021), glúteo mayor y medio (gluteRegional2026, gluteHipThrust2023), isquios por flexión de rodilla (hamstringsLength2021), bíceps, braquial y braquiorradial (elbowFlexors2026), cabeza larga del tríceps (tricepsOverhead2023) y gastrocnemio (calvesLength2023). Las regiones con solo biomecánica o EMG se cubren con menor exigencia, y no se inventan dosis por porción."},
- coberturaArticular:{fuentes:["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],porQue:"Asegura equilibrio articular y cobertura de abductores (glúteo medio), aductores y las tres cabezas del deltoides, corrigiendo sinergistas reales."}
+ coberturaRegional:{fuentes:["inclineBench2020","pecDeck2025","quadSquatLE2026","rectusFemoris2021","gluteRegional2026","gluteHipThrust2023","hamstringsLength2021","elbowFlexors2026","tricepsOverhead2023","calvesLength2023","deltoidEmg2020","squatDepth2019","variation2022","singleMultiJoint2017","acsm2026", "gluteMeta2025", "deltoidRaise2020"],porQue:"Cada región muscular con evidencia se cubre sin redundancia: pectoral clavicular y esternocostal (inclineBench2020, pecDeck2025), vastos y recto femoral (quadSquatLE2026, rectusFemoris2021), glúteo mayor y medio (gluteRegional2026, gluteHipThrust2023), isquios por flexión de rodilla (hamstringsLength2021), bíceps, braquial y braquiorradial (elbowFlexors2026), cabeza larga del tríceps (tricepsOverhead2023) y gastrocnemio (calvesLength2023). Las regiones con solo biomecánica o EMG se cubren con menor exigencia, y no se inventan dosis por porción."},
+ coberturaArticular:{fuentes:["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020", "deltoidRaise2020", "gluteMeta2025"],porQue:"Asegura equilibrio articular y cobertura de abductores (glúteo medio), aductores y las tres cabezas del deltoides, corrigiendo sinergistas reales."}
 };
 function evidenceRefsFromImpact(paramKeys){
  const keys=Array.isArray(paramKeys)?paramKeys:[paramKeys];
@@ -174,7 +179,7 @@ function buildExerciseEvidenceTrace(e,goal,phase,extra={}){
     trace.push({param:"orden",value:"Compuestos prioritarios primero",fuentes:EVIDENCE_IMPACT.orden.fuentes,porQue:EVIDENCE_IMPACT.orden.porQue});
   }
   if(phase.volumeProgression){
-    trace.push({param:"progresionSeries",value:e.volumeProgression?"+1 serie aplicada por rendimiento":"Condicional al rendimiento y RIR previo",fuentes:EVIDENCE_IMPACT.progresionSeries.fuentes,porQue:EVIDENCE_IMPACT.progresionSeries.porQue});
+    trace.push({param:"progresionSeries",value:e.volumeProgression?"+1 serie por estancamiento del grupo":"Doble progresión: reps y carga primero; series solo si hay estancamiento",fuentes:EVIDENCE_IMPACT.progresionSeries.fuentes,porQue:EVIDENCE_IMPACT.progresionSeries.porQue});
   }
   if(goal==="Volver a entrenar"||e.restrictionNote||["Amarillo","Rojo"].includes(extra.risk)){
     trace.push({param:"cribado",value:e.restrictionNote||"Orientación de retorno seguro",fuentes:EVIDENCE_IMPACT.cribado.fuentes,porQue:EVIDENCE_IMPACT.cribado.porQue});
@@ -958,7 +963,7 @@ function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule,opts
     progressionApplied:opts.progressionApplied||{},
     evidenceModel:{
       directSetFactor:1,indirectSetFactor:INDIRECT_SET_FACTOR,
-      autoregulation:"RIR + rendimiento registrado",volumeProgression:"Sólo en semanas 3 y 5 y sólo si existe rendimiento registrado; una serie por grupo como máximo por transición.",
+      autoregulation:"RIR + rendimiento registrado",volumeProgression:"Primero reps y carga (doble progresión). En las semanas 3 y 5 se revisa cada grupo: +1 serie solo si no mejoró en 2 sesiones con el RIR objetivo; si faltan registros queda pendiente.",
       periodization:"6 semanas: Base → Progresión → Progresión de dosis → Intensificación → Consolidación → Reducción de fatiga",
       structure:"Combinaciones acotadas por días; no se mezclan macroestructuras arbitrariamente.",variantCadence:"La variante de ejercicios se mantiene 2 semanas para permitir comparación de rendimiento; las variables de dosis/esfuerzo cambian cada semana.",
       note:"La literatura respalda variables y principios; la secuencia exacta de seis semanas es una implementación transparente y no una prescripción universal de un solo estudio."
@@ -1086,43 +1091,76 @@ function attachMigrationBanner(box){
 // ---------------------------------------------------------------------------
 // Progresión condicional de volumen en vivo (semanas 3 y 5)
 // Las 6 semanas se generan juntas, así que al generarlas aún no hay registros de la semana previa.
-// La serie extra se decide cuando el usuario llega a la semana 3 o 5 y ya registró la semana 2 o 4
-// de ESTE bloque (Schoenfeld 2017 dosis; volumeProgression2025: añadir sólo con buen rendimiento).
+// En la semana 3 o 5 se revisa cada grupo con los registros de ESTE bloque: si progresa se mantiene
+// el volumen; solo un grupo estancado con RIR en objetivo recibe +1 serie (volumeJump2026,
+// individualVolume2022, setProgression2025). Sin datos suficientes queda "pendiente".
 // ---------------------------------------------------------------------------
+function weekNum(w){return Number(String(w||"").match(/\d+/)?.[0]||0);}
+function sessionSortKey(s){return String(s.performedDate||s.date||"")+"|"+String(Number(s.id)||0).padStart(15,"0");}
+// Exposiciones de un ejercicio en el bloque actual (la más reciente primero).
+function exerciseExposures(name,opts={}){
+  const target=String(name||"").trim().toLowerCase();if(!target)return[];
+  const beforeWeek=opts.beforeWeek?weekNum(opts.beforeWeek):0;
+  return sessionsOfCurrentBlock().filter(s=>!beforeWeek||weekNum(s.week)<beforeWeek).slice().sort((a,b)=>sessionSortKey(b).localeCompare(sessionSortKey(a)))
+    .flatMap(s=>(s.exercises||[]).filter(e=>String(e.name||"").trim().toLowerCase()===target).map(e=>({date:s.performedDate||s.date||"",week:s.week,sessionId:s.id,sets:e.sets||[],group:e.group})))
+    .filter(x=>x.sets.some(st=>st&&st.done!==false&&Number(String(st.reps??"").replace(",","."))>0));
+}
+function nextDoseFor(ex,weekName){
+  if(!BIOMECH?.suggestNextDoseV2)return null;
+  const wk=weekName||state.selectedWeek,meta=state.planMeta||{};
+  const phase=periodizationForWeek(meta.goal||"Salud general",Math.max(0,weekNum(wk)-1));
+  return BIOMECH.suggestNextDoseV2(exerciseExposures(ex.name),{...ex,targetRir:ex.targetRir||phase.rir},{deload:phase.volumeFactor<0.8});
+}
 function applyLiveVolumeProgression(weekName){
   const meta=state.planMeta||{};
   if(!meta.generated)return false;
-  const weekIndex=Math.max(0,Number(String(weekName||"").match(/\d+/)?.[0]||1)-1);
+  const weekIndex=Math.max(0,weekNum(weekName)-1);
   const goal=meta.goal||"Salud general",phase=periodizationForWeek(goal,weekIndex);
   if(!phase.volumeProgression||weekIndex<1)return false;
   meta.progressionApplied=meta.progressionApplied||{};
-  if(meta.progressionApplied[weekName])return false;
+  const rec=meta.progressionApplied[weekName];
+  if(rec&&rec.status!=="pendiente")return false;               // evaluada (los registros antiguos sin estado cuentan como cerrados)
   const block=sessionsOfCurrentBlock();
-  const prevName="Semana "+weekIndex;
-  if(!block.some(s=>s.week===prevName))return false;           // aún no hay datos de la semana previa
+  if(!block.some(s=>weekNum(s.week)<=weekIndex&&weekNum(s.week)>=1))return false; // aún no hay datos del bloque
   if(block.some(s=>s.week===weekName))return false;            // la semana ya empezó: no se cambia lo planificado
   const week=state.routine?.[weekName];if(!week)return false;
   const days=Object.entries(week).filter(([k,d])=>WEEKDAYS_ES.includes(k)&&!d?.isRestDay&&(d?.exercises||[]).length);
   const plan=days.map(([,d])=>d);
-  const added={},direct={};
-  plan.forEach(day=>(day.exercises||[]).forEach(e=>{direct[e.group]=(direct[e.group]||0)+(Number(e.sets)||0);if(e.volumeProgression)added[e.group]=true;}));
-  const changes=[];
-  const isDeload=phase.volumeFactor<0.8;
+  const direct={},byGroup={};
+  plan.forEach(day=>(day.exercises||[]).forEach(e=>{direct[e.group]=(direct[e.group]||0)+(Number(e.sets)||0);(byGroup[e.group]=byGroup[e.group]||[]).push({e,day});}));
+  const statusByGroup={},changes=[],pending=[],isDeload=phase.volumeFactor<0.8;
+  Object.entries(byGroup).forEach(([group,items])=>{
+    // Ejercicios del grupo ya registrados en el bloque (los nombres pueden rotar entre semanas).
+    const logged=sessionsOfCurrentBlock().filter(x=>weekNum(x.week)<=weekIndex).flatMap(x=>(x.exercises||[]).filter(e=>e.group===group).map(e=>e.name));
+    const names=[...new Set([...items.map(x=>x.e.name),...logged])];
+    const st=BIOMECH?.groupProgressStatusV2?BIOMECH.groupProgressStatusV2(names.map(n=>exerciseExposures(n,{beforeWeek:weekName})),items[0].e.targetRir||phase.rir):{status:"pendiente",reason:""};
+    statusByGroup[group]=st;
+    if(st.status==="pendiente")pending.push(group);
+  });
   plan.forEach(day=>(day.exercises||[]).forEach(e=>{
-    const signal=performanceSignal(e,weekIndex-1);
-    e.progression=signal;
-    e.loadGuide=signal.confidence==="baja"?"Usa el RIR objetivo y registra la ejecución; la siguiente progresión depende de tus datos.":signal.action;
-    const band=volumeBandForGoal(goal,e.group);
-    if(signal.signal!=="Rendimiento utilizable"||!band[1]||added[e.group])return;
-    if((direct[e.group]||0)>=band[1])return;
-    const cap=BIOMECH?BIOMECH.maxSetsForExerciseV2(e,goal,meta.level||"Intermedio",plan.length,isDeload):4;
-    if((Number(e.sets)||0)>=cap)return;
-    if(BIOMECH&&BIOMECH.dayGroupFractionalSetsV2(day,e.group)+1>BIOMECH.PER_SESSION_MUSCLE_CAP_V2)return;
-    e.sets=(Number(e.sets)||1)+1;added[e.group]=true;direct[e.group]+=1;
-    e.volumeProgression="Se añadió 1 serie porque en la semana anterior registraste buen rendimiento con el RIR objetivo y el grupo sigue bajo su techo semanal.";
-    changes.push(e.group);
+    const dose=nextDoseFor(e,weekName);
+    if(dose){e.nextDose=dose;e.loadGuide=dose.reason;}
+    e.progression={signal:statusByGroup[e.group]?.status||"pendiente",action:statusByGroup[e.group]?.reason||"",confidence:"media"};
   }));
-  meta.progressionApplied[weekName]={at:new Date().toISOString(),groups:changes};
+  const prevGroups=Array.isArray(rec?.groups)?rec.groups:[];
+  Object.entries(byGroup).forEach(([group,items])=>{
+    if(statusByGroup[group]?.status!=="estancado"||prevGroups.includes(group))return;
+    const band=volumeBandForGoal(goal,group);
+    if(!band[1]||(direct[group]||0)>=band[1])return;
+    for(const {e,day} of items){
+      const cap=BIOMECH?BIOMECH.maxSetsForExerciseV2(e,goal,meta.level||"Intermedio",plan.length,isDeload):4;
+      if((Number(e.sets)||0)>=cap)continue;
+      if(BIOMECH&&BIOMECH.dayGroupFractionalSetsV2(day,group)+1>BIOMECH.PER_SESSION_MUSCLE_CAP_V2)continue;
+      e.sets=(Number(e.sets)||1)+1;direct[group]+=1;
+      e.volumeProgression="Se añadió 1 serie: el grupo no mejoró en 2 sesiones con el RIR objetivo y sigue bajo su techo semanal.";
+      changes.push(group);break;
+    }
+  });
+  // Mientras falten datos de algún grupo queda "pendiente" y se reevalúa hasta que empiece la semana.
+  const allGroups=[...prevGroups,...changes];
+  meta.progressionApplied[weekName]={at:new Date().toISOString(),groups:allGroups,pending,
+    status:pending.length?"pendiente":(allGroups.length?"aplicado":"evaluado sin cambios"),
+    resumen:Object.fromEntries(Object.entries(statusByGroup).map(([g,v])=>[g,v.status]))};
   state.planMeta=meta;
   saveState();
   return changes.length>0;
@@ -1287,12 +1325,12 @@ function go(view){
   $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
   const top= document.querySelector(".top-actions");
-  const showPlannerSelectors=["rutina","progreso"].includes(view);
+  const showPlannerSelectors=["rutina"].includes(view);
   top?.classList.toggle("planner-context",showPlannerSelectors);
   $("#weekSelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#daySelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#addWeekBtn")?.classList.toggle("context-hidden",!(showPlannerSelectors&&!state.planMeta?.generated));
-  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 45 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
+  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Series por grupo, rendimiento por ejercicio y tu próxima carga."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 50 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
   $("#pageTitle").textContent=titles[view]?.[0]||"Prime OS"; $("#pageSubtitle").textContent=titles[view]?.[1]||""; $("#sidebar")?.classList.remove("open"); document.body.classList.remove("mobile-menu-open"); renderAll();
 }
 function bindLaunch(){const l=$("#launchScreen"),b=$("#launchBtn"); if(sessionStorage.getItem("prime_os_public_launch_seen")==="1")l?.classList.add("hidden");else document.body.classList.add("launch-active"); b?.addEventListener("click",()=>{sessionStorage.setItem("prime_os_public_launch_seen","1");l.classList.add("hidden");document.body.classList.remove("launch-active");});}
@@ -2023,7 +2061,7 @@ function rgSummaryHtml(){
   return `<aside class="rg-summary" aria-label="Resumen de la sesión">
     <details class="rg-summary-box"${(window.matchMedia&&window.matchMedia("(max-width:1100px)").matches)?"":" open"}>
       <summary><h4>Resumen de la sesión</h4><span class="rg-sum-progress"></span><span class="rg-sum-bar"><span></span></span></summary>
-      <div class="rg-sum-item"><i aria-hidden="true">◎</i><div><b class="rg-sum-sets"></b><small class="rg-sum-groups"></small></div></div>
+      <div class="rg-sum-item"><i aria-hidden="true">◎</i><div><b class="rg-sum-sets"></b><small class="rg-sum-groups"></small><small class="rg-sum-note">Hoy por grupo y (series hechas en la semana / objetivo semanal de ese grupo). Cada músculo tiene su propio objetivo.</small></div></div>
       <div class="rg-sum-item"><i aria-hidden="true">↗</i><div><b>Progresión</b><small>Si completas el rango de reps con el RIR objetivo en todas las series, sube +2,5-5% de carga o +1-2 reps la próxima vez.</small></div></div>
       <div class="rg-sum-item"><i aria-hidden="true">⏱</i><div><b class="rg-sum-rest"></b><small>Descanso entre series</small></div></div>
       <div class="rg-sum-item"><i aria-hidden="true">◷</i><div><b class="rg-sum-time"></b><small>Duración estimada (incluye ~8 min de calentamiento)</small></div></div>
@@ -2045,8 +2083,11 @@ function refreshRegisterProgress(){
   const pct=total?Math.round(done/total*100):0;
   box.querySelector(".rg-sum-progress").textContent=`${done}/${total} series`;
   box.querySelector(".rg-sum-bar span").style.width=pct+"%";
-  box.querySelector(".rg-sum-sets").textContent=`${total} series en total`;
-  box.querySelector(".rg-sum-groups").textContent=Object.entries(groups).map(([g,n])=>`${g} ${n}`).join(" · ")||"—";
+  box.querySelector(".rg-sum-sets").textContent=`${total} series para hoy`;
+  // Contexto semanal: cada grupo tiene su propio objetivo semanal; las series de hoy no se suman entre grupos.
+  let wk=null;try{wk=weekGroupStats(getRegisterPlan().config.week,{excludeId:state.ui?.register?.editingSessionId});}catch(e){}
+  const doneToday={};list.querySelectorAll(".exercise-row").forEach(row=>{const g=row.dataset.group||"General";doneToday[g]=(doneToday[g]||0)+row.querySelectorAll('.set-line [data-field="done"]:checked').length;});
+  box.querySelector(".rg-sum-groups").textContent=Object.entries(groups).map(([g,n])=>{const t=wk?.target[g]||0;return t?`${g} ${n} (semana ${(wk.done[g]||0)+(doneToday[g]||0)}/${t})`:`${g} ${n}`;}).join(" · ")||"—";
   const fmt=s=>s>=60?`${Math.round(s/6)/10} min`.replace(".",","):`${Math.round(s)} s`;
   box.querySelector(".rg-sum-rest").textContent=rests.length?(Math.min(...rests)===Math.max(...rests)?fmt(rests[0]):`${fmt(Math.min(...rests))} – ${fmt(Math.max(...rests))}`):"—";
   const min=Math.round(secs/60)+8;
@@ -2225,6 +2266,12 @@ function exportWeekWord(week){
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",html],{type:"application/msword"}));a.download=`Prime_OS_${week}_semanal.doc`;a.click();URL.revokeObjectURL(a.href);
 }
 
+function weekGroupStats(week,opts={}){
+  const target={},done={};const wd=state.routine?.[week]||{};
+  Object.entries(wd).forEach(([k,day])=>{if(!WEEKDAYS_ES.includes(k)||day?.isRestDay)return;(day?.exercises||[]).forEach(e=>{target[e.group]=(target[e.group]||0)+(Number(e.sets)||0);});});
+  sessionsOfCurrentBlock().filter(x=>x.week===week&&x.id!==opts.excludeId&&(!opts.day||x.day===opts.day)).forEach(x=>(x.exercises||[]).forEach(e=>{done[e.group]=(done[e.group]||0)+(e.sets||[]).filter(st=>st&&st.done).length;}));
+  return {target,done};
+}
 function targetSeries(scope){
   const targets={}; MUSCLES.forEach(m=>targets[m]=0);
   const weekData=state.routine[state.selectedWeek]||{};
@@ -2239,7 +2286,7 @@ function targetSeries(scope){
 }
 function doneSeries(scope){
   const totals={}; MUSCLES.forEach(m=>totals[m]=0);
-  state.sessions
+  sessionsOfCurrentBlock()
     .filter(s=>s.week===state.selectedWeek && (scope==="week" || s.day===state.selectedDay))
     .forEach(session=>session.exercises.forEach(ex=>{
       totals[ex.group]=(totals[ex.group]||0)+ex.sets.filter(s=>s.done).length;
@@ -2252,7 +2299,7 @@ function progressClass(pct){
   return "green";
 }
 
-function estimate1RM(weight,reps){const w=Number(weight),r=Number(reps);if(!Number.isFinite(w)||w<=0||!Number.isFinite(r)||r<=0||r>30)return null;return w*(1+r/30);}
+function estimate1RM(weight,reps){if(BIOMECH?.epley1RMV2)return BIOMECH.epley1RMV2(weight,reps);const w=Number(String(weight??"").replace(",",".")),r=Number(String(reps??"").replace(",","."));if(!Number.isFinite(w)||w<=0||!Number.isFinite(r)||r<=0||r>30)return null;return w+w*r*0.03;}
 function performanceSummary(scope,week){
   const sessions=state.sessions.filter(s=>(scope==="week"?s.week===week:true));
   const map={};
@@ -2270,24 +2317,211 @@ function volumeSummary(week){
   })));
   return {directSets:direct,loadVolume};
 }
+// ---------------------------------------------------------------------------
+// Progreso: cumplimiento por grupo (semana/día), rendimiento por ejercicio,
+// sugerencia de próxima carga (doble progresión), adherencia y calculadora 1RM.
+// ---------------------------------------------------------------------------
+function pgUi(){state.ui=state.ui||{};state.ui.progress=state.ui.progress||{};return state.ui.progress;}
+function pgFmt(n,d=1){if(n===null||n===undefined||!Number.isFinite(Number(n)))return "—";const f=Math.pow(10,d);return String(Math.round(Number(n)*f)/f).replace(".",",");}
+function pgNum(x){const v=Number(String(x??"").trim().replace(",","."));return Number.isFinite(v)?v:NaN;}
+function pgShortDate(d){const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}`:String(d||"");}
+function pgTrainingDays(week){const wd=state.routine?.[week]||{};return WEEKDAYS_ES.filter(d=>wd[d]&&!wd[d].isRestDay&&(wd[d].exercises||[]).length);}
+function pgDeloadIndex(){const n=state.weeks.length;if(!state.planMeta?.generated)return -1;const goal=state.planMeta.goal||"Salud general";for(let i=0;i<n;i++){try{if(periodizationForWeek(goal,i).volumeFactor<0.8)return i;}catch(e){}}return -1;}
+function pgCompletion(scope,week,day){
+  const st=weekGroupStats(week,scope==="day"?{day}:{});
+  let target=st.target;
+  if(scope==="day"){target={};(state.routine?.[week]?.[day]?.exercises||[]).forEach(e=>{target[e.group]=(target[e.group]||0)+(Number(e.sets)||0);});}
+  const goal=state.planMeta?.goal||state.profile?.goal||"Salud general";
+  const groups=MUSCLES.filter(g=>(target[g]||0)>0||(st.done[g]||0)>0).map(g=>{let band=[0,0];try{band=volumeBandForGoal(goal,g)||[0,0];}catch(e){}return {g,done:st.done[g]||0,target:target[g]||0,min:scope==="week"?band[0]||0:0};});
+  const T=groups.reduce((a,x)=>a+x.target,0),D=groups.reduce((a,x)=>a+Math.min(x.done,x.target||x.done),0);
+  const planned=scope==="day"?1:pgTrainingDays(week).length;
+  const sessions=sessionsOfCurrentBlock().filter(s=>s.week===week&&(scope!=="day"||s.day===day)).length;
+  return {groups,pct:T?Math.min(100,Math.round(D/T*100)):0,doneSets:groups.reduce((a,x)=>a+x.done,0),targetSets:T,sessions,planned};
+}
+function pgExerciseNames(){
+  const seen=new Map();
+  state.weeks.forEach(w=>Object.entries(state.routine?.[w]||{}).forEach(([k,d])=>{if(!WEEKDAYS_ES.includes(k))return;(d?.exercises||[]).forEach(e=>{if(e?.name&&!seen.has(e.name))seen.set(e.name,{name:e.name,group:e.group,logged:0});});}));
+  sessionsOfCurrentBlock().forEach(s=>(s.exercises||[]).forEach(e=>{if(!e?.name)return;const x=seen.get(e.name)||{name:e.name,group:e.group,logged:0};x.logged+=(e.sets||[]).filter(st=>st&&st.done&&pgNum(st.weight)>0&&pgNum(st.reps)>0).length;seen.set(e.name,x);}));
+  return [...seen.values()];
+}
+function pgRoutineExercise(name){
+  const order=[state.selectedWeek,...state.weeks];
+  for(const w of order){for(const [k,d] of Object.entries(state.routine?.[w]||{})){if(!WEEKDAYS_ES.includes(k))continue;const e=(d?.exercises||[]).find(x=>x.name===name);if(e)return e;}}
+  return null;
+}
+function pgExerciseSeries(name){
+  const weeks=state.weeks.map(w=>({week:w,e1rm:null,max:null,maxReps:null,vol:0,date:"",sets:0}));
+  const idx=Object.fromEntries(state.weeks.map((w,i)=>[w,i]));
+  sessionsOfCurrentBlock().forEach(s=>{const i=idx[s.week];if(i===undefined)return;(s.exercises||[]).filter(e=>e.name===name).forEach(e=>(e.sets||[]).forEach(st=>{
+    if(!st||!st.done)return;const w=pgNum(st.weight),r=pgNum(st.reps);if(!(r>0))return;const x=weeks[i];x.sets++;
+    if(w>0){const e1=estimate1RM(w,r)||0;if(x.e1rm===null||e1>x.e1rm)x.e1rm=e1;if(x.max===null||w>x.max||(w===x.max&&r>x.maxReps)){x.max=w;x.maxReps=r;x.date=s.performedDate||"";}x.vol+=w*r;}
+  }));});
+  let best=0;weeks.forEach(x=>{x.pr=false;if(x.e1rm!==null){if(x.e1rm>best+0.01&&best>0)x.pr=true;best=Math.max(best,x.e1rm);}});
+  return weeks;
+}
+function pgChartSVG(series,metric,deloadIdx,W=320){
+  const H=W>560?230:170,L=34,R=10,T=16,B=26,n=series.length||1;
+  const val=x=>metric==="max"?x.max:metric==="vol"?(x.vol||null):x.e1rm;
+  const vals=series.map(val);const have=vals.filter(v=>v!==null&&v!==undefined);
+  const xAt=i=>n===1?(L+W-R)/2:L+(W-L-R)*i/(n-1);
+  let svg="";
+  if(deloadIdx>=0&&deloadIdx<n){const x0=xAt(deloadIdx)-(n>1?(W-L-R)/(n-1)/2:20),x1=xAt(deloadIdx)+(n>1?(W-L-R)/(n-1)/2:20);svg+=`<rect class="pg-deload" x="${Math.max(L-6,x0)}" y="${T-6}" width="${Math.min(W-R+6,x1)-Math.max(L-6,x0)}" height="${H-B-T+6}" rx="8"></rect><text class="pg-axis pg-deload-lbl" x="${Math.min(xAt(deloadIdx),W-R-24)}" y="${T+4}">descarga</text>`;}
+  const step=n>8?Math.ceil(n/8):1;
+  series.forEach((x,i)=>{if(i%step===0||i===n-1)svg+=`<text class="pg-axis" x="${xAt(i)}" y="${H-8}">S${weekNum(x.week)||i+1}</text>`;});
+  if(!have.length){return svg+`<text class="pg-empty" x="${W/2}" y="${H/2}">Registra peso y reps para ver tu evolución</text>`;}
+  let lo=Math.min(...have),hi=Math.max(...have);if(hi===lo){lo=lo*0.9;hi=hi*1.1||1;}const pad=(hi-lo)*0.12;lo=Math.max(0,lo-pad);hi=hi+pad;
+  const yAt=v=>T+(H-B-T)*(1-(v-lo)/(hi-lo));
+  [lo+(hi-lo)*0.25,lo+(hi-lo)*0.75].forEach(g=>{svg+=`<line class="pg-grid" x1="${L}" x2="${W-R}" y1="${yAt(g)}" y2="${yAt(g)}"></line>`;});
+  svg+=`<text class="pg-axis pg-axis-y" x="${L-6}" y="${yAt(hi-pad)+4}">${pgFmt(hi-pad,0)}</text><text class="pg-axis pg-axis-y" x="${L-6}" y="${yAt(lo+pad)+4}">${pgFmt(lo+pad,0)}</text>`;
+  const pts=vals.map((v,i)=>v===null||v===undefined?null:[xAt(i),yAt(v)]);
+  // segmentos continuos (las semanas sin datos dejan un hueco)
+  let seg=[],segs=[];pts.forEach(p=>{if(p)seg.push(p);else{if(seg.length)segs.push(seg);seg=[];}});if(seg.length)segs.push(seg);
+  segs.forEach(sg=>{if(sg.length>1){const d=sg.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");svg+=`<path class="pg-area" d="${d} L${sg[sg.length-1][0].toFixed(1)} ${H-B} L${sg[0][0].toFixed(1)} ${H-B} Z"></path><path class="pg-line" pathLength="1" d="${d}"></path>`;}});
+  pts.forEach((p,i)=>{if(!p)return;const x=series[i];svg+=`<g class="pg-pt${x.pr?" is-pr":""}" style="--i:${i}"><circle class="pg-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${x.pr?5.5:4.5}"></circle>${x.pr?`<text class="pg-pr-lbl" x="${p[0].toFixed(1)}" y="${(p[1]-11).toFixed(1)}">PR</text>`:""}</g>`;});
+  series.forEach((x,i)=>{const cw=n>1?(W-L-R)/(n-1):60;svg+=`<rect class="pg-hit" data-i="${i}" x="${xAt(i)-cw/2}" y="0" width="${cw}" height="${H}" tabindex="0" aria-label="Semana ${weekNum(x.week)||i+1}"></rect>`;});
+  return svg;
+}
+function pgTipText(x,metric){
+  if(!x)return "";
+  if(x.e1rm===null&&x.max===null)return `<strong>${escapeHtml(x.week)}</strong> · sin registros con peso`;
+  return `<strong>${escapeHtml(x.week)}</strong>${x.pr?' <span class="pg-badge">PR</span>':""} · 1RM est. ${pgFmt(x.e1rm)} kg · Máx ${pgFmt(x.max)} kg × ${x.maxReps} · Vol ${pgFmt(x.vol,0)} kg${x.date?` · ${escapeHtml(pgShortDate(x.date))}`:""}`;
+}
+function pgNextHtml(name){
+  const ex=pgRoutineExercise(name);
+  if(!ex)return `<div class="pg-next-body"><span class="pg-next-k">Próxima vez</span><p class="small-muted">Este ejercicio no está en tu rutina actual.</p></div>`;
+  const d=nextDoseFor(ex,state.selectedWeek);
+  if(!d)return "";
+  const icon={subir_carga:"▲",sumar_reps:"＋",mantener:"＝",bajar:"▼",descarga:"↓",subir_dificultad:"▲",pendiente:"…"}[d.status]||"•";
+  const big=d.status==="pendiente"?"Sin datos aún":d.weight?`${pgFmt(d.weight,2)} kg × ${d.status==="sumar_reps"?`${d.reps}–${d.repsRange[1]}`:d.status==="subir_carga"||d.status==="bajar"||d.status==="descarga"?`${d.repsRange[0]}–${d.repsRange[1]}`:d.reps}`:`${d.reps}–${d.repsRange[1]} reps`;
+  return `<div class="pg-next-icon pg-st-${d.status}" aria-hidden="true">${icon}</div><div class="pg-next-body"><span class="pg-next-k">Próxima vez</span><strong class="pg-next-big">${escapeHtml(big)}</strong><span class="pg-next-meta">${d.sets} series · RIR ${escapeHtml(String(ex.targetRir||d.rir.join("–")))}${d.lastWeight?` · última: ${pgFmt(d.lastWeight,2)} kg × ${d.lastReps.join("/")}`:""}</span><p>${escapeHtml(d.reason)}</p></div>`;
+}
+function pgCalendarHtml(){
+  const dayAbbr=["L","M","X","J","V","S","D"];const block=sessionsOfCurrentBlock();
+  let planned=0,doneCount=0;
+  const lastWeek=Math.max(weekNum(state.selectedWeek),...block.map(s=>weekNum(s.week)),1);
+  const rows=state.weeks.map(w=>{
+    const tdays=pgTrainingDays(w);if(weekNum(w)<=lastWeek)planned+=tdays.length;
+    const logged=new Set(block.filter(s=>s.week===w).map(s=>s.day));
+    const cells=WEEKDAYS_ES.map((d,i)=>{const p=tdays.includes(d),l=logged.has(d);if(p&&l)doneCount++;return `<i class="${l?"is-done":p?"is-plan":""}" title="${escapeHtml(w)} · ${d}${l?" · registrado":p?" · planificado":""}"></i>`;}).join("");
+    return `<div class="pg-cal-row${w===state.selectedWeek?" is-current":""}"><span>S${weekNum(w)}</span>${cells}</div>`;
+  }).join("");
+  const pct=planned?Math.round(doneCount/planned*100):0;
+  return `<div class="pg-cal-row pg-cal-head"><span></span>${dayAbbr.map(d=>`<b>${d}</b>`).join("")}</div>${rows}<div class="pg-cal-foot"><span><i class="is-done"></i>registrado</span><span><i class="is-plan"></i>planificado</span><strong>${doneCount} de ${planned} sesiones hasta S${lastWeek} · ${pct}%</strong></div>`;
+}
+function pgRirHtml(){
+  const goal=state.planMeta?.goal||"Salud general";
+  const rows=state.weeks.map((w,i)=>{
+    const rirs=[];sessionsOfCurrentBlock().filter(s=>s.week===w).forEach(s=>(s.exercises||[]).forEach(e=>(e.sets||[]).forEach(st=>{if(st&&st.done){const r=pgNum(st.rir);if(Number.isFinite(r))rirs.push(r);}})));
+    let target="";try{target=periodizationForWeek(goal,i).rir;}catch(e){}
+    const avg=rirs.length?rirs.reduce((a,b)=>a+b,0)/rirs.length:null;
+    const tr=BIOMECH?.parseRangeV2?BIOMECH.parseRangeV2(target,null):null;
+    const cls=avg===null||!tr?"":avg<tr[0]-0.5?"is-hard":avg>tr[1]+0.5?"is-easy":"is-ok";
+    return {w,avg,target,cls,n:rirs.length};
+  });
+  const any=rows.some(r=>r.avg!==null);
+  if(!any)return `<p class="small-muted">Registra el RIR (repeticiones en reserva) de cada serie para ver si tu esfuerzo está en el objetivo.</p>`;
+  return `<div class="pg-rir-list">${rows.map((r,i)=>`<div class="pg-rir-row ${r.cls}" style="--i:${i}"><span>S${weekNum(r.w)}</span><div class="pg-rir-track"><i style="--p:${r.avg===null?0:Math.min(1,r.avg/5)}"></i></div><b>${r.avg===null?"—":pgFmt(r.avg)}</b><small>obj. ${escapeHtml(String(r.target||"—"))}</small></div>`).join("")}</div><p class="small-muted pg-rir-note">RIR medio registrado frente al objetivo de cada semana. Más bajo = más cerca del fallo.</p>`;
+}
+function pgCalc(){
+  const out=$("#calcOut"),tbl=$("#calcTable");if(!out||!tbl)return;
+  const w=pgNum($("#calcWeight")?.value),r=pgNum($("#calcReps")?.value);
+  const rm=estimate1RM(w,r);
+  if(!rm){out.innerHTML=`<span class="pg-calc-k">1RM estimado</span><strong class="pg-calc-big">— kg</strong><small>Ingresa peso y repeticiones (1–30).</small>`;tbl.innerHTML="";return;}
+  out.innerHTML=`<span class="pg-calc-k">1RM estimado</span><strong class="pg-calc-big">${pgFmt(rm)} kg</strong><small>${pgFmt(w,2)} + ${pgFmt(w,2)} × ${r} × 0,03${r>12?" · con más de 12 reps la estimación pierde precisión":""}</small>`;
+  const rows=BIOMECH?.percentTableV2?BIOMECH.percentTableV2(rm):[];
+  tbl.innerHTML=rows.map((x,i)=>`<div class="pg-pct" style="--i:${i}"><b>${x.pct}%</b><span>${pgFmt(x.kg)} kg</span><small>~${x.reps} rep${x.reps===1?"":"s"}</small></div>`).join("");
+}
+function pgAnimate(root){
+  if(!root)return;root.classList.remove("is-in");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add("is-in")));
+}
 function renderProgress(){
- const scope=$("#progressScope")?.value||"week",targets=targetSeries(scope),done=doneSeries(scope),box=$("#progressBars");
- if(box){const activeMuscles=MUSCLES.filter(m=>(targets[m]||0)>0||(done[m]||0)>0);box.innerHTML=activeMuscles.length?activeMuscles.map(m=>{const t=targets[m]||0,d=done[m]||0,pct=t?Math.min(100,Math.round(d/t*100)):0,cls=progressClass(pct),label=pct<40?"Bajo":pct<80?"Moderado":"Completo";return `<div class="progress-row enhanced"><strong>${m}</strong><div class="progress-detail"><div class="progress-bar ${cls}"><span style="width:${pct}%"></span></div><small>${label} · ${pct}% de cumplimiento</small></div><span>${d}/${t} series</span></div>`;}).join(""):`<p class="small-muted">No hay objetivos para esta vista. Genera una rutina o añade ejercicios en Mi rutina.</p>`;}
- const perf=$("#performanceMetrics"),ps=performanceSummary("week",state.selectedWeek);
- if(perf)perf.innerHTML=ps.length?ps.slice(0,8).map(x=>`<div class="metric-item"><strong>${escapeHtml(x.name)}</strong><span>e1RM estimado: ${Math.round(x.bestE1RM)} · PR carga: ${x.maxLoad} · PR reps: ${x.maxReps}</span></div>`).join(""):"<p class='small-muted'>Aún no hay series válidas para calcular e1RM o PRs.</p>";
- const vol=$("#volumeMetrics"),v=volumeSummary(state.selectedWeek);
- if(vol){const active=Object.entries(v.directSets).filter(([g,n])=>n>0);vol.innerHTML=(active.length?active.map(([g,n])=>`<div class="metric-item"><strong>${escapeHtml(g)}</strong><span>${n} series directas registradas</span></div>`).join(""):"<p class='small-muted'>Aún no hay volumen directo registrado.</p>")+(`<div class="metric-item"><strong>Volumen de carga</strong><span>${Math.round(v.loadVolume)} kg·reps registrados</span></div>`);}
- const advice=$("#progressAdvice");
- if(advice)advice.innerHTML=scope==="day"?"<strong>Vista por día:</strong><br>El objetivo se compara con la ejecución real. Los ejercicios extra no cambian la rutina maestra.":"<strong>Vista por semana:</strong><br>Cumplimiento y rendimiento son métricas diferentes. e1RM y PRs sólo aparecen con datos reales válidos.";
- const hist=$("#historyList");
- if(hist){
-   hist.innerHTML=state.sessions.length?state.sessions.map(s=>`<div class="history-card"><div><strong>${escapeHtml(s.performedDate||s.date)} · ${escapeHtml(s.week)} · ${escapeHtml(s.title)}</strong><span class="small-muted">${escapeHtml(s.performedDay||"")} · ${s.exercises.length} ejercicios · ${escapeHtml(s.modality||"")}</span></div><div class="history-actions"><button class="ghost" data-history-edit="${s.id}">Editar</button><button class="ghost" data-history-xlsx="${s.id}">Excel</button><button class="ghost" data-history-word="${s.id}">Word</button></div></div>`).join(""):"<p class='small-muted'>Aún no hay sesiones guardadas.</p>";
-   hist.querySelectorAll("[data-history-edit]").forEach(b=>b.addEventListener("click",()=>openSessionForEdit(Number(b.dataset.historyEdit))));
-   hist.querySelectorAll("[data-history-xlsx]").forEach(b=>b.addEventListener("click",()=>{const s=state.sessions.find(x=>x.id===Number(b.dataset.historyXlsx));if(s)exportSessionExcel(s);}));
-   hist.querySelectorAll("[data-history-word]").forEach(b=>b.addEventListener("click",()=>{const s=state.sessions.find(x=>x.id===Number(b.dataset.historyWord));if(s)exportSessionWord(s);}));
- }
- const weekSel=$("#historyWeek");
- if(weekSel){weekSel.innerHTML=state.weeks.map(w=>`<option ${w===state.selectedWeek?"selected":""}>${escapeHtml(w)}</option>`).join("");}
+  const view=$("#view-progreso");if(!view||!view.classList.contains("active"))return;
+  const ui=pgUi(),scopeSel=$("#progressScope");
+  const scope=ui.scope==="day"?"day":"week";if(scopeSel)scopeSel.value=scope;
+  const week=state.weeks.includes(state.selectedWeek)?state.selectedWeek:state.weeks[0];
+  const days=pgTrainingDays(week);let day=state.selectedDay;if(scope==="day"&&!days.includes(day)&&days.length)day=days[0];
+  // selector semana / día
+  $$("#pgScopeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.scope===scope));
+  $("#pgScopeSeg")?.style.setProperty("--k",scope==="day"?1:0);
+  const deload=pgDeloadIndex();
+  const wb=$("#pgWeeks");if(wb)wb.innerHTML=state.weeks.map((w,i)=>`<button type="button" role="tab" data-week="${escapeHtml(w)}" class="${w===week?"active":""}${i===deload?" is-deload":""}" aria-selected="${w===week}">S${weekNum(w)||i+1}${i===deload?"<small>descarga</small>":""}</button>`).join("");
+  const db=$("#pgDays");if(db){db.hidden=scope!=="day";db.innerHTML=days.map(d=>`<button type="button" role="tab" data-day="${d}" class="${d===day?"active":""}" aria-selected="${d===day}">${d.slice(0,3)}<small>${escapeHtml(state.routine?.[week]?.[d]?.title||"")}</small></button>`).join("")||`<span class="small-muted">Sin días de entrenamiento en esta semana.</span>`;}
+  const title=$("#pgOverviewTitle");if(title)title.textContent=scope==="day"?`${day} · ${week}`:week;
+  // anillo, indicadores y barras
+  const c=pgCompletion(scope,week,day);
+  const ring=$("#pgRing .pg-ring-val");if(ring)requestAnimationFrame(()=>ring.style.setProperty("--p",c.pct));
+  const rp=$("#pgRingPct");if(rp)rp.textContent=c.pct+"%";
+  const k=$("#pgKpis");if(k)k.innerHTML=`<div class="pg-kpi"><b>${c.doneSets}<small> / ${c.targetSets}</small></b><span>series ${scope==="day"?"del día":"de la semana"}</span></div><div class="pg-kpi"><b>${c.sessions}<small> / ${c.planned}</small></b><span>${scope==="day"?"sesión registrada":"sesiones"}</span></div>`;
+  const box=$("#progressBars");
+  if(box){
+    box.innerHTML=c.groups.length?c.groups.map((x,i)=>{const max=Math.max(x.target,x.done,1),p=Math.min(1,x.done/max),tp=x.target/max,mp=x.min&&x.min<=max?x.min/max:0,pct=x.target?x.done/x.target:0,cls=pct>=1?"is-full":pct>=0.5?"is-mid":"is-low";
+      return `<div class="pg-bar ${cls}" style="--i:${i}"><span class="pg-bar-name">${escapeHtml(x.g)}</span><div class="pg-bar-track" style="--t:${tp}"><i class="pg-bar-goal"></i><i class="pg-bar-fill" style="--p:${p}"></i>${mp?`<i class="pg-bar-min" style="--m:${mp}" title="Mínimo del rango semanal: ${x.min}"></i>`:""}</div><span class="pg-bar-val"><b>${x.done}</b>/${x.target}</span></div>`;}).join("")
+      :`<p class="small-muted">No hay objetivos para esta vista. Genera una rutina o añade ejercicios en Mi rutina.</p>`;
+  }
+  // ejercicio
+  const names=pgExerciseNames(),exSel=$("#pgExercise");
+  if(!names.some(x=>x.name===ui.exercise)){
+    // por defecto: primer ejercicio de la semana con registros (orden de la rutina), si no el más registrado
+    const logged=new Set(names.filter(x=>x.logged).map(x=>x.name));
+    const firstDay=pgTrainingDays(week).flatMap(d=>(state.routine?.[week]?.[d]?.exercises||[]).map(e=>e.name)).find(n=>logged.has(n));
+    const withData=names.slice().sort((a,b)=>b.logged-a.logged)[0];
+    ui.exercise=firstDay||(withData?.logged?withData.name:(state.routine?.[week]?.[day]?.exercises?.[0]?.name||names[0]?.name||""));
+  }
+  if(exSel){
+    const groups={};names.forEach(x=>(groups[x.group||"General"]=groups[x.group||"General"]||[]).push(x));
+    exSel.innerHTML=names.length?Object.entries(groups).map(([g,list])=>`<optgroup label="${escapeHtml(g)}">${list.map(x=>`<option value="${escapeHtml(x.name)}" ${x.name===ui.exercise?"selected":""}>${escapeHtml(x.name)}${x.logged?"":" · sin datos"}</option>`).join("")}</optgroup>`).join(""):`<option value="">Sin ejercicios</option>`;
+  }
+  const metric=["e1rm","max","vol"].includes(ui.metric)?ui.metric:"e1rm";
+  $$("#pgMetric button").forEach(b=>b.classList.toggle("active",b.dataset.metric===metric));
+  $("#pgMetric")?.style.setProperty("--k",["e1rm","max","vol"].indexOf(metric));
+  const series=ui.exercise?pgExerciseSeries(ui.exercise):[];
+  const wi=Math.max(0,state.weeks.indexOf(week)),cur=series[wi]||{},prev=series.slice(0,wi).reverse().find(x=>x.e1rm!==null);
+  const bestW=series.reduce((b,x)=>x.max!==null&&(!b||x.max>b.max||(x.max===b.max&&x.maxReps>b.maxReps))?x:b,null);
+  const bestE=series.reduce((b,x)=>x.e1rm!==null&&(!b||x.e1rm>b.e1rm)?x:b,null);
+  const delta=cur.e1rm!==null&&cur.e1rm!==undefined&&prev?((cur.e1rm-prev.e1rm)/prev.e1rm*100):null;
+  const st=$("#pgStats");if(st)st.innerHTML=`
+    <div class="pg-stat" style="--i:0"><span>Mejor peso</span><b>${bestW?pgFmt(bestW.max,2)+" kg":"—"}</b><small>${bestW?`× ${bestW.maxReps} reps${bestW.date?" · "+escapeHtml(pgShortDate(bestW.date)):""}`:"sin registros"}</small></div>
+    <div class="pg-stat" style="--i:1"><span>1RM estimado</span><b>${bestE?pgFmt(bestE.e1rm)+" kg":"—"}</b><small>${bestE?"mejor del bloque":"peso + peso × reps × 0,03"}</small></div>
+    <div class="pg-stat" style="--i:2"><span>Volumen ${escapeHtml("S"+(weekNum(week)||wi+1))}</span><b>${cur.vol?pgFmt(cur.vol,0)+" kg":"—"}</b><small>peso × reps</small></div>
+    <div class="pg-stat ${delta===null?"":delta>=0?"is-up":"is-down"}" style="--i:3"><span>vs semana previa</span><b>${delta===null?"—":(delta>=0?"+":"")+pgFmt(delta)+"%"}</b><small>en 1RM estimado</small></div>`;
+  const svg=$("#pgChart");if(svg){const W=Math.round(Math.max(300,Math.min(1000,svg.parentElement?.clientWidth||320)));svg.setAttribute("viewBox",`0 0 ${W} ${W>560?230:170}`);svg.innerHTML=pgChartSVG(series,metric,deload,W);}
+  const tip=$("#pgTip");if(tip){const last=series.map((x,i)=>[x,i]).filter(([x])=>x.e1rm!==null).pop();tip.innerHTML=last?pgTipText(last[0],metric):"";}
+  const nx=$("#pgNext");if(nx)nx.innerHTML=ui.exercise?pgNextHtml(ui.exercise):"";
+  // adherencia, RIR y calculadora
+  const cal=$("#pgCalendar");if(cal)cal.innerHTML=pgCalendarHtml();
+  const rir=$("#pgRir");if(rir)rir.innerHTML=pgRirHtml();
+  pgCalc();
+  // historial (sin cambios funcionales)
+  const hist=$("#historyList");
+  if(hist){
+    const histAll=ui.historyAll,histList=histAll?state.sessions:state.sessions.slice(0,6);
+    hist.innerHTML=state.sessions.length?histList.map(s=>`<div class="history-card"><div><strong>${escapeHtml(s.performedDate||s.date)} · ${escapeHtml(s.week)} · ${escapeHtml(s.title)}</strong><span class="small-muted">${escapeHtml(s.performedDay||"")} · ${s.exercises.length} ejercicios · ${escapeHtml(s.modality||"")}</span></div><div class="history-actions"><button class="ghost" data-history-edit="${s.id}">Editar</button><button class="ghost" data-history-xlsx="${s.id}">Excel</button><button class="ghost" data-history-word="${s.id}">Word</button></div></div>`).join("")+(state.sessions.length>6?`<button type="button" class="ghost pg-more" data-history-more>${histAll?"Ver menos":`Ver todas (${state.sessions.length})`}</button>`:""):"<p class='small-muted'>Aún no hay sesiones guardadas.</p>";
+    hist.querySelector("[data-history-more]")?.addEventListener("click",()=>{ui.historyAll=!ui.historyAll;saveState();renderProgress();});
+    hist.querySelectorAll("[data-history-edit]").forEach(b=>b.addEventListener("click",()=>openSessionForEdit(Number(b.dataset.historyEdit))));
+    hist.querySelectorAll("[data-history-xlsx]").forEach(b=>b.addEventListener("click",()=>{const s=state.sessions.find(x=>x.id===Number(b.dataset.historyXlsx));if(s)exportSessionExcel(s);}));
+    hist.querySelectorAll("[data-history-word]").forEach(b=>b.addEventListener("click",()=>{const s=state.sessions.find(x=>x.id===Number(b.dataset.historyWord));if(s)exportSessionWord(s);}));
+  }
+  const weekSel=$("#historyWeek");
+  if(weekSel){weekSel.innerHTML=state.weeks.map(w=>`<option ${w===state.selectedWeek?"selected":""}>${escapeHtml(w)}</option>`).join("");}
+  if(view.classList.contains("active"))pgAnimate(view);
+}
+function bindProgress(){
+  const view=$("#view-progreso");if(!view||view.dataset.pgBound)return;view.dataset.pgBound="1";
+  view.addEventListener("click",ev=>{
+    const sc=ev.target.closest("#pgScopeSeg button");if(sc){pgUi().scope=sc.dataset.scope;saveState();renderProgress();return;}
+    const wk=ev.target.closest("#pgWeeks button");if(wk){state.selectedWeek=wk.dataset.week;saveState();renderSelectors();renderProgress();return;}
+    const dy=ev.target.closest("#pgDays button");if(dy){state.selectedDay=dy.dataset.day;saveState();renderSelectors();renderProgress();return;}
+    const mt=ev.target.closest("#pgMetric button");if(mt){pgUi().metric=mt.dataset.metric;saveState();renderProgress();return;}
+  });
+  $("#pgExercise")?.addEventListener("change",e=>{pgUi().exercise=e.target.value;saveState();renderProgress();});
+  const showTip=el=>{const i=Number(el?.dataset?.i);if(!Number.isFinite(i))return;const s=pgExerciseSeries(pgUi().exercise);const tip=$("#pgTip");if(tip)tip.innerHTML=pgTipText(s[i],pgUi().metric);$$("#pgChart .pg-hit").forEach(h=>h.classList.toggle("is-active",h===el));};
+  const svg=$("#pgChart");
+  svg?.addEventListener("click",e=>showTip(e.target.closest(".pg-hit")));
+  svg?.addEventListener("mouseover",e=>{const h=e.target.closest(".pg-hit");if(h)showTip(h);});
+  svg?.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const h=e.target.closest(".pg-hit");if(h){e.preventDefault();showTip(h);}}});
+  ["#calcWeight","#calcReps"].forEach(id=>$(id)?.addEventListener("input",pgCalc));
+  let rz=0,lastW=window.innerWidth;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(Math.abs(window.innerWidth-lastW)<40)return;lastW=window.innerWidth;if($("#view-progreso")?.classList.contains("active"))renderProgress();},250);});
 }
 function addWeek(){
  if(state.planMeta?.programLengthWeeks===6||state.weeks.length>=6){alert("El bloque actual está definido en 6 semanas. Genera un nuevo bloque cuando quieras reiniciar la progresión.");return;}
@@ -2480,7 +2714,8 @@ function bindControls(){
   $("#clearBtn").addEventListener("click",()=>{if(confirm("¿Borrar todos los datos locales?")){localStorage.removeItem(STORAGE_KEY);state=defaultState();saveState();renderAll();go("inicio");}});
   $("#resetDemoBtn").addEventListener("click",()=>{if(!confirm("¿Restaurar la estructura inicial? Se perderán tu perfil, rutina y sesiones guardadas."))return;state=defaultState();saveState();renderAll();go("inicio");});
   $("#importInput").addEventListener("change",e=>{const file=e.target.files?.[0];if(file)importFile(file);});
-  $("#progressScope")?.addEventListener("change",renderProgress);
+  $("#progressScope")?.addEventListener("change",e=>{pgUi().scope=e.target.value==="day"?"day":"week";renderProgress();});
+  bindProgress();
   $("#registerWeek")?.addEventListener("change",e=>{const r=ensureRegistrationState();r.editingSessionId=null;setRegisterSelection("week",e.target.value);});
   $("#registerPerformedDate")?.addEventListener("change",e=>{
     const r=ensureRegistrationState(),old=r.performedDate;
