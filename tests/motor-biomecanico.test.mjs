@@ -43,8 +43,8 @@ function check(condition, label, detail = "") {
 
 console.log("=== [0] Evidencia, metadatos, retrocompatibilidad y limpieza ===");
 
-check(NEW_EVIDENCE_ENTRIES.length === 12, "Evidencia: 12 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
-check(Object.keys(NEW_EVIDENCE_KEYS).length === 12, "Evidencia: 12 claves en NEW_EVIDENCE_KEYS");
+check(NEW_EVIDENCE_ENTRIES.length === 16, "Evidencia: 16 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
+check(Object.keys(NEW_EVIDENCE_KEYS).length === 16, "Evidencia: 16 claves en NEW_EVIDENCE_KEYS");
 for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumenPorSesion", "coberturaArticular"]) {
   check(
     Boolean(NEW_EVIDENCE_IMPACT[param]?.fuentes?.length),
@@ -52,7 +52,7 @@ for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumen
   );
 }
 const merged = mergeEvidenceV2([{ id: "PMID 41843416" }], { acsm2026: "PMID 41843416" }, { orden: { fuentes: ["order2021"] } });
-check(merged.registry.length === 13, "mergeEvidenceV2 conserva base y agrega 12 nuevas fuentes");
+check(merged.registry.length === 17, "mergeEvidenceV2 conserva base y agrega 16 nuevas fuentes");
 
 // Verificar que TODOS los ejercicios en EXERCISE_LIBRARY_V2 tienen metadatos completos y sin duplicado "Búlgaras"
 let totalLibExercises = 0;
@@ -129,6 +129,30 @@ for (let days = 1; days <= 6; days++) {
             scenariosTested += 1;
             const tag = `[${days}d ${dist.value} | ${place} | ${time} | ${goal} | S${weekIndex + 1}]`;
             const stats = calculateEffectiveWeeklySetsV2(plan);
+
+            // C0: 2-3 series por ejercicio (perSession2026, volumeReview2022); el volumen se completa con variantes
+            for (const day of plan) {
+              for (const ex of day.exercises) {
+                if (ex.mechanics === "cardio") continue;
+                check(ex.sets >= 2 && ex.sets <= 3, `C0 2-3 series por ejercicio ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
+              }
+            }
+            // C0b: con 3+ días y 45+ min no se deja corto el volumen semanal de los grupos principales
+            if (days >= 3 && weekIndex < 5) {
+              for (const grp of ["Pecho", "Espalda", "Pierna anterior", "Pierna posterior/glúteo", "Hombro"]) {
+                const band = volumeBandForGoalV2(goal, grp);
+                check((stats.effective[grp] || 0) >= band[0] - 1, `C0b volumen ${grp} no queda corto ${tag}`, `efectivo=${(stats.effective[grp] || 0).toFixed(1)} banda=${band}`);
+              }
+            }
+
+            // C0c: perSession2026 — ningún músculo pasa de ~11 series fraccionales en una sesión
+            for (const day of plan) {
+              for (const grp of ["Pecho", "Espalda", "Pierna anterior", "Pierna posterior/glúteo", "Hombro", "Bíceps", "Tríceps", "Gemelos"]) {
+                const frac = motor.dayGroupFractionalSetsV2(day, grp);
+                const directDay = day.exercises.filter(e => e.group === grp).reduce((s, e) => s + e.sets, 0);
+                check(frac <= motor.PER_SESSION_MUSCLE_CAP_V2 + 1.5 || directDay <= 3, `C0c tope por sesión ${grp} ${tag}`, `${day.title}: ${frac}`);
+              }
+            }
 
             // C1: Cero ejercicios >4 series; cero aislamiento/core >3 series
             for (const day of plan) {

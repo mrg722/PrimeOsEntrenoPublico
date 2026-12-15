@@ -34,6 +34,50 @@ const MUSCLES_V2 = [
 
 const NEW_EVIDENCE_ENTRIES = [
   {
+    key: "weeklyDose2017",
+    source: "PubMed / J Sports Sci",
+    type: "Systematic review + meta-analysis",
+    year: 2017,
+    authors: "Schoenfeld BJ, Ogborn D, Krieger JW",
+    title: "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",
+    id: "PMID 27433992 · DOI 10.1080/02640414.2016.1210197",
+    url: "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    use: "Relación dosis-respuesta graduada entre series semanales y crecimiento muscular: el motor completa el volumen semanal objetivo en vez de recortarlo."
+  },
+  {
+    key: "frequency2019",
+    source: "PubMed / J Sports Sci",
+    type: "Systematic review + meta-analysis",
+    year: 2019,
+    authors: "Schoenfeld BJ, Grgic J, Krieger J",
+    title: "How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency",
+    id: "PMID 30558493 · DOI 10.1080/02640414.2018.1555906",
+    url: "https://pubmed.ncbi.nlm.nih.gov/30558493/",
+    use: "Con volumen igualado la frecuencia no cambió de forma relevante la hipertrofia: el volumen de un músculo puede repartirse en varios días y variantes."
+  },
+  {
+    key: "exerciseVariation2014",
+    source: "PubMed / J Strength Cond Res",
+    type: "Randomized controlled trial (MRI)",
+    year: 2014,
+    authors: "Fonseca RM, Roschel H, Tricoli V, de Souza EO, Wilson JM, Laurentino GC, Aihara AY, de Souza Leão AR, Ugrinowitsch C",
+    title: "Changes in exercises are more effective than in loading schemes to improve muscle strength",
+    id: "PMID 24832974 · DOI 10.1519/JSC.0000000000000539",
+    url: "https://pubmed.ncbi.nlm.nih.gov/24832974/",
+    use: "Variar ejercicios logró hipertrofia en todas las cabezas del cuádriceps; con un único ejercicio no crecieron el vasto medial ni el recto femoral (crecimiento total similar)."
+  },
+  {
+    key: "variedExercises2025",
+    source: "PubMed / Res Q Exerc Sport",
+    type: "Randomized controlled trial",
+    year: 2025,
+    authors: "Kassiano W, Costa B, Kunevaliki G, Nunes JP, et al.",
+    title: "Muscle Hypertrophy and Strength Adaptations to Systematically Varying Resistance Exercises",
+    id: "PMID 39388663 · DOI 10.1080/02701367.2024.2409961",
+    url: "https://pubmed.ncbi.nlm.nih.gov/39388663/",
+    use: "Con 2 series por ejercicio, rotar ejercicios entre sesiones dio hipertrofia y fuerza similares a repetirlos: la variedad planificada no cuesta resultados."
+  },
+  {
     key: "perSession2026",
     source: "PubMed / Sports Medicine",
     type: "Systematic review + meta-regresión",
@@ -42,7 +86,7 @@ const NEW_EVIDENCE_ENTRIES = [
     title: "Is There Too Much of a Good Thing? Meta-regressions of the Effect of Per-Session Volume on Hypertrophy and Strength: A Systematic Review",
     id: "PMID 43155272 · DOI 10.1007/s40279-026-02590-6",
     url: "https://pubmed.ncbi.nlm.nih.gov/43155272/",
-    use: "Muestra rendimientos decrecientes del volumen por sesión (punto sin superioridad detectable ~11 series fraccionales/sesión para hipertrofia y ~2 series directas/sesión para fuerza; los autores piden interpretarlo con cautela). Prime OS lo traduce, como decisión de diseño propia, en repartir el volumen de cada músculo en 2-4 series por ejercicio y ejercicios complementarios."
+    use: "Muestra rendimientos decrecientes del volumen por sesión (punto sin superioridad detectable ~11 series fraccionales/sesión para hipertrofia y ~2 series directas/sesión para fuerza; los autores piden interpretarlo con cautela). Prime OS lo traduce, como decisión de diseño propia, en 2-3 series por ejercicio, como máximo ~11 series fraccionales por músculo en una sesión y el resto del volumen semanal en variantes complementarias."
   },
   {
     key: "volumeReview2022",
@@ -179,12 +223,16 @@ const NEW_EVIDENCE_KEYS = {
   calvesLength2023: "PMID 38156065",
   inclineBench2020: "PMID 32922646",
   gluteHipThrust2023: "PMID 37877099",
-  deltoidEmg2020: "PMID 33312291 · PMID 32824894"
+  deltoidEmg2020: "PMID 33312291 · PMID 32824894",
+  weeklyDose2017: "PMID 27433992",
+  frequency2019: "PMID 30558493",
+  exerciseVariation2014: "PMID 24832974",
+  variedExercises2025: "PMID 39388663"
 };
 
 const NEW_EVIDENCE_IMPACT = {
   variedadRegional: {
-    fuentes: ["variation2022", "regionalVar2021", "inclineBench2020", "deltoidEmg2020"],
+    fuentes: ["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020"],
     porQue: "Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."
   },
   longitudMuscularBiarticular: {
@@ -192,8 +240,8 @@ const NEW_EVIDENCE_IMPACT = {
     porQue: "Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."
   },
   volumenPorSesion: {
-    fuentes: ["perSession2026", "volumeReview2022", "dose2026"],
-    porQue: "Rendimientos decrecientes intra-sesión respaldan limitar cada ejercicio a 2-4 series (máx. 3 en aislamiento) y expandir volumen mediante un segundo patrón complementario, recortando excesos en 5-6 días."
+    fuentes: ["perSession2026", "weeklyDose2017", "frequency2019", "variedExercises2025", "volumeReview2022", "dose2026"],
+    porQue: "Conclusión de la evidencia: el volumen semanal es lo que más pesa (weeklyDose2017, dose2026) y da igual repartirlo en más días (frequency2019); dentro de una sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo en hipertrofia y ~2 series directas en fuerza). Por eso Prime OS usa 2-3 series por ejercicio, como máximo ~11 series por músculo en una sesión, y completa el volumen semanal con variantes de distinta porción o patrón (exerciseVariation2014, variedExercises2025, variation2022) en lugar de cargar más series al mismo ejercicio."
   },
   coberturaArticular: {
     fuentes: ["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],
@@ -1856,6 +1904,10 @@ function hydrateExerciseV2(e, context = {}) {
     if (!e.userOverrideReps) e.reps = e.suggestedReps || e.baseReps || e.reps;
     if (!e.userOverrideRest) e.rest = e.suggestedRest || e.baseRest || e.rest;
   }
+  // squatDepth2019: la sentadilla profunda hizo crecer más glúteo mayor y aductores que la media sentadilla.
+  if (e.pattern === "knee_dominant_bilateral" && /sentadilla|hack|squat/i.test(String(e.name || "")) && !/profundidad completa/.test(String(e.recommendation || ""))) {
+    e.recommendation = `${e.recommendation || ""} Baja a profundidad completa si tu rodilla y cadera lo permiten sin dolor: trabaja más glúteo y aductores que la media sentadilla.`.trim();
+  }
   return e;
 }
 
@@ -2434,13 +2486,37 @@ function exercisesForV2(type, level, focus, context = {}) {
  * ---------------------------------------------------------------------------- */
 
 function maxSetsForExerciseV2(e, goal = "Ganar masa muscular", level = "Intermedio", daysCount = 4, isDeload = false) {
+  // 2-3 series por ejercicio y sesión (perSession2026, volumeReview2022): el volumen semanal se completa
+  // sumando variantes de distinta porción o patrón (variation2022, regionalVar2021), no inflando un solo ejercicio.
   const meta = resolveLibraryExerciseV2(e.group, e.name);
   const mech = e.mechanics || meta?.mechanics || "multiarticular";
   if (mech === "cardio") return 1;
-  if (isDeload) return mech === "multiarticular" ? 3 : 2;
-  if (mech === "monoarticular" || mech === "core") return 3;
-  if (level === "Principiante" || goal === "Salud general" || goal === "Volver a entrenar") return 3;
-  return 4;
+  if (isDeload) return 2;
+  return 3;
+}
+
+const MIN_SETS_PER_EXERCISE_V2 = 2;
+
+/** perSession2026: en hipertrofia la ganancia deja de detectarse cerca de ~11 series fraccionales por músculo y sesión. */
+const PER_SESSION_MUSCLE_CAP_V2 = 11;
+
+/** Series fraccionales de un grupo en una sesión: directas + 0,5 (o la fracción definida) de los ejercicios donde actúa como sinergista. */
+function dayGroupFractionalSetsV2(day, group) {
+  let total = 0;
+  (day.exercises || []).forEach(e => {
+    const sets = Number(e.sets) || 0;
+    if (e.group === group) { total += sets; return; }
+    const sec = exerciseSecondaryGroupsV2(e).find(([g]) => g === group);
+    if (sec) total += sets * sec[1];
+  });
+  return total;
+}
+
+/** Una variante es la única de su patrón en la semana: retirarla quitaría variedad (variation2022, regionalVar2021). */
+function isOnlyPatternInWeekV2(plan, ex) {
+  let n = 0;
+  (plan || []).forEach(day => (day.exercises || []).forEach(e => { if (e.group === ex.group && e.pattern === ex.pattern) n += 1; }));
+  return n <= 1;
 }
 
 function isGroupCompatibleWithSessionV2(group, sessionType) {
@@ -2464,7 +2540,8 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
   const daysCount = Math.max(1, (plan || []).length);
   const isDeload = Number(readinessFactor) < 0.8 || weekIndex === 5;
   const maxBaseEx = maxExercisesForTimeV2(profile.time);
-  const maxExpandedEx = profile.time === "30 min" ? maxBaseEx : Math.min(8, maxBaseEx + 1);
+  // Con 2-3 series por ejercicio caben más variantes en el mismo tiempo de sesión.
+  const maxExpandedEx = Math.max(maxBaseEx, Math.floor(maxSessionSetsForTimeV2(profile.time) / 2.75));
   const maxSessionSets = maxSessionSetsForTimeV2(profile.time);
   const painZone = String(profile?.painZone || "Ninguna");
   const shouldSubstitutePain = painZone !== "Ninguna" && Number(profile?.painLevel || 0) >= 4;
@@ -2477,8 +2554,7 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
   plan.forEach(day => {
     (day.exercises || []).forEach(e => {
       const cap = maxSetsForExerciseV2(e, goal, level, daysCount, isDeload);
-      const minS = isDeload ? 1 : 2;
-      e.sets = Math.max(minS, Math.min(cap, Number(e.sets) || 3));
+      e.sets = Math.max(MIN_SETS_PER_EXERCISE_V2, Math.min(cap, Number(e.sets) || 3));
     });
   });
 
@@ -2504,11 +2580,34 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     const target = matchesFocusGroupV2(group, focus) ? Math.min(band[1], baseTarget + 2) : baseTarget;
     const ceiling = isDeload ? Math.max(2, Math.round(target * 0.7)) : Math.min(band[1], Math.max(target, band[0]));
     let current = entries.reduce((s, item) => s + (Number(item.ex.sets) || 0), 0);
-    const minS = isDeload ? 1 : 2;
+    const minS = MIN_SETS_PER_EXERCISE_V2;
 
     while (current > ceiling) {
       const reducible = entries.filter(item => (Number(item.ex.sets) || 0) > minS);
-      if (!reducible.length) break;
+      if (!reducible.length) {
+        // Todas las variantes ya están en 2 series y el grupo sigue sobre el techo: se retira la variante
+        // más redundante (porción repetida en la semana y no protegida), sin bajar del objetivo.
+        const portionCount = {};
+        entries.forEach(item => { portionCount[item.ex.portion] = (portionCount[item.ex.portion] || 0) + 1; });
+        const removable = entries
+          .filter(item => current - (Number(item.ex.sets) || 0) >= target)
+          .filter(item => portionCount[item.ex.portion] > 1 || !PROTECTED_PORTIONS_V2.has(item.ex.portion))
+          .filter(item => (item.day.exercises || []).length > 3)
+          .filter(item => !isOnlyPatternInWeekV2(plan, item.ex))
+          .sort((a, b) => {
+            const dup = (portionCount[b.ex.portion] > 1 ? 1 : 0) - (portionCount[a.ex.portion] > 1 ? 1 : 0);
+            if (dup) return dup;
+            const aIso = a.ex.mechanics === "multiarticular" ? 1 : 0, bIso = b.ex.mechanics === "multiarticular" ? 1 : 0;
+            if (aIso !== bIso) return aIso - bIso;
+            return (b.day.exercises || []).length - (a.day.exercises || []).length;
+          });
+        if (!removable.length) break;
+        const r = removable[0];
+        r.day.exercises.splice(r.day.exercises.indexOf(r.ex), 1);
+        entries.splice(entries.indexOf(r), 1);
+        current -= Number(r.ex.sets) || 0;
+        continue;
+      }
       // Reducir primero ejercicios con más series; en empate, monoarticulares/sóleo antes que multiarticulares
       reducible.sort((a, b) => {
         const diffSets = (Number(b.ex.sets) || 0) - (Number(a.ex.sets) || 0);
@@ -2528,133 +2627,148 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     }
   });
 
-  // Paso 2: Expansión automática por porción/patrón complementario (anti-5-series)
-  if (!isDeload) {
-    const majorExpansionOrder = ["Pecho", "Pierna anterior", "Pierna posterior/glúteo", "Espalda", "Hombro"];
-    grouped = collectGrouped();
-
-    majorExpansionOrder.forEach(group => {
-      const entries = grouped[group];
-      if (!entries || !entries.length) return;
-      const band = volumeBandForGoalV2(goal, group);
-      if (!band[1]) return;
-
-      let target = nonlinearVolumeTargetV2(band, level, readinessFactor);
-      if (matchesFocusGroupV2(group, focus)) target = Math.min(band[1], target + 2);
-
-      // En Hombro considerar el estímulo indirecto real de presses de pecho y remos (deltoidEmg2020)
-      if (group === "Hombro") {
-        const indirectHombro = Math.max(0, (initialEffective.effective["Hombro"] || 0) - (initialEffective.direct["Hombro"] || 0));
-        const directNeed = Math.max(6, target - Math.round(indirectHombro * 0.75));
-        target = Math.min(target, directNeed);
-      }
-
-      const maxWithoutExpansion = entries.reduce(
-        (s, item) => s + maxSetsForExerciseV2(item.ex, goal, level, daysCount, false),
-        0
-      );
-
-      // Expandir cuando el techo sin expansión no alcanza el target (en vez de inflar un solo ejercicio a 5s)
-      if (maxWithoutExpansion < target && daysCount >= 2) {
-        const deficit = target - maxWithoutExpansion;
-        const maxAdditions = Math.min(2, Math.ceil(deficit / 3));
-        let addedCount = 0;
-
-        // Ordenar días compatibles con menos carga de sesión primero
-        const candidateDays = plan
-          .map((day, dIdx) => ({ day, dIdx }))
-          .filter(({ day }) => isGroupCompatibleWithSessionV2(group, day.title))
-          .sort((a, b) => {
-            const aCount = (a.day.exercises || []).filter(x => x.group === group).length;
-            const bCount = (b.day.exercises || []).filter(x => x.group === group).length;
-            if (aCount !== bCount) return aCount - bCount;
-            return dayTotalSetsV2(a.day) - dayTotalSetsV2(b.day);
-          });
-
-        for (const { day } of candidateDays) {
-          if (addedCount >= maxAdditions) break;
-          if ((day.exercises || []).length >= maxExpandedEx) continue;
-          const curDaySets = dayTotalSetsV2(day);
-          if (curDaySets + 2 > maxSessionSets) continue;
-
-          const usedDayNames = new Set((day.exercises || []).map(x => x.group + "::" + x.name));
-          const usedDayPP = new Set((day.exercises || []).map(x => x.pattern + "::" + x.portion));
-          const preferred = COMPLEMENTARY_PATTERNS_BY_GROUP_V2[group] || [];
-          const candidate = pickComplementaryForGroupV2(
-            group, profile, usedDayNames, usedWeekNames, usedDayPP, shouldSubstitutePain, preferred
-          );
-          if (!candidate) continue;
-
-          const newEx = makeExerciseFromLibraryV2(candidate, { goal, level, weekIndex });
-          const cap = maxSetsForExerciseV2(newEx, goal, level, daysCount, false);
-          const roomSets = maxSessionSets - curDaySets;
-          newEx.sets = Math.max(2, Math.min(cap, Math.min(3, roomSets)));
-          newEx.loadLevel = periodizationForWeekV2(goal, weekIndex).loadLevel;
-          newEx.weekIndex = weekIndex;
-          newEx.planGoal = goal;
-          newEx.planLevel = level;
-          newEx.variantBlock = Math.floor(weekIndex / 2) + 1;
-          newEx.sourceVariant = day.exercises?.[0]?.sourceVariant || day.title;
-          newEx.expandedComplementary = true;
-          newEx.restrictionNote = exerciseRestrictionNoteV2(newEx, profile);
-
-          day.exercises.push(newEx);
-          usedWeekNames.add(newEx.group + "::" + newEx.name);
-          addedCount += 1;
-        }
-      }
+  // Paso 2: completar el volumen semanal objetivo de cada grupo.
+  // Primero se llevan los ejercicios existentes a 3 series; si aún falta, se agrega una VARIANTE distinta
+  // (otra porción o patrón, en el día compatible con menos trabajo de ese grupo) con 2-3 series.
+  // Así no se deja corto el volumen ni se repite el mismo ejercicio con muchas series.
+  const SMALL_GROUPS_V2 = new Set(["Bíceps", "Tríceps", "Gemelos"]);
+  const targetFor = (group, eff) => {
+    const band = volumeBandForGoalV2(goal, group);
+    if (!band[1]) return null;
+    let target = nonlinearVolumeTargetV2(band, level, readinessFactor);
+    if (matchesFocusGroupV2(group, focus)) target = Math.min(band[1], target + 2);
+    // Abdomen: recibe mucho trabajo indirecto de los multiarticulares; basta el extremo bajo de la banda.
+    if (group === "Abdomen") target = band[0];
+    if (isDeload) target = Math.max(2, Math.round(target * 0.6));
+    // Mínimo directo para grupos pequeños: el trabajo indirecto de los multiarticulares no reemplaza toda la variedad.
+    const minDirect = SMALL_GROUPS_V2.has(group) ? Math.min(target, isDeload ? 2 : Math.max(3, Math.round(band[0] / 2))) : 0;
+    return { band, target, minDirect };
+  };
+  const groupsInPlan = () => {
+    const gs = new Set();
+    plan.forEach(day => (day.exercises || []).forEach(e => gs.add(e.group)));
+    ["Pecho", "Espalda", "Pierna anterior", "Pierna posterior/glúteo", "Hombro", "Bíceps", "Tríceps", "Gemelos"].forEach(g => {
+      if (plan.some(day => isGroupCompatibleWithSessionV2(g, day.title))) gs.add(g);
     });
+    return [...gs];
+  };
+  const blocked = new Set();
+  let guardFill = 0;
+  while (guardFill++ < 200) {
+    const eff = calculateEffectiveWeeklySetsV2(plan);
+    // Elegir el grupo con mayor déficit relativo (énfasis primero en empate)
+    let pick = null;
+    for (const group of groupsInPlan()) {
+      if (blocked.has(group)) continue;
+      const t = targetFor(group, eff);
+      if (!t) continue;
+      const effective = eff.effective[group] || 0;
+      const direct = eff.direct[group] || 0;
+      let deficit = Math.max(t.target - effective, t.minDirect - direct);
+      if (group === "Hombro" && direct >= 6) {
+        // deltoidEmg2020: los presses y remos ya estimulan el deltoides; con 6 series directas basta la parte faltante.
+        deficit = Math.min(deficit, Math.max(0, t.target - effective));
+      }
+      if (deficit < 1) continue;
+      const rel = deficit / Math.max(1, t.target) + (matchesFocusGroupV2(group, focus) ? 0.25 : 0);
+      if (!pick || rel > pick.rel) pick = { group, rel };
+    }
+    if (!pick) break;
+    const group = pick.group;
+
+    // a) subir a 3 series un ejercicio existente del grupo
+    const entries = [];
+    plan.forEach((day, dIdx) => (day.exercises || []).forEach(ex => { if (ex.group === group) entries.push({ ex, day, dIdx }); }));
+    const growable = entries
+      .filter(item => (Number(item.ex.sets) || 0) < maxSetsForExerciseV2(item.ex, goal, level, daysCount, isDeload) && dayTotalSetsV2(item.day) < maxSessionSets)
+      .filter(item => dayGroupFractionalSetsV2(item.day, group) + 1 <= PER_SESSION_MUSCLE_CAP_V2)
+      .sort((x, y) => {
+        const d = (Number(x.ex.sets) || 0) - (Number(y.ex.sets) || 0);
+        if (d) return d;
+        if (group === "Gemelos") {
+          const xs = x.ex.pattern === "calf_straight_knee" ? 0 : 1, ys = y.ex.pattern === "calf_straight_knee" ? 0 : 1;
+          if (xs !== ys) return xs - ys;
+        }
+        const xm = x.ex.mechanics === "multiarticular" ? 0 : 1, ym = y.ex.mechanics === "multiarticular" ? 0 : 1;
+        if (xm !== ym) return xm - ym;
+        return dayTotalSetsV2(x.day) - dayTotalSetsV2(y.day);
+      });
+    if (growable.length) { growable[0].ex.sets += 1; continue; }
+
+    // b) agregar una variante distinta en un día compatible con espacio
+    const candidateDays = plan
+      .map((day, dIdx) => ({ day, dIdx }))
+      .filter(({ day }) => isGroupCompatibleWithSessionV2(group, day.title))
+      .filter(({ day }) => (day.exercises || []).length < maxExpandedEx && dayTotalSetsV2(day) + MIN_SETS_PER_EXERCISE_V2 <= maxSessionSets)
+      .filter(({ day }) => dayGroupFractionalSetsV2(day, group) + MIN_SETS_PER_EXERCISE_V2 <= PER_SESSION_MUSCLE_CAP_V2)
+      .sort((x, y) => {
+        const xc = (x.day.exercises || []).filter(e => e.group === group).length;
+        const yc = (y.day.exercises || []).filter(e => e.group === group).length;
+        if (xc !== yc) return xc - yc;
+        return dayTotalSetsV2(x.day) - dayTotalSetsV2(y.day);
+      });
+    let added = false;
+    for (const { day } of candidateDays) {
+      const usedDayNames = new Set((day.exercises || []).map(x => x.group + "::" + x.name));
+      const usedDayPP = new Set((day.exercises || []).map(x => x.pattern + "::" + x.portion));
+      const candidate = pickComplementaryForGroupV2(
+        group, profile, usedDayNames, usedWeekNames, usedDayPP, shouldSubstitutePain, COMPLEMENTARY_PATTERNS_BY_GROUP_V2[group] || []
+      );
+      if (!candidate) continue;
+      const newEx = makeExerciseFromLibraryV2(candidate, { goal, level, weekIndex });
+      hydrateExerciseV2(newEx, { goal, level, weekIndex });
+      newEx.sets = MIN_SETS_PER_EXERCISE_V2;
+      newEx.loadLevel = periodizationForWeekV2(goal, weekIndex).loadLevel;
+      newEx.weekIndex = weekIndex;
+      newEx.planGoal = goal;
+      newEx.planLevel = level;
+      newEx.variantBlock = Math.floor(weekIndex / 2) + 1;
+      newEx.sourceVariant = day.exercises?.[0]?.sourceVariant || day.title;
+      newEx.expandedComplementary = true;
+      newEx.restrictionNote = exerciseRestrictionNoteV2(newEx, profile);
+      day.exercises.push(newEx);
+      usedWeekNames.add(newEx.group + "::" + newEx.name);
+      added = true;
+      break;
+    }
+    if (added) continue;
+
+    // c) sin espacio en la sesión: tomar series de un grupo que ya está sobre su objetivo
+    //    (o retirar una variante sobrante) en un día compatible; la siguiente vuelta usa ese espacio.
+    let moved = false;
+    for (const day of plan.filter(day => isGroupCompatibleWithSessionV2(group, day.title) && dayGroupFractionalSetsV2(day, group) + 1 <= PER_SESSION_MUSCLE_CAP_V2)) {
+      const ownGrowable = (day.exercises || []).some(ex => ex.group === group && (Number(ex.sets) || 0) < maxSetsForExerciseV2(ex, goal, level, daysCount, isDeload));
+      const needSlot = !ownGrowable && (day.exercises || []).length >= maxExpandedEx;
+      const donors = (day.exercises || [])
+        .filter(ex => ex.group !== group)
+        .map(ex => {
+          const t = targetFor(ex.group, eff);
+          if (!t) return null;
+          const sets = Number(ex.sets) || 0;
+          const surplus = (eff.effective[ex.group] || 0) - t.target;
+          const removeWhole = needSlot || sets <= MIN_SETS_PER_EXERCISE_V2;
+          const loss = removeWhole ? sets : 1;
+          if (surplus < loss || (eff.direct[ex.group] || 0) - loss < t.minDirect) return null;
+          if (removeWhole && isOnlyPatternInWeekV2(plan, ex)) return null;
+          return { ex, surplus, removeWhole };
+        })
+        .filter(Boolean)
+        .sort((x, y) => y.surplus - x.surplus);
+      if (!donors.length) continue;
+      const d = donors[0];
+      if (d.removeWhole) day.exercises.splice(day.exercises.indexOf(d.ex), 1);
+      else d.ex.sets -= 1;
+      moved = true;
+      break;
+    }
+    if (!moved) blocked.add(group);
   }
 
-  // Paso 3: Reparto simétrico round-robin dentro de los topes (<=4 multi, <=3 mono/core)
+  // Paso 3: notas de dosis y reglas finas por grupo
   grouped = collectGrouped();
-  const postExpandEffective = calculateEffectiveWeeklySetsV2(plan);
-
   Object.entries(grouped).forEach(([group, entries]) => {
     const band = volumeBandForGoalV2(goal, group);
     if (!band[1]) return;
-    let target = nonlinearVolumeTargetV2(band, level, readinessFactor);
-    if (matchesFocusGroupV2(group, focus)) target = Math.min(band[1], target + 2);
-
-    if (group === "Hombro") {
-      const indirectHombro = Math.max(0, (postExpandEffective.effective["Hombro"] || 0) - (postExpandEffective.direct["Hombro"] || 0));
-      target = Math.min(target, Math.max(6, target - Math.round(indirectHombro * 0.75)));
-    }
-
-    let current = entries.reduce((s, item) => s + (Number(item.ex.sets) || 0), 0);
-
-    if (!isDeload && current < target) {
-      let remaining = target - current;
-      let guard = 0;
-      while (remaining > 0 && guard < 40) {
-        guard += 1;
-        const growable = entries.filter(item => {
-          const cap = maxSetsForExerciseV2(item.ex, goal, level, daysCount, false);
-          return (Number(item.ex.sets) || 0) < cap && dayTotalSetsV2(item.day) < maxSessionSets;
-        });
-        if (!growable.length) break;
-
-        // Round-robin equilibrado: primero el de menor número de series, luego multiarticular, luego día con menos carga
-        growable.sort((a, b) => {
-          const diffSets = (Number(a.ex.sets) || 0) - (Number(b.ex.sets) || 0);
-          if (diffSets !== 0) return diffSets;
-          if (group === "Gemelos") {
-            const aStraight = a.ex.pattern === "calf_straight_knee" ? 0 : 1;
-            const bStraight = b.ex.pattern === "calf_straight_knee" ? 0 : 1;
-            if (aStraight !== bStraight) return aStraight - bStraight;
-          }
-          const aMech = a.ex.mechanics === "multiarticular" ? 0 : 1;
-          const bMech = b.ex.mechanics === "multiarticular" ? 0 : 1;
-          if (aMech !== bMech) return aMech - bMech;
-          const diffDay = dayTotalSetsV2(a.day) - dayTotalSetsV2(b.day);
-          if (diffDay !== 0) return diffDay;
-          return a.dIdx - b.dIdx;
-        });
-
-        growable[0].ex.sets += 1;
-        remaining -= 1;
-      }
-    }
 
     // Regla Kinoshita 2023: en Gemelos, rodilla extendida nunca debe tener menos series que rodilla flexionada
     if (group === "Gemelos") {
@@ -2664,7 +2778,7 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
         const minStraight = Math.min(...straight.map(x => Number(x.ex.sets) || 0));
         bent.forEach(b => {
           if ((Number(b.ex.sets) || 0) > minStraight) {
-            b.ex.sets = Math.max(isDeload ? 1 : 2, minStraight);
+            b.ex.sets = Math.max(MIN_SETS_PER_EXERCISE_V2, minStraight);
           }
         });
       }
@@ -2831,6 +2945,9 @@ function trainingEngineV2(days, level, goal, focus = "general", profile = {}, we
  * ---------------------------------------------------------------------------- */
 
 const PrimeBiomechanicsV2 = {
+  PER_SESSION_MUSCLE_CAP_V2,
+  MIN_SETS_PER_EXERCISE_V2,
+  dayGroupFractionalSetsV2,
   BIOMECH_ENGINE_VERSION,
   BIOMECH_EVIDENCE_VERSION,
   INDIRECT_SET_FACTOR,

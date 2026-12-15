@@ -1,4 +1,4 @@
-const CACHE_NAME = "prime-os-v3.6";
+const CACHE_NAME = "prime-os-v3.7";
 
 const STATIC_ASSETS = [
   "./",
