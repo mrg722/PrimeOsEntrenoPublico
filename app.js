@@ -46,6 +46,10 @@ const EVIDENCE_REGISTRY=[
 {source:"PubMed / PeerJ",type:"Ensayo controlado aleatorizado",year:2024,title:"Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations",id:"PMID 38274324 · DOI 10.7717/peerj.16777",url:"https://pubmed.ncbi.nlm.nih.gov/38274324/",use:"Parar por completo una semana a mitad del programa no cambió la hipertrofia pero empeoró la fuerza: la descarga reduce volumen sin dejar de entrenar."},
 {source:"PubMed / Med Sci Sports Exerc",type:"Ensayo controlado aleatorizado",year:2011,title:"Exercise dosing to retain resistance training adaptations in young and older adults",id:"PMID 21131862 · DOI 10.1249/MSS.0b013e318207c15d",url:"https://pubmed.ncbi.nlm.nih.gov/21131862/",use:"Un tercio (y hasta un noveno) de la dosis mantuvo la hipertrofia en jóvenes, pero no en mayores de 60: base de la descarga y del mantenimiento."},
 {source:"PubMed / Sports Med",type:"Revisión",year:2017,title:"A Review of the Acute Effects and Long-Term Adaptations of Single- and Multi-Joint Exercises during Resistance Training",id:"PMID 27677913 · DOI 10.1007/s40279-016-0627-5",url:"https://pubmed.ncbi.nlm.nih.gov/27677913/",use:"En brazos, sumar monoarticulares a un programa de multiarticulares no dio más tamaño ni fuerza a largo plazo; útiles para lumbares o desequilibrios."},
+{source:"PubMed / J Strength Cond Res",type:"Ensayo intra-sujeto",year:2025,title:"Pectoralis Clavicular and Sternocostal Thicknesses Increase Similarly in Response to One and Three Sets of Pec Deck Resistance Training in Untrained Young Men",id:"PMID 40266636 · DOI 10.1519/JSC.0000000000005045",url:"https://pubmed.ncbi.nlm.nih.gov/40266636/",use:"Las aperturas (pec deck) hicieron crecer por igual la porción clavicular y la esternocostal del pectoral; 1 y 3 series dieron resultados similares en principiantes."},
+{source:"PubMed / J Strength Cond Res",type:"Ensayo controlado aleatorizado",year:2026,title:"Comparison of Muscle Hypertrophy and Strength Adaptations Induced by Back Squat and Leg Extension Resistance Exercises",id:"PMID 41379528 · DOI 10.1519/JSC.0000000000005338",url:"https://pubmed.ncbi.nlm.nih.gov/41379528/",use:"En 63 mujeres: la extensión de piernas hizo crecer más el recto femoral y la sentadilla, más el vasto lateral distal. Base para combinar ambos patrones."},
+{source:"PubMed / J Strength Cond Res",type:"Ensayo intra-sujeto (resonancia)",year:2026,title:"Regional Hypertrophy of the Gluteal Muscles Is Task-Specific: Differential Responses to 10 Weeks of Hip Extension Versus Hip Abduction Training",id:"PMID 42842490 · DOI 10.1519/JSC.0000000000005701",url:"https://pubmed.ncbi.nlm.nih.gov/42842490/",use:"La extensión de cadera creció más el glúteo mayor (sobre todo distal) y no el medio/menor; la abducción creció el glúteo mayor proximal y algo el medio/menor."},
+{source:"PubMed / J Sports Sci",type:"Ensayo intra-sujeto (resonancia)",year:2026,title:"Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training",id:"PMID 42829982 · DOI 10.1080/02640414.2026.2741751",url:"https://pubmed.ncbi.nlm.nih.gov/42829982/",use:"El curl inclinado favoreció al bíceps braquial y el predicador al braquial y braquiorradial; el total de flexores del codo fue similar."},
 ];
 const EVIDENCE_DATABASES=[
 {name:"PubMed / MEDLINE",url:"https://pubmed.ncbi.nlm.nih.gov/",role:"Búsqueda principal de literatura biomédica, ensayos, revisiones y meta-análisis."},
@@ -67,7 +71,8 @@ const EVIDENCE_KEYS={
  fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246",
  perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291 · PMID 32824894",
  weeklyDose2017:"PMID 27433992",frequency2019:"PMID 30558493",exerciseVariation2014:"PMID 24832974",variedExercises2025:"PMID 39388663",
- setsStrength2009:"PMID 19661829",setsHypertrophy2010:"PMID 20300012",weeklySets2017:"PMID 28755103",timeEfficient2021:"PMID 34125411",deload2024:"PMID 38274324",maintenance2011:"PMID 21131862",singleMultiJoint2017:"PMID 27677913"
+ setsStrength2009:"PMID 19661829",setsHypertrophy2010:"PMID 20300012",weeklySets2017:"PMID 28755103",timeEfficient2021:"PMID 34125411",deload2024:"PMID 38274324",maintenance2011:"PMID 21131862",singleMultiJoint2017:"PMID 27677913",
+ pecDeck2025:"PMID 40266636",quadSquatLE2026:"PMID 41379528",gluteRegional2026:"PMID 42842490",elbowFlexors2026:"PMID 42829982"
 };
 const EVIDENCE_IMPACT={
  marcoGeneral:{fuentes:["acsm2026","bjsm2023"],porQue:"Marco general de prescripción de fuerza en adultos sanos y validez de múltiples configuraciones."},
@@ -85,6 +90,7 @@ const EVIDENCE_IMPACT={
  variedadRegional:{fuentes:["variation2022", "regionalVar2021", "exerciseVariation2014", "variedExercises2025", "inclineBench2020", "deltoidEmg2020"],porQue:"Combinar patrones y porciones complementarias por grupo muscular favorece la cobertura regional sin variación aleatoria ni redundancia; en fuerza prima la especificidad."},
  longitudMuscularBiarticular:{fuentes:["rectusFemoris2021", "hamstringsLength2021", "tricepsOverhead2023", "calvesLength2023"],porQue:"Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."},
  volumenPorSesion:{fuentes:["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026"],porQue:"Conclusión de la evidencia: no hay un número fijo de series por ejercicio ni de ejercicios por músculo. Manda el volumen semanal de cada músculo (weeklyDose2017, weeklySets2017, dose2026), que sale del objetivo, el nivel y la semana del bloque; repartirlo en más o menos días rinde parecido (frequency2019). Por ejercicio, 2-3 series dan la mayor parte del beneficio y 4-6 no difieren de 2-3 (setsStrength2009, setsHypertrophy2010), y en una misma sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo). Por eso el motor sube primero cada ejercicio a 3 series, luego suma una variante que aporte un patrón o porción nueva (exerciseVariation2014, variedExercises2025) y solo si aún falta volumen llega a 4 series en multiarticulares (3 en aislamiento y en principiantes). Con poco tiempo prioriza multiarticulares con más series (timeEfficient2021, singleMultiJoint2017) y en la descarga reduce volumen sin dejar de entrenar (deload2024, maintenance2011)."},
+ coberturaRegional:{fuentes:["inclineBench2020","pecDeck2025","quadSquatLE2026","rectusFemoris2021","gluteRegional2026","gluteHipThrust2023","hamstringsLength2021","elbowFlexors2026","tricepsOverhead2023","calvesLength2023","deltoidEmg2020","squatDepth2019","variation2022","singleMultiJoint2017","acsm2026"],porQue:"Cada región muscular con evidencia se cubre sin redundancia: pectoral clavicular y esternocostal (inclineBench2020, pecDeck2025), vastos y recto femoral (quadSquatLE2026, rectusFemoris2021), glúteo mayor y medio (gluteRegional2026, gluteHipThrust2023), isquios por flexión de rodilla (hamstringsLength2021), bíceps, braquial y braquiorradial (elbowFlexors2026), cabeza larga del tríceps (tricepsOverhead2023) y gastrocnemio (calvesLength2023). Las regiones con solo biomecánica o EMG se cubren con menor exigencia, y no se inventan dosis por porción."},
  coberturaArticular:{fuentes:["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],porQue:"Asegura equilibrio articular y cobertura de abductores (glúteo medio), aductores y las tres cabezas del deltoides, corrigiendo sinergistas reales."}
 };
 function evidenceRefsFromImpact(paramKeys){
@@ -853,7 +859,7 @@ function exercisesFor(type,level,focus,context={}){
 
 function performanceSignal(exercise,previousWeekIndex){
   if(previousWeekIndex<0)return{signal:"Sin datos previos",action:"Establece línea base y registra RIR.",confidence:"baja"};
-  const previous=state.sessions.filter(s=>Number(String(s.week||"").replace(/\D/g,""))===previousWeekIndex+1);
+  const previous=sessionsOfCurrentBlock().filter(s=>Number(String(s.week||"").replace(/\D/g,""))===previousWeekIndex+1);
   const same=previous.flatMap(s=>s.exercises||[]).filter(e=>e.name===exercise.name&&e.group===exercise.group);
   const sets=same.flatMap(e=>e.sets||[]).filter(x=>x.done&&Number(x.reps)>0);
   if(!sets.length)return{signal:"Sin datos previos",action:"Registra peso, repeticiones y RIR para ajustar la próxima semana.",confidence:"baja"};
@@ -931,20 +937,25 @@ function trainingEngine(days,level,goal,focus,profile,weekIndex,distribution){
   plan.forEach(day=>(day.exercises||[]).forEach(e=>e.effectiveWeeklyDose=Number((effective.effective[e.group]||0).toFixed(1))));
   return plan;
 }
-function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule){
+function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule,opts={}){
   state=normalizeStateShape(state);
   const n=Math.max(1,Math.min(6,Number(days)||3)),selected=getDistribution(n,distribution);
   const rawSchedule=Array.isArray(weekdaySchedule)?weekdaySchedule:state.ui?.generator?.weekdaySchedule||state.planMeta?.weekdaySchedule;
   const normalizedSchedule=normalizeWeekdaySchedule(rawSchedule,n);
   if(Array.isArray(rawSchedule)&&rawSchedule.length!==n)throw new Error(`INVALID_WEEKDAY_COUNT:${rawSchedule.length}/${n}`);
   const schedule=normalizedSchedule.length===n?normalizedSchedule:defaultWeekdaySchedule(n);
-  if(state.sessions.length&&!confirm("Ya existen sesiones registradas. La regeneración cambiará la planificación actual, pero conservará el historial. ¿Continuar?"))return false;
+  if(!opts.silent&&state.sessions.length&&!confirm("Ya existen sesiones registradas. La regeneración cambiará la planificación actual, pero conservará el historial. ¿Continuar?"))return false;
   const profile={...state.profile,days:String(n),level,goal,focus,distribution:selected.value,weekdaySchedule:schedule};
   const concurrentCardio=concurrentCardioPlan(goal,schedule,level,profile);
   const nextPlanMeta={
     days:n,level,goal,focus,distribution:selected.value,distributionLabel:selected.label,weekdaySchedule:schedule,generated:true,
     concurrentCardio,
     engine:"Evidence Training Engine 2026",evidenceVersion:EVIDENCE_VERSION,programLengthWeeks:6,
+    engineVersion:ROUTINE_ENGINE_VERSION,
+    blockId:opts.blockId||("b"+Date.now().toString(36)),
+    generatedAt:opts.generatedAt||new Date().toISOString(),
+    adoptLegacySessions:Boolean(opts.adoptLegacySessions),
+    progressionApplied:opts.progressionApplied||{},
     evidenceModel:{
       directSetFactor:1,indirectSetFactor:INDIRECT_SET_FACTOR,
       autoregulation:"RIR + rendimiento registrado",volumeProgression:"Sólo en semanas 3 y 5 y sólo si existe rendimiento registrado; una serie por grupo como máximo por transición.",
@@ -972,9 +983,16 @@ function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule){
     return false;
   }
   state.profile=profile;
+  nextPlanMeta.routineFingerprint=routineFingerprint(generatedRoutine);
   state.planMeta=nextPlanMeta;
   state.weeks=generatedWeeks;
   state.routine=generatedRoutine;
+  if(opts.keepSelection){
+    state.selectedWeek=opts.keepSelection.week;state.selectedDay=opts.keepSelection.day;
+    if(!generatedRoutine[state.selectedWeek])state.selectedWeek="Semana 1";
+    if(!generatedRoutine[state.selectedWeek]?.[state.selectedDay])state.selectedDay=WEEKDAYS_ES[schedule[0]]||"Lunes";
+    saveState();return true;
+  }
   state.ui=state.ui||{};
   state.ui.register=state.ui.register||{};
   state.ui.register.editingSessionId=null;
@@ -990,6 +1008,160 @@ function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule){
   state.ui.register.weekday=schedule[0]??0;
   saveState();return true;
 }
+// ---------------------------------------------------------------------------
+// Versión del motor, bloque de entrenamiento y migración de rutinas guardadas
+// ---------------------------------------------------------------------------
+const ROUTINE_ENGINE_VERSION=(BIOMECH&&BIOMECH.BIOMECH_ENGINE_VERSION)||"4.0.0";
+function routineFingerprint(routine){
+  // Huella de la parte editable (nombres, grupos y series) para saber si el usuario cambió la rutina a mano.
+  const parts=[];
+  Object.keys(routine||{}).sort().forEach(w=>Object.keys(routine[w]||{}).sort().forEach(d=>(routine[w][d]?.exercises||[]).forEach(e=>parts.push(w+"|"+d+"|"+e.group+"|"+e.name+"|"+e.sets))));
+  let h=0;const str=parts.join(";");
+  for(let i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0;}
+  return parts.length+":"+(h>>>0).toString(36);
+}
+/** Sesiones del bloque actual: las que llevan su blockId o, en rutinas migradas, las antiguas sin bloque. */
+function sessionsOfCurrentBlock(){
+  const meta=state.planMeta||{},all=state.sessions||[];
+  if(!meta.blockId)return all;
+  return all.filter(s=>s.blockId?s.blockId===meta.blockId:Boolean(meta.adoptLegacySessions));
+}
+function slimRoutineForBackup(routine){
+  // Copia sin trazas de evidencia (se recalculan al restaurar) para no llenar el almacenamiento local.
+  const copy=JSON.parse(JSON.stringify(routine||{}));
+  Object.values(copy).forEach(week=>Object.values(week||{}).forEach(day=>(day?.exercises||[]).forEach(e=>{delete e.evidenceTrace;delete e.evidenceRefs;})));
+  return copy;
+}
+function migrateRoutineEngineIfNeeded(){
+  const meta=state.planMeta||{};
+  // Sólo rutinas creadas por el motor (las importadas desde Excel no se tocan).
+  if(!BIOMECH||!meta.generated||!meta.engine||meta.engineVersionPinned)return false;
+  if(meta.engineVersion===ROUTINE_ENGINE_VERSION)return false;
+  const days=Math.max(1,Math.min(6,Number(meta.days||state.profile?.days||3)));
+  const backup={at:new Date().toISOString(),fromVersion:meta.engineVersion||"anterior",planMeta:JSON.parse(JSON.stringify(meta)),weeks:(state.weeks||[]).slice(),routine:slimRoutineForBackup(state.routine)};
+  const keep={week:state.selectedWeek,day:state.selectedDay};
+  const hadManualEdits=meta.routineFingerprint?meta.routineFingerprint!==routineFingerprint(state.routine):null;
+  let ok=false;
+  try{
+    ok=generateRoutine(days,meta.level||"Intermedio",meta.goal||"Salud general",meta.focus||"general",meta.distribution||defaultDistributionForDays(days),meta.weekdaySchedule,
+      {silent:true,keepSelection:keep,blockId:meta.blockId,generatedAt:meta.generatedAt,adoptLegacySessions:!meta.blockId||meta.adoptLegacySessions,progressionApplied:meta.progressionApplied});
+  }catch(err){console.warn("Prime OS: no se pudo actualizar la rutina al motor nuevo.",err);ok=false;}
+  if(!ok)return false;
+  state.routineBackup=backup;
+  state.ui=state.ui||{};
+  state.ui.routineMigration={from:backup.fromVersion,to:ROUTINE_ENGINE_VERSION,at:backup.at,dismissed:false,hadManualEdits};
+  try{saveState();}catch(err){
+    // Sin espacio para el respaldo: se conserva la rutina nueva y se avisa sin respaldo.
+    delete state.routineBackup;state.ui.routineMigration.noBackup=true;
+    try{saveState();}catch(_e){}
+  }
+  return true;
+}
+function restoreRoutineBackup(){
+  const b=state.routineBackup;
+  if(!b||!b.routine)return false;
+  state.routine=b.routine;
+  state.weeks=b.weeks&&b.weeks.length?b.weeks:state.weeks;
+  state.planMeta={...b.planMeta,engineVersionPinned:true};
+  delete state.routineBackup;
+  if(state.ui?.routineMigration)state.ui.routineMigration={...state.ui.routineMigration,restored:true,dismissed:true};
+  normalizeImportedState(state);
+  saveState();
+  return true;
+}
+function routineMigrationBanner(){
+  const m=state.ui?.routineMigration;
+  if(!m||m.dismissed)return "";
+  const canRestore=Boolean(state.routineBackup?.routine);
+  return `<div class="decision green routine-migration"><strong>Tu rutina se actualizó al motor nuevo (${escapeHtml(m.to)}).</strong><br><span class="small-muted">Se mantuvieron tus días, objetivo, nivel y enfoque. Ahora cada músculo cubre sus regiones (por ejemplo pecho superior e inferior, cabeza larga del tríceps, glúteo medio) sin repetir el mismo ejercicio el mismo día. Tu historial de sesiones no cambió.${m.hadManualEdits===false?"":canRestore?" Si habías editado ejercicios a mano, puedes recuperar la versión anterior.":""}${canRestore?"":" No había espacio para guardar la versión anterior."}</span><div class="actions-row"><button type="button" class="primary" id="migrationOkBtn">Entendido</button>${canRestore?`<button type="button" class="ghost" id="migrationRestoreBtn">Restaurar rutina anterior</button>`:""}</div></div>`;
+}
+function attachMigrationBanner(box){
+  box.querySelector("#migrationOkBtn")?.addEventListener("click",()=>{state.ui.routineMigration.dismissed=true;saveState();renderAll();});
+  box.querySelector("#migrationRestoreBtn")?.addEventListener("click",()=>{
+    if(!confirm("¿Volver a la rutina anterior? Perderás la cobertura por regiones del motor nuevo (puedes volver a generarla cuando quieras desde Crear rutina)."))return;
+    restoreRoutineBackup();renderAll();
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Progresión condicional de volumen en vivo (semanas 3 y 5)
+// Las 6 semanas se generan juntas, así que al generarlas aún no hay registros de la semana previa.
+// La serie extra se decide cuando el usuario llega a la semana 3 o 5 y ya registró la semana 2 o 4
+// de ESTE bloque (Schoenfeld 2017 dosis; volumeProgression2025: añadir sólo con buen rendimiento).
+// ---------------------------------------------------------------------------
+function applyLiveVolumeProgression(weekName){
+  const meta=state.planMeta||{};
+  if(!meta.generated)return false;
+  const weekIndex=Math.max(0,Number(String(weekName||"").match(/\d+/)?.[0]||1)-1);
+  const goal=meta.goal||"Salud general",phase=periodizationForWeek(goal,weekIndex);
+  if(!phase.volumeProgression||weekIndex<1)return false;
+  meta.progressionApplied=meta.progressionApplied||{};
+  if(meta.progressionApplied[weekName])return false;
+  const block=sessionsOfCurrentBlock();
+  const prevName="Semana "+weekIndex;
+  if(!block.some(s=>s.week===prevName))return false;           // aún no hay datos de la semana previa
+  if(block.some(s=>s.week===weekName))return false;            // la semana ya empezó: no se cambia lo planificado
+  const week=state.routine?.[weekName];if(!week)return false;
+  const days=Object.entries(week).filter(([k,d])=>WEEKDAYS_ES.includes(k)&&!d?.isRestDay&&(d?.exercises||[]).length);
+  const plan=days.map(([,d])=>d);
+  const added={},direct={};
+  plan.forEach(day=>(day.exercises||[]).forEach(e=>{direct[e.group]=(direct[e.group]||0)+(Number(e.sets)||0);if(e.volumeProgression)added[e.group]=true;}));
+  const changes=[];
+  const isDeload=phase.volumeFactor<0.8;
+  plan.forEach(day=>(day.exercises||[]).forEach(e=>{
+    const signal=performanceSignal(e,weekIndex-1);
+    e.progression=signal;
+    e.loadGuide=signal.confidence==="baja"?"Usa el RIR objetivo y registra la ejecución; la siguiente progresión depende de tus datos.":signal.action;
+    const band=volumeBandForGoal(goal,e.group);
+    if(signal.signal!=="Rendimiento utilizable"||!band[1]||added[e.group])return;
+    if((direct[e.group]||0)>=band[1])return;
+    const cap=BIOMECH?BIOMECH.maxSetsForExerciseV2(e,goal,meta.level||"Intermedio",plan.length,isDeload):4;
+    if((Number(e.sets)||0)>=cap)return;
+    if(BIOMECH&&BIOMECH.dayGroupFractionalSetsV2(day,e.group)+1>BIOMECH.PER_SESSION_MUSCLE_CAP_V2)return;
+    e.sets=(Number(e.sets)||1)+1;added[e.group]=true;direct[e.group]+=1;
+    e.volumeProgression="Se añadió 1 serie porque en la semana anterior registraste buen rendimiento con el RIR objetivo y el grupo sigue bajo su techo semanal.";
+    changes.push(e.group);
+  }));
+  meta.progressionApplied[weekName]={at:new Date().toISOString(),groups:changes};
+  state.planMeta=meta;
+  saveState();
+  return changes.length>0;
+}
+
+// ---------------------------------------------------------------------------
+// Informe de cumplimiento por músculo y región (semana seleccionada)
+// ---------------------------------------------------------------------------
+function weekPlanForReport(weekName){
+  const week=state.routine?.[weekName]||{};
+  return Object.entries(week).filter(([k,d])=>WEEKDAYS_ES.includes(k)&&!d?.isRestDay&&(d?.exercises||[]).length).map(([k,d])=>({title:d.title||k,exercises:d.exercises||[]}));
+}
+function coverageReportForWeek(weekName){
+  if(!BIOMECH||typeof BIOMECH.buildCoverageReportV2!=="function")return null;
+  const plan=weekPlanForReport(weekName);if(!plan.length)return null;
+  const weekIndex=Math.max(0,Number(String(weekName||"").match(/\d+/)?.[0]||1)-1);
+  const meta=state.planMeta||{};
+  return BIOMECH.buildCoverageReportV2(plan,{goal:meta.goal||"Salud general",level:meta.level||"Intermedio",weekIndex,focus:meta.focus||"general",profile:state.profile||{}});
+}
+const COVERAGE_STATUS_LABEL={"en rango":"En rango","cerca del objetivo":"Cerca del objetivo","corto":"Bajo el rango","alto":"Sobre el rango","sobre rango por regiones":"Algo alto por cubrir regiones","sobre rango por trabajo indirecto":"Alto solo por trabajo indirecto"};
+const REGION_STATUS_LABEL={"directa":"Directa","indirecta":"Indirecta","baja":"Baja","sin cobertura":"Sin estímulo"};
+const TIER_LABEL={A:"Hipertrofia regional medida",B:"Biomecánica / EMG",C:"Indirecta suficiente"};
+function coverageReportHtml(weekName){
+  const rep=coverageReportForWeek(weekName);
+  if(!rep)return "";
+  const fmt=n=>Number(n||0).toLocaleString("es-CL",{maximumFractionDigits:1});
+  const inBand=rep.groups.filter(g=>g.status!=="corto"&&g.status!=="alto").length;
+  const onTarget=rep.groups.filter(g=>g.status==="en rango"||g.status.startsWith("sobre rango por")).length;
+  const missing=rep.uncovered.length;
+  const summary=`${inBand} de ${rep.groups.length} músculos dentro de su rango (${onTarget} en el objetivo) · ${missing?`${missing} región${missing===1?"":"es"} sin cubrir del todo`:"todas las regiones con estímulo"}${rep.isDeload?" · semana de descarga":""}`;
+  const rows=rep.groups.map(g=>{
+    const regions=g.regions.map(r=>`<li><strong>${escapeHtml(r.label)}</strong> · ${escapeHtml(REGION_STATUS_LABEL[r.status]||r.status)} (${fmt(r.direct)} directas${r.indirect?` + ${fmt(r.indirect)} indirectas`:""})${r.exercises.length?` · ${escapeHtml(r.exercises.join(", "))}`:""}<br><span class="small-muted">${escapeHtml(TIER_LABEL[r.tier]||"")}: ${escapeHtml(r.certeza||"")}</span></li>`).join("");
+    return `<details class="preview-evidence-details coverage-group" data-status="${escapeHtml(g.status)}"><summary>${escapeHtml(g.group)} · ${fmt(g.effective)} series efectivas (objetivo ${g.target}, rango ${g.band[0]}-${g.ceiling}) · ${escapeHtml(COVERAGE_STATUS_LABEL[g.status]||g.status)}</summary><div class="preview-evidence-body"><p class="small-muted">${fmt(g.direct)} directas + ${fmt(g.indirect)} indirectas (los multiarticulares cuentan 0,5 para los músculos que asisten).</p><ul class="evidence-trace-list">${regions}</ul></div></details>`;
+  }).join("");
+  const warnings=rep.warnings.length?`<ul class="evidence-trace-list">${rep.warnings.map(w=>`<li>${escapeHtml(String(w.text).replace(/(\d)\.(\d)/g,"$1,$2"))}</li>`).join("")}</ul>`:"";
+  const timeNote=rep.timeLimited&&(rep.uncovered.length||rep.groups.some(g=>g.status==="corto"))?`<p class="small-muted"><strong>El tiempo disponible no alcanza para todo.</strong> Con más minutos por sesión o más días, el motor completa las regiones y el volumen que faltan.</p>`:"";
+  return `<details class="preview-evidence-details coverage-report" id="coverageReport"><summary>Cumplimiento de ${escapeHtml(weekName)}: ${escapeHtml(summary)}</summary><div class="preview-evidence-body"><p class="small-muted">Cada músculo se revisa por regiones con evidencia: hipertrofia regional medida (p. ej. extensión de piernas para el recto femoral, abducción para el glúteo medio), biomecánica o EMG. No se inventan dosis por porción: el volumen se fija por músculo y se reparte entre variantes distintas.</p>${timeNote}${warnings}${rows}</div></details>`;
+}
+
 function syncRegisterToPlanner(){
   const r=ensureRegistrationState();
   if(r.editingSessionId)return r;
@@ -1120,7 +1292,7 @@ function go(view){
   $("#weekSelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#daySelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#addWeekBtn")?.classList.toggle("context-hidden",!(showPlannerSelectors&&!state.planMeta?.generated));
-  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 41 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
+  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Revisa series, historial y recomendaciones."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 45 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
   $("#pageTitle").textContent=titles[view]?.[0]||"Prime OS"; $("#pageSubtitle").textContent=titles[view]?.[1]||""; $("#sidebar")?.classList.remove("open"); document.body.classList.remove("mobile-menu-open"); renderAll();
 }
 function bindLaunch(){const l=$("#launchScreen"),b=$("#launchBtn"); if(sessionStorage.getItem("prime_os_public_launch_seen")==="1")l?.classList.add("hidden");else document.body.classList.add("launch-active"); b?.addEventListener("click",()=>{sessionStorage.setItem("prime_os_public_launch_seen","1");l.classList.add("hidden");document.body.classList.remove("launch-active");});}
@@ -1599,6 +1771,7 @@ function attachRoutineExerciseAdder(box){
 function renderRoutine(){
   ensureGeneratedRoutineIntegrity();
   ensurePlannerSelection();
+  applyLiveVolumeProgression(state.selectedWeek);
   const day=currentDayObj(), box=$("#routineList"); if(!box)return;
   const hasAnyRoutine=Object.values(state.routine||{}).some(week=>Object.values(week||{}).some(item=>(item?.exercises||[]).length>0));
   if(!hasAnyRoutine){
@@ -1614,7 +1787,8 @@ function renderRoutine(){
   const body=day.isRestDay
     ? `${cardioBanner}<div class="decision"><strong>${escapeHtml(state.selectedDay)} es un día de descanso en esta planificación.</strong><br><span class="small-muted">La sesión está disponible en el día marcado como Entrenamiento.</span></div>`
     : `${cardioBanner}${routineExerciseAdder()}${rows||`<div class="warning card"><strong>Este día no tiene ejercicios.</strong><span>La rutina generada se puede reparar desde el motor.</span></div>`}`;
-  box.innerHTML=header+body;
+  box.innerHTML=routineMigrationBanner()+header+coverageReportHtml(state.selectedWeek)+body;
+  attachMigrationBanner(box);
   if(!day.isRestDay){
     attachRoutineExerciseAdder(box);
     attachLibraryEvents(box,"routine");
@@ -2002,7 +2176,8 @@ function saveSession(){
   const id=useIndex>=0?state.sessions[useIndex].id:Date.now();
   const sessionPayload={
     id,draftKey:draftKey(),date:new Date().toLocaleString("es-CL"),performedDate:r.performedDate,performedDay:weekdayLabel(r.performedDate),
-    week:r.week,weekId:r.week,day:r.sessionKey,plannedDay:r.sessionKey,title:day.title,modality:r.modality,sessionKey:r.sessionKey,exercises
+    week:r.week,weekId:r.week,day:r.sessionKey,plannedDay:r.sessionKey,title:day.title,modality:r.modality,sessionKey:r.sessionKey,exercises,
+    blockId:(useIndex>=0&&state.sessions[useIndex].blockId)||state.planMeta?.blockId||null
   };
   if(useIndex>=0)state.sessions[useIndex]=sessionPayload;else state.sessions.unshift(sessionPayload);
   state.ui.register.editingSessionId=null;
@@ -2333,6 +2508,7 @@ function bindControls(){
 function renderAll(){
   state=normalizeStateShape(state);
   ensureGeneratedRoutineIntegrity();
+  [state.selectedWeek,state.ui?.register?.week].filter(Boolean).forEach(w=>applyLiveVolumeProgression(w));
   applyTheme(state.ui?.theme||"azul");
   renderSelectors();
   fillProfile();
@@ -2348,7 +2524,21 @@ function renderAll(){
 }
 function initPwaInstall(){
   if("serviceWorker" in navigator && (location.protocol==="https:" || location.protocol==="http:")){
-    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    // Actualización sin caché: se revisa el service worker al abrir, al volver a la pestaña y al enfocar;
+    // cuando una versión nueva toma el control, la página se recarga una sola vez.
+    const hadController=Boolean(navigator.serviceWorker.controller);
+    let reloading=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(!hadController||reloading)return;
+      reloading=true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>{
+      const check=()=>{reg.update().catch(()=>{});};
+      check();
+      document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});
+      window.addEventListener("focus",check);
+    }).catch(()=>{});
   }
   const btn=$("#installAppBtn");
   let deferredPrompt=null;
@@ -2374,4 +2564,4 @@ function initPwaInstall(){
     if(btn)btn.hidden=true;
   });
 }
-document.addEventListener("DOMContentLoaded",()=>{bindLaunch();bindNav();bindControls();renderAll();initPwaInstall();});
+document.addEventListener("DOMContentLoaded",()=>{bindLaunch();bindNav();bindControls();migrateRoutineEngineIfNeeded();renderAll();initPwaInstall();});

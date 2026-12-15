@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  const DATA_URL = "data/evidencia-resumenes.json?v=41";
+  const DATA_URL = "data/evidencia-resumenes.json?v=45";
 
   const TOPIC_LABELS = {
     marco: "Marco general",
@@ -765,9 +765,12 @@
 
     const caption = grafico.anotacion || grafico.nota || defaultChartCaption(grafico);
     const isConceptual = !!CONCEPTUAL_CHARTS[grafico.tipo];
-    const disclaimer = isConceptual
-      ? "Esquema conceptual ilustrativo (no cifras exactas del estudio)"
-      : "Valores ilustrativos (no cifras exactas del estudio)";
+    const fromStudy = grafico.datos === "estudio";
+    const disclaimer = fromStudy
+      ? "Datos del estudio: cifras reportadas por los autores (redondeadas)"
+      : isConceptual
+        ? "Gráfico ilustrativo: esquema conceptual, no cifras del estudio"
+        : "Gráfico ilustrativo: orden relativo, no cifras exactas del estudio";
 
     return (
       '<div class="evidence-chart-box">' +

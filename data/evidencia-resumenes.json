@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "proposito": "Resúmenes amigables de las 41 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
+    "proposito": "Resúmenes amigables de las 45 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
     "autor": "Prime OS",
-    "version": "2026-12-15",
+    "version": "2026-12-15c",
     "comoSeUsa": "Cada entrada se une al EVIDENCE_REGISTRY existente por su campo 'key', que coincide con las claves de EVIDENCE_KEYS en app.js. NO se modifica el registro original: se añade este archivo como capa de contenido.",
-    "aviso": "Las 41 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
+    "aviso": "Las 45 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
     "licencia": "Texto original redactado para Prime OS. No reproduce los artículos."
   },
   "fuentes": [
@@ -23,7 +23,8 @@
       "verificado": true,
       "grafico": {
         "tipo": "marco",
-        "nota": "Diagrama de 3 anillos: volumen, intensidad, frecuencia, con la zona de solape marcada como 'donde funciona casi todo'."
+        "nota": "Diagrama de 3 anillos: volumen, intensidad, frecuencia, con la zona de solape marcada como 'donde funciona casi todo'.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -73,7 +74,8 @@
             100
           ]
         ],
-        "anotacion": "La curva se aplana: el beneficio por serie extra baja."
+        "anotacion": "La curva se aplana: el beneficio por serie extra baja.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -109,7 +111,8 @@
             64
           ]
         ],
-        "nota": "Valores ilustrativos del orden relativo, no cifras del estudio."
+        "nota": "Valores ilustrativos del orden relativo, no cifras del estudio.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -182,7 +185,8 @@
             ]
           ]
         },
-        "anotacion": "La curva de fuerza es mucho más plana."
+        "anotacion": "La curva de fuerza es mucho más plana.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -218,7 +222,8 @@
             70
           ]
         ],
-        "nota": "Orden relativo ilustrativo."
+        "nota": "Orden relativo ilustrativo.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -239,7 +244,8 @@
         "izquierda": "Al fallo",
         "derecha": "Sin fallo",
         "inclinacion": 0.05,
-        "nota": "Prácticamente equilibrada."
+        "nota": "Prácticamente equilibrada.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -262,7 +268,8 @@
           1.5,
           3
         ],
-        "nota": "Zona de partida típica; se ajusta al ejercicio y al objetivo."
+        "nota": "Zona de partida típica; se ajusta al ejercicio y al objetivo.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -335,7 +342,8 @@
           ]
         },
         "x": "Semana",
-        "y": "Fuerza relativa"
+        "y": "Fuerza relativa",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -363,7 +371,8 @@
             100
           ]
         ],
-        "nota": "Diferencia pequeña cuando el volumen semanal se iguala."
+        "nota": "Diferencia pequeña cuando el volumen semanal se iguala.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -391,7 +400,8 @@
             30
           ]
         },
-        "x": "Repeticiones por serie"
+        "x": "Repeticiones por serie",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -427,7 +437,8 @@
             76
           ]
         ],
-        "nota": "Tendencia relativa en ganancias de fuerza del ejercicio."
+        "nota": "Tendencia relativa en ganancias de fuerza del ejercicio.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -449,7 +460,8 @@
           "Proximidad a la sesión de fuerza",
           "Volumen de cardio"
         ],
-        "nota": "Zona verde: separado y moderado. Zona ámbar: mucho volumen pegado a la sesión."
+        "nota": "Zona verde: separado y moderado. Zona ámbar: mucho volumen pegado a la sesión.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -476,7 +488,8 @@
         "salidas": [
           "Puedes empezar",
           "Consulta antes"
-        ]
+        ],
+        "datos": "ilustrativo"
       }
     },
     {
@@ -494,7 +507,8 @@
       "verificado": true,
       "grafico": {
         "tipo": "curva-suave",
-        "nota": "Comparación entre una curva continua y una escalera de escalones, para enseñar por qué el motor usa la primera."
+        "nota": "Comparación entre una curva continua y una escalera de escalones, para enseñar por qué el motor usa la primera.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -567,7 +581,8 @@
           ]
         },
         "x": "Semana",
-        "y": "Rendimiento"
+        "y": "Rendimiento",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -595,7 +610,8 @@
             94
           ]
         ],
-        "nota": "Diferencia menor de lo que suele asumirse."
+        "nota": "Diferencia menor de lo que suele asumirse.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -622,7 +638,8 @@
             "Volumen mantenido",
             96
           ]
-        ]
+        ],
+        "datos": "ilustrativo"
       }
     },
     {
@@ -645,7 +662,8 @@
           "Intensidad",
           "Frecuencia"
         ],
-        "nota": "Tres curvas que se aplanan en puntos distintos."
+        "nota": "Tres curvas que se aplanan en puntos distintos.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -695,7 +713,8 @@
             98
           ]
         ],
-        "anotacion": "Forma ilustrativa: cada serie extra en la misma sesión aporta menos."
+        "anotacion": "Forma ilustrativa: cada serie extra en la misma sesión aporta menos.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -727,7 +746,8 @@
             101
           ]
         ],
-        "nota": "Orden relativo ilustrativo en cuádriceps y bíceps."
+        "nota": "Orden relativo ilustrativo en cuádriceps y bíceps.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -759,7 +779,8 @@
             84
           ]
         ],
-        "nota": "Orden relativo ilustrativo, no cifras del estudio."
+        "nota": "Orden relativo ilustrativo, no cifras del estudio.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -787,7 +808,8 @@
             55
           ]
         ],
-        "nota": "Ilustrativo: el grupo que variaba creció en todas las zonas medidas."
+        "nota": "Ilustrativo: el grupo que variaba creció en todas las zonas medidas.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -815,7 +837,8 @@
             35
           ]
         ],
-        "nota": "Ilustrativo: solo la extensión hizo crecer todas sus regiones."
+        "nota": "Ilustrativo: solo la extensión hizo crecer todas sus regiones.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -851,7 +874,8 @@
             22
           ]
         ],
-        "nota": "Aumento de volumen ×10 (%): 6,2 vs 2,7 y 6,7 vs 2,2."
+        "nota": "Aumento de volumen ×10 (%): 6,2 vs 2,7 y 6,7 vs 2,2.",
+        "datos": "estudio"
       }
     },
     {
@@ -879,7 +903,8 @@
             9
           ]
         ],
-        "nota": "Aumento del volumen de isquiosurales (%)."
+        "nota": "Aumento del volumen de isquiosurales (%).",
+        "datos": "estudio"
       }
     },
     {
@@ -907,7 +932,8 @@
             13.9
           ]
         ],
-        "nota": "Aumento del volumen total del tríceps (%)."
+        "nota": "Aumento del volumen total del tríceps (%).",
+        "datos": "estudio"
       }
     },
     {
@@ -943,7 +969,8 @@
             0.6
           ]
         ],
-        "nota": "Aumento de volumen (%)."
+        "nota": "Aumento de volumen (%).",
+        "datos": "estudio"
       }
     },
     {
@@ -979,7 +1006,8 @@
             100
           ]
         ],
-        "nota": "Ilustrativo: igual fuerza, más pecho superior con inclinado."
+        "nota": "Ilustrativo: igual fuerza, más pecho superior con inclinado.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1000,7 +1028,8 @@
         "izquierda": "Hip thrust",
         "derecha": "Sentadilla",
         "inclinacion": 0.03,
-        "nota": "Crecimiento de glúteo prácticamente igual."
+        "nota": "Crecimiento de glúteo prácticamente igual.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1032,7 +1061,8 @@
             3
           ]
         ],
-        "nota": "Activación aproximada (% de la contracción máxima) en Campos 2020."
+        "nota": "Activación aproximada (% de la contracción máxima) en Campos 2020.",
+        "datos": "estudio"
       }
     },
     {
@@ -1074,7 +1104,8 @@
             96
           ]
         ],
-        "anotacion": "Forma ilustrativa: más series suman, con rendimientos decrecientes."
+        "anotacion": "Forma ilustrativa: más series suman, con rendimientos decrecientes.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1106,7 +1137,8 @@
             100
           ]
         ],
-        "nota": "Orden relativo ilustrativo con volumen igualado, no cifras del estudio."
+        "nota": "Orden relativo ilustrativo con volumen igualado, no cifras del estudio.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1134,7 +1166,8 @@
             2
           ]
         ],
-        "nota": "Cabezas del cuádriceps con hipertrofia significativa (de 4)."
+        "nota": "Cabezas del cuádriceps con hipertrofia significativa (de 4).",
+        "datos": "estudio"
       }
     },
     {
@@ -1155,7 +1188,8 @@
         "izquierda": "Ejercicios rotados",
         "derecha": "Ejercicios fijos",
         "inclinacion": 0.0,
-        "nota": "Hipertrofia y fuerza similares en ambos grupos."
+        "nota": "Hipertrofia y fuerza similares en ambos grupos.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1187,7 +1221,8 @@
             155
           ]
         ],
-        "nota": "Fuerza relativa a 1 serie; 4-6 no difirió de 2-3 (ilustrativo)."
+        "nota": "Fuerza relativa a 1 serie; 4-6 no difirió de 2-3 (ilustrativo).",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1219,7 +1254,8 @@
             0.44
           ]
         ],
-        "nota": "Tamaño del efecto en hipertrofia según el estudio."
+        "nota": "Tamaño del efecto en hipertrofia según el estudio.",
+        "datos": "estudio"
       }
     },
     {
@@ -1251,7 +1287,8 @@
             1.01
           ]
         ],
-        "nota": "Tamaño del efecto en fuerza (antes vs después)."
+        "nota": "Tamaño del efecto en fuerza (antes vs después).",
+        "datos": "estudio"
       }
     },
     {
@@ -1279,7 +1316,8 @@
             60
           ]
         ],
-        "nota": "Prioridad relativa con poco tiempo (ilustrativo)."
+        "nota": "Prioridad relativa con poco tiempo (ilustrativo).",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1315,7 +1353,8 @@
             100
           ]
         ],
-        "nota": "Ilustrativo: igual músculo, menos fuerza con la pausa."
+        "nota": "Ilustrativo: igual músculo, menos fuerza con la pausa.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1347,7 +1386,8 @@
             70
           ]
         ],
-        "nota": "Ilustrativo: músculo mantenido según grupo."
+        "nota": "Ilustrativo: músculo mantenido según grupo.",
+        "datos": "ilustrativo"
       }
     },
     {
@@ -1368,7 +1408,156 @@
         "izquierda": "Solo multiarticulares",
         "derecha": "Multi + aislamiento",
         "inclinacion": 0.0,
-        "nota": "Brazos: resultados similares a largo plazo."
+        "nota": "Brazos: resultados similares a largo plazo.",
+        "datos": "ilustrativo"
+      }
+    },
+    {
+      "key": "pecDeck2025",
+      "pmid": "40266636",
+      "orden": 42,
+      "etiqueta": "Aperturas: todo el pectoral",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "En 15 hombres sin experiencia, 12 semanas de aperturas en máquina (pec deck) hicieron crecer la porción clavicular (superior) y la esternocostal (media-inferior) en proporción similar. Hacer 1 o 3 series dio resultados parecidos.",
+      "queSignifica": "Las aperturas no trabajan solo un pecho aislado: estimulan todo el pectoral. Agregarlas cubre ambas porciones.",
+      "comoLoUsaPrimeOS": "El mapa anatómico cuenta las aperturas como estímulo directo para pectoral clavicular y esternocostal, y evita repetir dos aperturas cuando ya están cubiertas.",
+      "queNoDice": "Fue en principiantes y con ecografía; no compara aperturas con press inclinado ni dice que basten para personas entrenadas.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "datos": "estudio",
+        "series": [
+          [
+            "Clavicular · 1 serie",
+            17
+          ],
+          [
+            "Clavicular · 3 series",
+            18
+          ],
+          [
+            "Esternocostal · 1 serie",
+            21
+          ],
+          [
+            "Esternocostal · 3 series",
+            21
+          ]
+        ],
+        "nota": "Aumento del grosor muscular (%) según el estudio."
+      }
+    },
+    {
+      "key": "quadSquatLE2026",
+      "pmid": "41379528",
+      "orden": 43,
+      "etiqueta": "Sentadilla y extensión: dos estímulos",
+      "tema": "seleccion",
+      "icono": "balanza",
+      "queDice": "En 63 mujeres sin experiencia, 8 semanas: la extensión de piernas hizo crecer más el recto femoral en sus tres zonas; la sentadilla en Smith hizo crecer más el vasto lateral en su zona distal.",
+      "queSignifica": "Para el cuádriceps completo conviene combinar un ejercicio tipo sentadilla o prensa con una extensión de rodilla.",
+      "comoLoUsaPrimeOS": "El motor exige cobertura directa de vastos y recto femoral cuando entrenas pierna: si falta uno, agrega o cambia una variante que lo cubra.",
+      "queNoDice": "Solo mujeres jóvenes no entrenadas y 8 semanas; no midió los otros vastos.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "datos": "estudio",
+        "series": [
+          [
+            "Recto femoral medio · extensión",
+            12.3
+          ],
+          [
+            "Recto femoral medio · sentadilla",
+            5.7
+          ],
+          [
+            "Vasto lateral distal · sentadilla",
+            18.2
+          ],
+          [
+            "Vasto lateral distal · extensión",
+            11.2
+          ]
+        ],
+        "nota": "Aumento del grosor muscular (%) según el estudio."
+      }
+    },
+    {
+      "key": "gluteRegional2026",
+      "pmid": "42842490",
+      "orden": 44,
+      "etiqueta": "Glúteo: extensión vs abducción",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "En 17 adultos, 10 semanas con una pierna haciendo extensión de cadera en polea y la otra abducción: la extensión creció más el glúteo mayor (9% vs 5%, sobre todo la parte baja) y casi nada el glúteo medio y menor; la abducción creció la parte alta del glúteo mayor y algo el medio/menor.",
+      "queSignifica": "El glúteo tiene zonas que responden distinto: una bisagra o hip thrust no reemplaza a la abducción, y al revés.",
+      "comoLoUsaPrimeOS": "El mapa separa glúteo mayor y glúteo medio/menor; si entrenas glúteo, el motor busca cubrir ambos.",
+      "queNoDice": "Estudio pequeño, con ejercicios en polea; no dice cuántas series necesita cada zona.",
+      "certeza": "baja",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "datos": "estudio",
+        "series": [
+          [
+            "Glúteo mayor · extensión",
+            9
+          ],
+          [
+            "Glúteo mayor · abducción",
+            5
+          ],
+          [
+            "Glúteo medio/menor · extensión",
+            2
+          ],
+          [
+            "Glúteo medio/menor · abducción",
+            4
+          ]
+        ],
+        "nota": "Aumento del área de sección (%) según el estudio."
+      }
+    },
+    {
+      "key": "elbowFlexors2026",
+      "pmid": "42829982",
+      "orden": 45,
+      "etiqueta": "Curl inclinado vs predicador",
+      "tema": "seleccion",
+      "icono": "balanza",
+      "queDice": "En 21 personas sin experiencia, 12 semanas con un brazo en curl inclinado y otro en predicador: el inclinado creció más el bíceps braquial (22% vs 19%) y el predicador más el braquial (21% vs 17%) y el braquiorradial (18% vs 14%). El total de flexores del codo fue similar.",
+      "queSignifica": "Los flexores del codo no son un solo músculo: variar entre curl inclinado y predicador (o martillo) reparte mejor el estímulo.",
+      "comoLoUsaPrimeOS": "El mapa separa bíceps braquial, braquial y braquiorradial, y el motor prefiere variantes que cubran el que tiene menos estímulo.",
+      "queNoDice": "Diferencias pequeñas a moderadas y en principiantes; no hay una dosis óptima por cabeza.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "datos": "estudio",
+        "series": [
+          [
+            "Bíceps · inclinado",
+            22.1
+          ],
+          [
+            "Bíceps · predicador",
+            18.9
+          ],
+          [
+            "Braquial · predicador",
+            21.1
+          ],
+          [
+            "Braquial · inclinado",
+            17.1
+          ]
+        ],
+        "nota": "Aumento de volumen muscular (%) según el estudio."
       }
     }
   ]

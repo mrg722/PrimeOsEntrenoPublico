@@ -10,8 +10,8 @@
 
 
 
-const BIOMECH_ENGINE_VERSION = "3.1.0";
-const BIOMECH_EVIDENCE_VERSION = "2026-12-14";
+const BIOMECH_ENGINE_VERSION = "4.0.0";
+const BIOMECH_EVIDENCE_VERSION = "2026-12-15";
 const INDIRECT_SET_FACTOR = 0.5;
 
 const MUSCLES_V2 = [
@@ -153,6 +153,50 @@ const NEW_EVIDENCE_ENTRIES = [
     id: "PMID 27677913 · DOI 10.1007/s40279-016-0627-5",
     url: "https://pubmed.ncbi.nlm.nih.gov/27677913/",
     use: "En brazos, sumar monoarticulares a un programa de multiarticulares no dio más tamaño ni fuerza a largo plazo; útiles para lumbares o desequilibrios."
+  },
+  {
+    key: "pecDeck2025",
+    source: "PubMed / J Strength Cond Res",
+    type: "Ensayo intra-sujeto",
+    year: 2025,
+    authors: "Pinto MD, Ughini C, Nunes JP, Cadore EL, Pinto RS",
+    title: "Pectoralis Clavicular and Sternocostal Thicknesses Increase Similarly in Response to One and Three Sets of Pec Deck Resistance Training in Untrained Young Men",
+    id: "PMID 40266636 · DOI 10.1519/JSC.0000000000005045",
+    url: "https://pubmed.ncbi.nlm.nih.gov/40266636/",
+    use: "Las aperturas (pec deck) hicieron crecer por igual la porción clavicular y la esternocostal del pectoral; 1 y 3 series dieron resultados similares en principiantes."
+  },
+  {
+    key: "quadSquatLE2026",
+    source: "PubMed / J Strength Cond Res",
+    type: "Ensayo controlado aleatorizado",
+    year: 2026,
+    authors: "Kassiano W, Costa B, Kunevaliki G, et al., Cyrino ES",
+    title: "Comparison of Muscle Hypertrophy and Strength Adaptations Induced by Back Squat and Leg Extension Resistance Exercises",
+    id: "PMID 41379528 · DOI 10.1519/JSC.0000000000005338",
+    url: "https://pubmed.ncbi.nlm.nih.gov/41379528/",
+    use: "En 63 mujeres: la extensión de piernas hizo crecer más el recto femoral y la sentadilla, más el vasto lateral distal. Base para combinar ambos patrones."
+  },
+  {
+    key: "gluteRegional2026",
+    source: "PubMed / J Strength Cond Res",
+    type: "Ensayo intra-sujeto (resonancia)",
+    year: 2026,
+    authors: "Attarieh P, Nunes JP, Khani S, et al., Shahrbanian S",
+    title: "Regional Hypertrophy of the Gluteal Muscles Is Task-Specific: Differential Responses to 10 Weeks of Hip Extension Versus Hip Abduction Training",
+    id: "PMID 42842490 · DOI 10.1519/JSC.0000000000005701",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42842490/",
+    use: "La extensión de cadera creció más el glúteo mayor (sobre todo distal) y no el medio/menor; la abducción creció el glúteo mayor proximal y algo el medio/menor."
+  },
+  {
+    key: "elbowFlexors2026",
+    source: "PubMed / J Sports Sci",
+    type: "Ensayo intra-sujeto (resonancia)",
+    year: 2026,
+    authors: "Kobayashi Y, Maeo S, Eihara Y, et al., Isaka T",
+    title: "Exercise-specific preferential hypertrophy of individual elbow flexor muscles after incline versus preacher dumbbell curl training",
+    id: "PMID 42829982 · DOI 10.1080/02640414.2026.2741751",
+    url: "https://pubmed.ncbi.nlm.nih.gov/42829982/",
+    use: "El curl inclinado favoreció al bíceps braquial y el predicador al braquial y braquiorradial; el total de flexores del codo fue similar."
   },
   {
     key: "perSession2026",
@@ -311,7 +355,11 @@ const NEW_EVIDENCE_KEYS = {
   timeEfficient2021: "PMID 34125411",
   deload2024: "PMID 38274324",
   maintenance2011: "PMID 21131862",
-  singleMultiJoint2017: "PMID 27677913"
+  singleMultiJoint2017: "PMID 27677913",
+  pecDeck2025: "PMID 40266636",
+  quadSquatLE2026: "PMID 41379528",
+  gluteRegional2026: "PMID 42842490",
+  elbowFlexors2026: "PMID 42829982"
 };
 
 const NEW_EVIDENCE_IMPACT = {
@@ -326,6 +374,10 @@ const NEW_EVIDENCE_IMPACT = {
   volumenPorSesion: {
     fuentes: ["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026"],
     porQue: "Conclusión de la evidencia: no hay un número fijo de series por ejercicio ni de ejercicios por músculo. Manda el volumen semanal de cada músculo (weeklyDose2017, weeklySets2017, dose2026), que sale del objetivo, el nivel y la semana del bloque; repartirlo en más o menos días rinde parecido (frequency2019). Por ejercicio, 2-3 series dan la mayor parte del beneficio y 4-6 no difieren de 2-3 (setsStrength2009, setsHypertrophy2010), y en una misma sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo). Por eso el motor sube primero cada ejercicio a 3 series, luego suma una variante que aporte un patrón o porción nueva (exerciseVariation2014, variedExercises2025) y solo si aún falta volumen llega a 4 series en multiarticulares (3 en aislamiento y en principiantes). Con poco tiempo prioriza multiarticulares con más series (timeEfficient2021, singleMultiJoint2017) y en la descarga reduce volumen sin dejar de entrenar (deload2024, maintenance2011)."
+  },
+  coberturaRegional: {
+    fuentes: ["inclineBench2020", "pecDeck2025", "quadSquatLE2026", "rectusFemoris2021", "gluteRegional2026", "gluteHipThrust2023", "hamstringsLength2021", "elbowFlexors2026", "tricepsOverhead2023", "calvesLength2023", "deltoidEmg2020", "squatDepth2019", "variation2022", "singleMultiJoint2017", "acsm2026"],
+    porQue: "Cada región muscular con evidencia se cubre sin redundancia: pectoral clavicular y esternocostal (inclineBench2020, pecDeck2025), vastos y recto femoral (quadSquatLE2026, rectusFemoris2021), glúteo mayor y medio (gluteRegional2026, gluteHipThrust2023), isquios por flexión de rodilla (hamstringsLength2021), bíceps, braquial y braquiorradial (elbowFlexors2026), cabeza larga del tríceps (tricepsOverhead2023) y gastrocnemio (calvesLength2023). Las regiones con solo biomecánica o EMG se cubren con menor exigencia, y no se inventan dosis por porción."
   },
   coberturaArticular: {
     fuentes: ["squatDepth2019", "gluteHipThrust2023", "deltoidEmg2020"],
@@ -468,7 +520,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_dominant_unilateral",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "cuadriceps_unilateral",
+        portion: "cuadriceps_vastos",
         homeCompatible: true,
         secondaryGroups: [["Pierna posterior/glúteo", 0.5]]
       }
@@ -482,7 +534,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_dominant_unilateral",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "cuadriceps_unilateral",
+        portion: "cuadriceps_vastos",
         homeCompatible: true,
         secondaryGroups: [["Pierna posterior/glúteo", 0.5]]
       }
@@ -552,7 +604,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_dominant_unilateral",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "cuadriceps_unilateral",
+        portion: "cuadriceps_vastos",
         homeCompatible: true,
         secondaryGroups: [["Pierna posterior/glúteo", 0.5]]
       }
@@ -611,7 +663,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_flexion_seated",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "isquios_longitud_larga",
+        portion: "isquios_flexion_rodilla",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -625,7 +677,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_flexion_seated",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "isquios_longitud_larga",
+        portion: "isquios_flexion_rodilla",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -639,7 +691,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_flexion_prone",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "isquios_rodilla",
+        portion: "isquios_flexion_rodilla",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -653,7 +705,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "knee_flexion_prone",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "isquios_rodilla",
+        portion: "isquios_flexion_rodilla",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -667,7 +719,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_hinge",
         mechanics: "multiarticular",
         biarticular: true,
-        portion: "isquios_gluteo_cadera",
+        portion: "isquios_extension_cadera",
         homeCompatible: true,
         secondaryGroups: [["Espalda", 0.35]]
       }
@@ -681,7 +733,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_hinge",
         mechanics: "multiarticular",
         biarticular: true,
-        portion: "isquios_gluteo_cadera",
+        portion: "isquios_extension_cadera",
         homeCompatible: false,
         secondaryGroups: [["Pierna anterior", 0.5], ["Espalda", 0.35]]
       }
@@ -695,7 +747,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_hinge",
         mechanics: "multiarticular",
         biarticular: true,
-        portion: "isquios_gluteo_cadera",
+        portion: "isquios_extension_cadera",
         homeCompatible: false,
         secondaryGroups: [["Pierna anterior", 0.5], ["Espalda", 0.35], ["Aductores", 0.5]]
       }
@@ -709,7 +761,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_hinge",
         mechanics: "multiarticular",
         biarticular: true,
-        portion: "isquios_gluteo_cadera",
+        portion: "isquios_extension_cadera",
         homeCompatible: true,
         secondaryGroups: [["Espalda", 0.35]]
       }
@@ -723,7 +775,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_hinge",
         mechanics: "multiarticular",
         biarticular: true,
-        portion: "isquios_gluteo_cadera",
+        portion: "isquios_extension_cadera",
         homeCompatible: false,
         secondaryGroups: [["Espalda", 0.35]]
       }
@@ -765,7 +817,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_extension_iso",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "gluteo_aislado",
+        portion: "gluteo_mayor",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -779,7 +831,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_extension_iso",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "gluteo_aislado",
+        portion: "gluteo_mayor",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -793,7 +845,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_abduction",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "gluteo_medio_abductores",
+        portion: "gluteo_medio_menor",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -807,7 +859,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "hip_abduction",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "gluteo_medio_abductores",
+        portion: "gluteo_medio_menor",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -824,7 +876,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_medio",
+        portion: "pectoral_esternocostal",
         homeCompatible: false,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -838,7 +890,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_medio",
+        portion: "pectoral_esternocostal",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -852,7 +904,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "incline_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_superior",
+        portion: "pectoral_clavicular",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -866,7 +918,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_medio",
+        portion: "pectoral_esternocostal",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -880,7 +932,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "incline_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_superior",
+        portion: "pectoral_clavicular",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -894,7 +946,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_adduction",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "pectoral_aislado",
+        portion: "pectoral_esternocostal",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -908,7 +960,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_adduction",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "pectoral_aislado",
+        portion: "pectoral_esternocostal",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -922,7 +974,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_adduction",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "pectoral_aislado",
+        portion: "pectoral_esternocostal",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -936,7 +988,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "incline_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_superior",
+        portion: "pectoral_clavicular",
         homeCompatible: false,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -950,7 +1002,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "horizontal_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "pectoral_medio",
+        portion: "pectoral_esternocostal",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5], ["Hombro", 0.5]]
       }
@@ -967,7 +1019,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "vertical_pull",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "dorsal_vertical",
+        portion: "dorsal_ancho",
         homeCompatible: false,
         secondaryGroups: [["Bíceps", 0.5]]
       }
@@ -981,7 +1033,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "vertical_pull",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "dorsal_vertical",
+        portion: "dorsal_ancho",
         homeCompatible: true,
         secondaryGroups: [["Bíceps", 0.5]]
       }
@@ -1051,7 +1103,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "vertical_pull",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "dorsal_vertical",
+        portion: "dorsal_ancho",
         homeCompatible: true,
         secondaryGroups: [["Bíceps", 0.5]]
       }
@@ -1065,7 +1117,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "shoulder_extension",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "dorsal_aislado",
+        portion: "dorsal_ancho",
         homeCompatible: false,
         secondaryGroups: [["Tríceps", 0.5]]
       }
@@ -1079,7 +1131,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "shoulder_extension",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "dorsal_aislado",
+        portion: "dorsal_ancho",
         homeCompatible: true,
         secondaryGroups: [["Tríceps", 0.5]]
       }
@@ -1096,6 +1148,34 @@ const EXERCISE_LIBRARY_V2 = {
         portion: "espalda_media",
         homeCompatible: true,
         secondaryGroups: [["Bíceps", 0.5], ["Hombro", 0.5]]
+      }
+    ),
+    lib(
+      "Extensión lumbar en banco 45°", "Espalda", "Banco de hiperextensiones", 2, "12-15", "60-90 s",
+      "Trabajo específico de erectores espinales (lumbares) y glúteo.",
+      "Apoya la cadera en el banco, baja con la espalda neutra y sube hasta alinear el tronco con las piernas, sin hiperextender.",
+      "Controla el recorrido; si molesta la zona lumbar, acorta el rango o reemplázalo por bisagra liviana.",
+      {
+        pattern: "back_extension",
+        mechanics: "monoarticular",
+        biarticular: false,
+        portion: "lumbares",
+        homeCompatible: false,
+        secondaryGroups: [["Pierna posterior/glúteo", 0.5]]
+      }
+    ),
+    lib(
+      "Superman / extensión lumbar en el suelo", "Espalda", "Colchoneta", 2, "10-15", "60 s",
+      "Trabajo específico de erectores espinales en casa.",
+      "Boca abajo, eleva pecho y piernas unos centímetros con el cuello neutro y baja controlado.",
+      "Movimiento corto y controlado; evita forzar la extensión.",
+      {
+        pattern: "back_extension",
+        mechanics: "monoarticular",
+        biarticular: false,
+        portion: "lumbares",
+        homeCompatible: true,
+        secondaryGroups: [["Pierna posterior/glúteo", 0.5]]
       }
     )
   ],
@@ -1253,7 +1333,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "elbow_flexion_neutral",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "biceps_general",
+        portion: "biceps_braquial",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1267,7 +1347,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "elbow_flexion_neutral",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "biceps_general",
+        portion: "biceps_braquial",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1281,21 +1361,21 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "elbow_flexion_brachialis",
         mechanics: "monoarticular",
         biarticular: false,
-        portion: "braquial_braquiorradial",
+        portion: "braquial",
         homeCompatible: true,
         secondaryGroups: []
       }
     ),
     lib(
       "Curl predicador", "Bíceps", "Banco predicador o máquina", 3, "10-12", "60-90 s",
-      "Bíceps con apoyo fijo.",
+      "Flexores del codo con apoyo fijo: favorece braquial y braquiorradial.",
       "Apoya brazos y flexiona sin despegar codos.",
       "No hiperextiendas abajo.",
       {
-        pattern: "elbow_flexion_neutral",
+        pattern: "elbow_flexion_preacher",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "biceps_general",
+        portion: "braquial",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1309,7 +1389,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "elbow_flexion_neutral",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "biceps_general",
+        portion: "biceps_braquial",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1323,7 +1403,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "elbow_flexion_stretched",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "biceps_cabeza_larga",
+        portion: "biceps_braquial",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1410,7 +1490,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "triceps_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "triceps_compuesto",
+        portion: "triceps_lateral_medial",
         homeCompatible: false,
         secondaryGroups: [["Pecho", 0.5], ["Hombro", 0.5]]
       }
@@ -1424,7 +1504,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "triceps_push",
         mechanics: "multiarticular",
         biarticular: false,
-        portion: "triceps_compuesto",
+        portion: "triceps_lateral_medial",
         homeCompatible: false,
         secondaryGroups: [["Pecho", 0.5], ["Hombro", 0.5]]
       }
@@ -1455,7 +1535,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "calf_straight_knee",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "gastrocnemio_soleo",
+        portion: "gastrocnemio",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1497,7 +1577,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "calf_straight_knee",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "gastrocnemio_soleo",
+        portion: "gastrocnemio",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1511,7 +1591,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "calf_straight_knee",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "gastrocnemio_soleo",
+        portion: "gastrocnemio",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1525,7 +1605,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "calf_straight_knee",
         mechanics: "monoarticular",
         biarticular: true,
-        portion: "gastrocnemio_soleo",
+        portion: "gastrocnemio",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1542,7 +1622,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_anti_extension",
         mechanics: "core",
         biarticular: false,
-        portion: "core_anterior",
+        portion: "abdomen_antiextension",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1556,7 +1636,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_flexion",
         mechanics: "core",
         biarticular: false,
-        portion: "recto_abdominal",
+        portion: "abdomen_flexion",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1570,7 +1650,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_flexion",
         mechanics: "core",
         biarticular: false,
-        portion: "recto_abdominal",
+        portion: "abdomen_flexion",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1584,7 +1664,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_flexion",
         mechanics: "core",
         biarticular: false,
-        portion: "recto_abdominal",
+        portion: "abdomen_flexion",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1598,7 +1678,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_anti_extension",
         mechanics: "core",
         biarticular: false,
-        portion: "core_anterior",
+        portion: "abdomen_antiextension",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1612,7 +1692,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_anti_rotation",
         mechanics: "core",
         biarticular: false,
-        portion: "oblicuos_estabilidad",
+        portion: "oblicuos_antirrotacion",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1626,7 +1706,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_flexion",
         mechanics: "core",
         biarticular: false,
-        portion: "recto_abdominal",
+        portion: "abdomen_flexion",
         homeCompatible: false,
         secondaryGroups: []
       }
@@ -1640,7 +1720,7 @@ const EXERCISE_LIBRARY_V2 = {
         pattern: "core_anti_rotation",
         mechanics: "core",
         biarticular: false,
-        portion: "oblicuos_estabilidad",
+        portion: "oblicuos_antirrotacion",
         homeCompatible: true,
         secondaryGroups: []
       }
@@ -1856,10 +1936,23 @@ function buildBiomechTraceEntriesV2(e, goal) {
 
   entries.push({
     param: "variedadRegional",
-    value: `${e.pattern || "general"} · ${e.portion || "general"}`,
+    value: `${e.pattern || "general"} · ${ANATOMY_REGIONS_V2[normalizePortionV2(e.portion)]?.label || e.portion || "general"}`,
     fuentes: NEW_EVIDENCE_IMPACT.variedadRegional.fuentes,
     porQue: NEW_EVIDENCE_IMPACT.variedadRegional.porQue
   });
+
+  {
+    const { primary } = exerciseRegionsV2(e);
+    const regionKeys = primary.filter(r => ANATOMY_REGIONS_V2[r]);
+    if (regionKeys.length) {
+      entries.push({
+        param: "coberturaRegional",
+        value: regionKeys.map(r => `${ANATOMY_REGIONS_V2[r].label} (certeza ${ANATOMY_REGIONS_V2[r].tier})`).join(" · "),
+        fuentes: Array.from(new Set(regionKeys.flatMap(r => ANATOMY_REGIONS_V2[r].evidencia))),
+        porQue: NEW_EVIDENCE_IMPACT.coberturaRegional.porQue
+      });
+    }
+  }
 
   if (e.biarticular) {
     entries.push({
@@ -1872,12 +1965,12 @@ function buildBiomechTraceEntriesV2(e, goal) {
 
   entries.push({
     param: "volumenPorSesion",
-    value: `${e.sets || 3} series (${e.mechanics === "monoarticular" || e.mechanics === "core" ? "máx. 3" : "máx. 4"}/ejercicio)`,
+    value: `${e.sets || 3} series (rango habitual ${e.mechanics === "monoarticular" || e.mechanics === "core" ? "2-3" : "2-4"}${e.capRelaxed ? "; +1 por falta de espacio" : ""})`,
     fuentes: NEW_EVIDENCE_IMPACT.volumenPorSesion.fuentes,
     porQue: NEW_EVIDENCE_IMPACT.volumenPorSesion.porQue
   });
 
-  if (["deltoide_lateral", "deltoide_posterior", "gluteo_medio_abductores", "aductores"].includes(e.portion)) {
+  if (["deltoide_lateral", "deltoide_posterior", "gluteo_medio_menor", "aductores"].includes(normalizePortionV2(e.portion))) {
     entries.push({
       param: "coberturaArticular",
       value: `Cobertura directa de ${e.portion}`,
@@ -1942,10 +2035,11 @@ function hydrateExerciseV2(e, context = {}) {
     e.note = e.note || found.recommendation;
     e.baseReps = e.baseReps || found.baseReps || found.reps;
     e.baseRest = e.baseRest || found.baseRest || found.rest;
-    e.pattern = e.pattern || found.pattern;
+    // Patrón y región salen de la biblioteca (fuente única); así un respaldo antiguo queda con etiquetas anatómicas.
+    e.pattern = found.pattern || e.pattern;
     e.mechanics = e.mechanics || found.mechanics;
     if (typeof e.biarticular !== "boolean") e.biarticular = Boolean(found.biarticular);
-    e.portion = e.portion || found.portion;
+    e.portion = found.portion || normalizePortionV2(e.portion);
     if (typeof e.homeCompatible !== "boolean") e.homeCompatible = Boolean(found.homeCompatible);
     if (!Array.isArray(e.secondaryGroups)) {
       e.secondaryGroups = (found.secondaryGroups || []).map(([g, f]) => [g, Number(f)]);
@@ -1961,7 +2055,7 @@ function hydrateExerciseV2(e, context = {}) {
     e.pattern = e.pattern || "general";
     e.mechanics = e.mechanics || "multiarticular";
     if (typeof e.biarticular !== "boolean") e.biarticular = false;
-    e.portion = e.portion || "general";
+    e.portion = normalizePortionV2(e.portion);
     if (typeof e.homeCompatible !== "boolean") e.homeCompatible = true;
     if (!Array.isArray(e.secondaryGroups)) e.secondaryGroups = exerciseSecondaryGroupsV2(e);
   }
@@ -2361,11 +2455,12 @@ const PROTECTED_PORTIONS_V2 = new Set([
   "deltoide_posterior",
   "deltoide_lateral",
   "recto_femoral",
-  "isquios_longitud_larga",
-  "gluteo_medio_abductores",
+  "isquios_flexion_rodilla",
+  "gluteo_medio_menor",
   "aductores",
   "triceps_cabeza_larga",
-  "gastrocnemio_soleo"
+  "gastrocnemio",
+  "pectoral_clavicular"
 ]);
 
 function maxExercisesForTimeV2(time) {
@@ -2413,7 +2508,7 @@ const COMPLEMENTARY_PATTERNS_BY_GROUP_V2 = {
   "Pierna anterior": ["knee_extension", "hip_adduction", "knee_dominant_unilateral", "knee_dominant_bilateral"],
   "Pierna posterior/glúteo": ["knee_flexion_seated", "hip_hinge", "hip_abduction", "hip_extension_bridge", "knee_flexion_prone", "hip_extension_iso"],
   "Gemelos": ["calf_straight_knee", "calf_bent_knee"],
-  "Bíceps": ["elbow_flexion_stretched", "elbow_flexion_brachialis", "elbow_flexion_neutral"],
+  "Bíceps": ["elbow_flexion_stretched", "elbow_flexion_preacher", "elbow_flexion_brachialis", "elbow_flexion_neutral"],
   "Tríceps": ["elbow_extension_overhead", "elbow_extension_neutral", "triceps_push"],
   "Abdomen": ["core_anti_rotation", "core_anti_extension", "core_flexion"]
 };
@@ -2444,7 +2539,7 @@ function exercisesForV2(type, level, focus, context = {}) {
 
     // Cobertura inteligente en Full Body Mix (5d): evitar duplicar porciones ya cubiertas por Upper B / Lower B
     if (sourceType === "Full Body Mix") {
-      if (item.portion === "pectoral_superior" && usedWeekPortions.has("pectoral_superior") && !usedWeekPortions.has("pectoral_aislado")) {
+      if (item.portion === "pectoral_clavicular" && usedWeekPortions.has("pectoral_clavicular") && !usedWeekPortions.has("pattern:horizontal_adduction")) {
         const fly = resolveLibraryExerciseV2("Pecho", "Aperturas en máquina");
         if (fly) item = fly;
       } else if (item.portion === "aductores" && usedWeekPortions.has("aductores")) {
@@ -2496,6 +2591,7 @@ function exercisesForV2(type, level, focus, context = {}) {
     usedDayNames.add(ex.group + "::" + ex.name);
     usedWeekNames.add(ex.group + "::" + ex.name);
     usedWeekPortions.add(ex.portion);
+    usedWeekPortions.add("pattern:" + ex.pattern);
     usedDayPatternPortions.add(ex.pattern + "::" + ex.portion);
     selected.push(ex);
   }
@@ -2632,6 +2728,249 @@ function dayTotalSetsV2(day) {
   return (day.exercises || []).reduce((s, e) => s + (Number(e.sets) || 0), 0);
 }
 
+/* ----------------------------------------------------------------------------
+ * 11. MAPA ANATÓMICO Y COBERTURA REGIONAL
+ * Anatomía (región), patrón de movimiento y evidencia van por separado:
+ * - portion: región anatómica principal del ejercicio (no una estrategia).
+ * - pattern: patrón de movimiento.
+ * - PATTERN_REGIONS_V2: qué regiones recibe cada patrón (principal = 1 serie; secundaria = fracción estimada).
+ * Las fracciones son estimaciones transparentes (perSession2026 advierte que 0,5 no es una
+ * equivalencia fisiológica demostrada); por eso el informe separa series directas de indirectas.
+ * Niveles de certeza:
+ *   A = hipertrofia regional medida (resonancia o ecografía) según el ejercicio.
+ *   B = biomecánica, activación (EMG) o consenso práctico; no hay dosis regional demostrada.
+ *   C = región que basta con cubrir de forma indirecta (agarre, estabilización, sinergistas).
+ * No se inventan dosis por porción: la meta es cobertura suficiente (≥2 series efectivas por región A/B
+ * a la semana, 1 en descarga) con la menor redundancia posible; el volumen total lo define el grupo.
+ * ---------------------------------------------------------------------------- */
+
+const ANATOMY_REGIONS_V2 = {
+  pectoral_clavicular: { label: "Pectoral clavicular (superior)", group: "Pecho", tier: "A", evidencia: ["inclineBench2020", "pecDeck2025"], certeza: "Hipertrofia regional medida (press inclinado y aperturas)." },
+  pectoral_esternocostal: { label: "Pectoral esternocostal (medio e inferior)", group: "Pecho", tier: "A", evidencia: ["inclineBench2020", "pecDeck2025"], certeza: "Hipertrofia regional medida (press plano y aperturas)." },
+  dorsal_ancho: { label: "Dorsal ancho", group: "Espalda", tier: "B", evidencia: ["acsm2026", "variation2022"], certeza: "Consenso práctico: tracción vertical y horizontal; sin dosis regional demostrada." },
+  espalda_media: { label: "Espalda media (romboides, trapecio medio)", group: "Espalda", tier: "B", evidencia: ["acsm2026", "variation2022"], certeza: "Consenso práctico: tracción horizontal (remos)." },
+  lumbares: { label: "Erectores espinales (lumbares)", group: "Espalda", tier: "C", evidencia: ["singleMultiJoint2017"], certeza: "Biomecánica: bisagra de cadera y extensión lumbar; los lumbares pueden beneficiarse de trabajo específico." },
+  deltoide_anterior: { label: "Deltoides anterior", group: "Hombro", tier: "C", evidencia: ["deltoidEmg2020"], certeza: "Activación (EMG): los presses de pecho y hombro lo trabajan de forma importante." },
+  deltoide_lateral: { label: "Deltoides lateral", group: "Hombro", tier: "B", evidencia: ["deltoidEmg2020"], certeza: "Activación (EMG): la elevación lateral es el estímulo más directo; los presses lo activan poco." },
+  deltoide_posterior: { label: "Deltoides posterior", group: "Hombro", tier: "B", evidencia: ["deltoidEmg2020"], certeza: "Activación (EMG): pájaros, face pull y remos." },
+  trapecio_superior: { label: "Trapecio superior", group: "Hombro", tier: "C", evidencia: ["deltoidEmg2020"], certeza: "Biomecánica: encogimientos, press vertical y bisagra lo trabajan." },
+  biceps_braquial: { label: "Bíceps braquial", group: "Bíceps", tier: "A", evidencia: ["elbowFlexors2026", "singleMultiJoint2017"], certeza: "Hipertrofia medida: el curl inclinado lo favoreció frente al predicador." },
+  braquial: { label: "Braquial", group: "Bíceps", tier: "A", evidencia: ["elbowFlexors2026"], certeza: "Hipertrofia medida: el curl predicador lo favoreció frente al inclinado." },
+  braquiorradial: { label: "Braquiorradial", group: "Bíceps", tier: "B", evidencia: ["elbowFlexors2026"], certeza: "Hipertrofia medida con predicador; curl martillo por biomecánica." },
+  antebrazo: { label: "Antebrazo (flexores y extensores de muñeca, agarre)", group: "Bíceps", tier: "C", evidencia: ["singleMultiJoint2017"], certeza: "Biomecánica: el agarre en tracciones, bisagras y curls lo trabaja." },
+  triceps_cabeza_larga: { label: "Tríceps cabeza larga", group: "Tríceps", tier: "A", evidencia: ["tricepsOverhead2023"], certeza: "Hipertrofia medida: la extensión sobre la cabeza la favoreció." },
+  triceps_lateral_medial: { label: "Tríceps cabezas lateral y medial", group: "Tríceps", tier: "A", evidencia: ["tricepsOverhead2023", "singleMultiJoint2017"], certeza: "Hipertrofia medida; los presses también las trabajan." },
+  cuadriceps_vastos: { label: "Cuádriceps: vastos", group: "Pierna anterior", tier: "A", evidencia: ["quadSquatLE2026", "squatDepth2019"], certeza: "Hipertrofia medida: la sentadilla favoreció el vasto lateral distal." },
+  recto_femoral: { label: "Cuádriceps: recto femoral", group: "Pierna anterior", tier: "A", evidencia: ["rectusFemoris2021", "quadSquatLE2026"], certeza: "Hipertrofia medida: la extensión de rodilla lo hizo crecer más que la sentadilla." },
+  aductores: { label: "Aductores", group: "Pierna anterior", tier: "B", evidencia: ["squatDepth2019"], certeza: "Hipertrofia medida con sentadilla profunda; aducción directa por biomecánica." },
+  isquios_flexion_rodilla: { label: "Isquiosurales: flexión de rodilla", group: "Pierna posterior/glúteo", tier: "A", evidencia: ["hamstringsLength2021"], certeza: "Hipertrofia medida: el curl sentado superó al acostado." },
+  isquios_extension_cadera: { label: "Isquiosurales: extensión de cadera", group: "Pierna posterior/glúteo", tier: "B", evidencia: ["variation2022"], certeza: "Biomecánica: bisagra de cadera (peso muerto rumano)." },
+  gluteo_mayor: { label: "Glúteo mayor", group: "Pierna posterior/glúteo", tier: "A", evidencia: ["gluteHipThrust2023", "gluteRegional2026", "squatDepth2019"], certeza: "Hipertrofia medida: sentadilla, hip thrust y extensión de cadera." },
+  gluteo_medio_menor: { label: "Glúteo medio y menor", group: "Pierna posterior/glúteo", tier: "A", evidencia: ["gluteRegional2026"], certeza: "Hipertrofia medida: la abducción los trabajó; la extensión de cadera no." },
+  gastrocnemio: { label: "Gastrocnemio", group: "Gemelos", tier: "A", evidencia: ["calvesLength2023"], certeza: "Hipertrofia medida: de pie (rodilla extendida) superó a sentado." },
+  soleo: { label: "Sóleo", group: "Gemelos", tier: "B", evidencia: ["calvesLength2023"], certeza: "Biomecánica: con rodilla flexionada el sóleo hace la mayor parte del trabajo." },
+  abdomen_flexion: { label: "Abdomen: flexión (recto abdominal)", group: "Abdomen", tier: "B", evidencia: ["acsm2026"], certeza: "Biomecánica; no hay cuotas demostradas para abdomen superior e inferior." },
+  abdomen_antiextension: { label: "Abdomen: anti-extensión", group: "Abdomen", tier: "B", evidencia: ["acsm2026"], certeza: "Biomecánica (plancha, dead bug)." },
+  oblicuos_antirrotacion: { label: "Oblicuos: anti-rotación", group: "Abdomen", tier: "B", evidencia: ["acsm2026"], certeza: "Biomecánica (Pallof press)." }
+};
+
+/** Etiquetas antiguas de porción (estrategias) → región anatómica. Mantiene compatibles los respaldos guardados. */
+const LEGACY_PORTION_MAP_V2 = {
+  pectoral_medio: "pectoral_esternocostal",
+  pectoral_superior: "pectoral_clavicular",
+  pectoral_aislado: "pectoral_esternocostal",
+  cuadriceps_unilateral: "cuadriceps_vastos",
+  isquios_longitud_larga: "isquios_flexion_rodilla",
+  isquios_rodilla: "isquios_flexion_rodilla",
+  isquios_gluteo_cadera: "isquios_extension_cadera",
+  gluteo_aislado: "gluteo_mayor",
+  gluteo_medio_abductores: "gluteo_medio_menor",
+  dorsal_vertical: "dorsal_ancho",
+  dorsal_aislado: "dorsal_ancho",
+  biceps_general: "biceps_braquial",
+  biceps_cabeza_larga: "biceps_braquial",
+  braquial_braquiorradial: "braquial",
+  triceps_compuesto: "triceps_lateral_medial",
+  gastrocnemio_soleo: "gastrocnemio",
+  recto_abdominal: "abdomen_flexion",
+  core_anterior: "abdomen_antiextension",
+  oblicuos_estabilidad: "oblicuos_antirrotacion"
+};
+
+function normalizePortionV2(portion) {
+  return LEGACY_PORTION_MAP_V2[portion] || portion || "general";
+}
+
+/** Regiones por patrón: principal (serie completa) y secundarias (fracción estimada). */
+const PATTERN_REGIONS_V2 = {
+  horizontal_push: { primary: ["pectoral_esternocostal"], secondary: [["pectoral_clavicular", 0.5], ["deltoide_anterior", 0.5], ["triceps_lateral_medial", 0.5]] },
+  incline_push: { primary: ["pectoral_clavicular"], secondary: [["pectoral_esternocostal", 0.5], ["deltoide_anterior", 0.5], ["triceps_lateral_medial", 0.5]] },
+  // pecDeck2025: las aperturas hicieron crecer por igual la porción clavicular y la esternocostal.
+  horizontal_adduction: { primary: ["pectoral_esternocostal", "pectoral_clavicular"], secondary: [["deltoide_anterior", 0.25]] },
+  vertical_pull: { primary: ["dorsal_ancho"], secondary: [["espalda_media", 0.5], ["biceps_braquial", 0.5], ["braquial", 0.5], ["braquiorradial", 0.25], ["antebrazo", 0.5]] },
+  horizontal_pull: { primary: ["espalda_media"], secondary: [["dorsal_ancho", 0.5], ["deltoide_posterior", 0.5], ["biceps_braquial", 0.5], ["braquial", 0.5], ["braquiorradial", 0.25], ["antebrazo", 0.5]] },
+  shoulder_extension: { primary: ["dorsal_ancho"], secondary: [["triceps_cabeza_larga", 0.5]] },
+  back_extension: { primary: ["lumbares"], secondary: [["gluteo_mayor", 0.5], ["isquios_extension_cadera", 0.5]] },
+  vertical_push: { primary: ["deltoide_anterior"], secondary: [["deltoide_lateral", 0.5], ["triceps_lateral_medial", 0.5], ["trapecio_superior", 0.5]] },
+  lateral_raise: { primary: ["deltoide_lateral"], secondary: [["trapecio_superior", 0.25]] },
+  rear_delt: { primary: ["deltoide_posterior"], secondary: [["espalda_media", 0.5]] },
+  front_raise: { primary: ["deltoide_anterior"], secondary: [] },
+  shrug: { primary: ["trapecio_superior"], secondary: [["antebrazo", 0.5]] },
+  elbow_flexion_neutral: { primary: ["biceps_braquial", "braquial"], secondary: [["braquiorradial", 0.5], ["antebrazo", 0.25]] },
+  elbow_flexion_stretched: { primary: ["biceps_braquial"], secondary: [["braquial", 0.5], ["braquiorradial", 0.5], ["antebrazo", 0.25]] },
+  // elbowFlexors2026: el predicador favoreció braquial y braquiorradial (el bíceps también creció).
+  elbow_flexion_preacher: { primary: ["braquial", "braquiorradial"], secondary: [["biceps_braquial", 0.5], ["antebrazo", 0.25]] },
+  elbow_flexion_brachialis: { primary: ["braquial", "braquiorradial"], secondary: [["biceps_braquial", 0.5], ["antebrazo", 0.5]] },
+  elbow_extension_neutral: { primary: ["triceps_lateral_medial"], secondary: [["triceps_cabeza_larga", 0.5]] },
+  // tricepsOverhead2023: sobre la cabeza creció más la cabeza larga y también las otras cabezas.
+  elbow_extension_overhead: { primary: ["triceps_cabeza_larga", "triceps_lateral_medial"], secondary: [] },
+  triceps_push: { primary: ["triceps_lateral_medial"], secondary: [["pectoral_esternocostal", 0.5], ["deltoide_anterior", 0.5]] },
+  knee_dominant_bilateral: { primary: ["cuadriceps_vastos"], secondary: [["gluteo_mayor", 0.5], ["aductores", 0.5], ["recto_femoral", 0.25]] },
+  knee_dominant_unilateral: { primary: ["cuadriceps_vastos"], secondary: [["gluteo_mayor", 0.5], ["aductores", 0.5], ["gluteo_medio_menor", 0.25], ["recto_femoral", 0.25]] },
+  // quadSquatLE2026: la extensión de rodilla creció más el recto femoral y también el vasto lateral.
+  knee_extension: { primary: ["recto_femoral", "cuadriceps_vastos"], secondary: [] },
+  hip_adduction: { primary: ["aductores"], secondary: [] },
+  knee_flexion_seated: { primary: ["isquios_flexion_rodilla"], secondary: [] },
+  knee_flexion_prone: { primary: ["isquios_flexion_rodilla"], secondary: [] },
+  hip_hinge: { primary: ["isquios_extension_cadera"], secondary: [["gluteo_mayor", 0.5], ["aductores", 0.5], ["lumbares", 0.5], ["antebrazo", 0.5], ["trapecio_superior", 0.25]] },
+  hip_extension_bridge: { primary: ["gluteo_mayor"], secondary: [["isquios_extension_cadera", 0.25]] },
+  // gluteRegional2026: la extensión de cadera creció sobre todo el glúteo mayor; la abducción, glúteo medio/menor y la parte proximal del mayor.
+  hip_extension_iso: { primary: ["gluteo_mayor"], secondary: [["isquios_extension_cadera", 0.25]] },
+  hip_abduction: { primary: ["gluteo_medio_menor"], secondary: [["gluteo_mayor", 0.5]] },
+  calf_straight_knee: { primary: ["gastrocnemio"], secondary: [["soleo", 0.5]] },
+  calf_bent_knee: { primary: ["soleo"], secondary: [] },
+  core_flexion: { primary: ["abdomen_flexion"], secondary: [] },
+  core_anti_extension: { primary: ["abdomen_antiextension"], secondary: [["abdomen_flexion", 0.25]] },
+  core_anti_rotation: { primary: ["oblicuos_antirrotacion"], secondary: [["abdomen_antiextension", 0.25]] }
+};
+
+/** Patrones equivalentes para detectar redundancia (mismo estímulo con otro nombre). */
+const PATTERN_FAMILY_V2 = {
+  knee_flexion_seated: "knee_flexion",
+  knee_flexion_prone: "knee_flexion",
+  hip_extension_bridge: "hip_extension_glute",
+  hip_extension_iso: "hip_extension_glute"
+};
+
+function patternFamilyV2(pattern) {
+  return PATTERN_FAMILY_V2[pattern] || pattern || "general";
+}
+
+function exerciseRegionsV2(e) {
+  const meta = resolveLibraryExerciseV2(e.group, e.name);
+  const pattern = meta?.pattern || e.pattern || "general";
+  const map = PATTERN_REGIONS_V2[pattern];
+  if (map) return { primary: map.primary.slice(), secondary: map.secondary.map(([r, f]) => [r, f]) };
+  const portion = normalizePortionV2(meta?.portion || e.portion);
+  return { primary: ANATOMY_REGIONS_V2[portion] ? [portion] : [], secondary: [] };
+}
+
+/** Series por región a la semana: directas (región principal) e indirectas (fracción estimada). */
+function calculateRegionCoverageV2(plan) {
+  const out = {};
+  Object.keys(ANATOMY_REGIONS_V2).forEach(r => { out[r] = { direct: 0, indirect: 0, effective: 0, exercises: [], days: [] }; });
+  (plan || []).forEach((day, dIdx) => (day.exercises || []).forEach(e => {
+    const sets = Math.max(0, Number(e.sets) || 0);
+    if (!sets) return;
+    const { primary, secondary } = exerciseRegionsV2(e);
+    primary.forEach(r => {
+      if (!out[r]) return;
+      out[r].direct += sets;
+      if (!out[r].exercises.includes(e.name)) out[r].exercises.push(e.name);
+      if (!out[r].days.includes(dIdx)) out[r].days.push(dIdx);
+    });
+    secondary.forEach(([r, f]) => { if (out[r]) out[r].indirect += sets * f; });
+  }));
+  Object.values(out).forEach(v => { v.indirect = Math.round(v.indirect * 100) / 100; v.effective = v.direct + v.indirect; });
+  return out;
+}
+
+function regionsOfGroupV2(group) {
+  return Object.entries(ANATOMY_REGIONS_V2).filter(([, r]) => r.group === group).map(([k]) => k);
+}
+
+const REGION_TIER_WEIGHT_V2 = { A: 3, B: 2, C: 0 };
+
+/** Mínimo de cobertura semanal por región (no es una dosis óptima: es "que no quede fuera"). */
+function regionMinimumV2(region, isDeload) {
+  const tier = ANATOMY_REGIONS_V2[region]?.tier;
+  if (tier === "C") return 1;
+  return isDeload ? 1 : 2;
+}
+
+/**
+ * Informe de cumplimiento por grupo y región. Explica el volumen objetivo, cuánto es directo e indirecto,
+ * qué ejercicios lo aportan, con qué evidencia y certeza, y qué falta (y por qué).
+ */
+function buildCoverageReportV2(plan, options = {}) {
+  const goal = options.goal || "Ganar masa muscular";
+  const level = options.level || "Intermedio";
+  const weekIndex = Number(options.weekIndex || 0);
+  const focus = options.focus || "general";
+  const profile = options.profile || {};
+  const phase = periodizationForWeekV2(goal, weekIndex);
+  const isDeload = phase.volumeFactor < 0.8 || weekIndex === 5;
+  const eff = calculateEffectiveWeeklySetsV2(plan);
+  const regions = calculateRegionCoverageV2(plan);
+  const groups = ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos", "Abdomen"];
+  const timeLimited = profile.time === "30 min" || (plan || []).length <= 2;
+  const report = { weekIndex, isDeload, goal, level, groups: [], uncovered: [], warnings: [], timeLimited };
+  groups.forEach(group => {
+    const band = volumeBandForGoalV2(goal, group);
+    if (!band[1]) return;
+    let target = nonlinearVolumeTargetV2(band, level, phase.volumeFactor);
+    if (matchesFocusGroupV2(group, focus)) target = Math.min(band[1], target + 2);
+    if (group === "Abdomen") target = band[0];
+    if (isDeload) target = Math.max(2, Math.round(target * 0.6));
+    const direct = eff.direct[group] || 0;
+    const effective = Math.round((eff.effective[group] || 0) * 10) / 10;
+    const ceiling = isDeload ? Math.ceil(target * 1.25) : band[1] + (matchesFocusGroupV2(group, focus) ? 2 : 0);
+    // corto: bajo el mínimo de la banda; cerca del objetivo: dentro de la banda pero bajo el objetivo del nivel.
+    // En descarga el objetivo es aproximado (bajar ~40-60 %, deload2024): se acepta 1 serie menos.
+    const floor = isDeload ? Math.max(2, target - 1) : Math.min(band[0], target);
+    let status = effective < floor - 0.5 ? "corto" : effective < target - 0.5 ? "cerca del objetivo" : effective > ceiling + 0.5 ? "alto" : "en rango";
+    if (status === "alto") {
+      // Si cada ejercicio directo ya está en su mínimo, el exceso viene de cubrir todas las regiones del músculo
+      // (más el trabajo indirecto de los multiarticulares): no es volumen que se pueda recortar sin dejar una región fuera.
+      const own = (plan || []).flatMap(d => (d.exercises || []).filter(e => e.group === group));
+      const smallGroup = ["Bíceps", "Tríceps", "Gemelos"].includes(group);
+      const minDirect = smallGroup && profile.time !== "30 min" ? Math.min(target, isDeload ? 2 : Math.max(3, Math.round(band[0] / 2))) : 0;
+      const atMinimum = own.every(e => (Number(e.sets) || 0) <= minSetsForExerciseV2(e, isDeload)) || direct <= minDirect;
+      if (!own.length) status = "sobre rango por trabajo indirecto";
+      else if (atMinimum) status = "sobre rango por regiones";
+    }
+    const regionRows = regionsOfGroupV2(group).map(key => {
+      const info = ANATOMY_REGIONS_V2[key];
+      const c = regions[key];
+      const min = regionMinimumV2(key, isDeload);
+      const st = c.direct >= min ? "directa" : c.effective >= min ? "indirecta" : c.effective > 0 ? "baja" : "sin cobertura";
+      const row = { key, label: info.label, tier: info.tier, certeza: info.certeza, evidencia: info.evidencia, direct: c.direct, indirect: c.indirect, effective: Math.round(c.effective * 10) / 10, exercises: c.exercises, status: st };
+      const needsDirect = info.tier === "A" && direct > 0;
+      const needsAny = info.tier !== "C" && (direct > 0 || group === "Abdomen");
+      if ((needsDirect && st !== "directa") || (needsAny && (st === "baja" || st === "sin cobertura"))) {
+        report.uncovered.push({ group, region: key, label: info.label, tier: info.tier, status: st, reason: timeLimited ? "tiempo" : "espacio" });
+      }
+      return row;
+    });
+    if (status === "cerca del objetivo") report.warnings.push({ type: "volumen-cerca", group, text: `${group}: ${effective} de ${target} series efectivas (dentro del rango ${band[0]}-${band[1]}); ${timeLimited ? "el tiempo no alcanzó para el objetivo completo" : "el espacio se usó para cubrir otras regiones"}.` });
+    if (status === "corto") report.warnings.push({ type: "volumen", group, text: `${group}: ${effective} de ${target} series efectivas; ${timeLimited ? "el tiempo disponible no alcanza para completarlo" : "no cupo en las sesiones"}.` });
+    if (status === "alto") report.warnings.push({ type: "volumen-alto", group, text: `${group}: ${effective} series efectivas, sobre el rango (${band[0]}-${ceiling}); buena parte llega de forma indirecta.` });
+    if (status === "sobre rango por trabajo indirecto") report.warnings.push({ type: "volumen-indirecto", group, text: `${group}: ${effective} series efectivas sin ejercicio directo; todo llega de los multiarticulares (no hay nada que recortar).` });
+    if (status === "sobre rango por regiones") report.warnings.push({ type: "volumen-regional", group, text: `${group}: ${effective} series efectivas (rango ${band[0]}-${ceiling}). Cada ejercicio ya está en su mínimo; el extra viene de cubrir todas sus regiones y del trabajo indirecto.` });
+    report.groups.push({ group, band, target, ceiling, direct, indirect: Math.round((effective - direct) * 10) / 10, effective, status, regions: regionRows });
+  });
+  (plan || []).forEach((day, dIdx) => {
+    groups.forEach(group => {
+      const frac = dayGroupFractionalSetsV2(day, group);
+      if (frac > PER_SESSION_MUSCLE_CAP_V2 + 0.5) report.warnings.push({ type: "sesion", group, day: dIdx, text: `${day.title}: ${Math.round(frac * 10) / 10} series de ${group} en una sesión (sobre ~${PER_SESSION_MUSCLE_CAP_V2}); no había otro día compatible.` });
+    });
+    (day.exercises || []).forEach(e => {
+      if (e.capRelaxed) report.warnings.push({ type: "series", group: e.group, day: dIdx, text: `${day.title}: ${e.name} con ${e.sets} series porque no quedaba espacio para otra variante.` });
+    });
+  });
+  return report;
+}
+
 function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFactor = 1, context = {}) {
   const profile = context.profile || {};
   const focus = context.focus || "general";
@@ -2642,96 +2981,37 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
   // Con 2-3 series por ejercicio caben más variantes en el mismo tiempo de sesión.
   const maxExpandedEx = Math.max(maxBaseEx, Math.floor(maxSessionSetsForTimeV2(profile.time) / 2.75));
   const maxSessionSets = maxSessionSetsForTimeV2(profile.time);
+  const timeLimited = profile.time === "30 min";
+  // Mínimo de ejercicios por sesión al retirar redundancias (en casa se mantienen 4 para que la sesión sea completa).
+  const minDayExercises = profile.place === "Casa" ? 4 : 3;
+  // Superar el rango habitual (+1 serie) es el último recurso: nunca en principiantes, descarga ni sesiones de 30 min.
+  const allowCapRelax = !isDeload && !timeLimited && level !== "Principiante";
+  // Hacer espacio para una región sin estímulo solo cuando el tiempo de la semana lo permite.
+  const allowTrimV2 = !timeLimited && daysCount >= 3;
   const painZone = String(profile?.painZone || "Ninguna");
   const shouldSubstitutePain = painZone !== "Ninguna" && Number(profile?.painLevel || 0) >= 4;
+  const capOf = e => maxSetsForExerciseV2(e, goal, level, daysCount, isDeload);
+  const minOf = e => minSetsForExerciseV2(e, isDeload);
+  const regionMin = r => regionMinimumV2(r, isDeload);
 
-  // Registro global de ejercicios ya presentes en la semana para no duplicar al expandir
   const usedWeekNames = new Set();
   plan.forEach(day => (day.exercises || []).forEach(e => usedWeekNames.add(e.group + "::" + e.name)));
 
-  // Paso 0: Aplicar topes duros iniciales
-  plan.forEach(day => {
-    (day.exercises || []).forEach(e => {
-      const cap = maxSetsForExerciseV2(e, goal, level, daysCount, isDeload);
-      e.sets = Math.max(minSetsForExerciseV2(e, isDeload), Math.min(cap, Number(e.sets) || 3));
-    });
-  });
+  // Etiquetas de región actualizadas (respaldo antiguo o biblioteca nueva)
+  plan.forEach(day => (day.exercises || []).forEach(e => {
+    const meta = resolveLibraryExerciseV2(e.group, e.name);
+    if (meta) { e.pattern = meta.pattern; e.portion = meta.portion; }
+    else e.portion = normalizePortionV2(e.portion);
+  }));
 
-  const collectGrouped = () => {
-    const map = {};
-    plan.forEach((day, dIdx) => {
-      (day.exercises || []).forEach(e => {
-        if (!map[e.group]) map[e.group] = [];
-        map[e.group].push({ ex: e, day, dIdx });
-      });
-    });
-    return map;
-  };
+  // Paso 0: series dentro del rango preferente del ejercicio
+  plan.forEach(day => (day.exercises || []).forEach(e => {
+    e.sets = Math.max(minOf(e), Math.min(capOf(e), Number(e.sets) || 3));
+    delete e.capRelaxed;
+  }));
 
-  let grouped = collectGrouped();
-  const initialEffective = calculateEffectiveWeeklySetsV2(plan);
-
-  // Paso 1: Recorte simétrico en exceso (especialmente en splits de 5-6 días)
-  Object.entries(grouped).forEach(([group, entries]) => {
-    const band = volumeBandForGoalV2(goal, group);
-    if (!band[1]) return;
-    const baseTarget = nonlinearVolumeTargetV2(band, level, readinessFactor);
-    const target = matchesFocusGroupV2(group, focus) ? Math.min(band[1], baseTarget + 2) : baseTarget;
-    const ceiling = isDeload ? Math.max(2, Math.round(target * 0.7)) : Math.min(band[1], Math.max(target, band[0]));
-    let current = entries.reduce((s, item) => s + (Number(item.ex.sets) || 0), 0);
-    const minS = MIN_SETS_PER_EXERCISE_V2;
-
-    while (current > ceiling) {
-      const reducible = entries.filter(item => (Number(item.ex.sets) || 0) > Math.max(minS === MIN_SETS_PER_EXERCISE_V2 ? minSetsForExerciseV2(item.ex, isDeload) : minS, 1));
-      if (!reducible.length) {
-        // Todas las variantes ya están en 2 series y el grupo sigue sobre el techo: se retira la variante
-        // más redundante (porción repetida en la semana y no protegida), sin bajar del objetivo.
-        const portionCount = {};
-        entries.forEach(item => { portionCount[item.ex.portion] = (portionCount[item.ex.portion] || 0) + 1; });
-        const removable = entries
-          .filter(item => current - (Number(item.ex.sets) || 0) >= target)
-          .filter(item => portionCount[item.ex.portion] > 1 || !PROTECTED_PORTIONS_V2.has(item.ex.portion))
-          .filter(item => (item.day.exercises || []).length > 3)
-          .filter(item => !isOnlyPatternInWeekV2(plan, item.ex))
-          .sort((a, b) => {
-            const dup = (portionCount[b.ex.portion] > 1 ? 1 : 0) - (portionCount[a.ex.portion] > 1 ? 1 : 0);
-            if (dup) return dup;
-            const aIso = a.ex.mechanics === "multiarticular" ? 1 : 0, bIso = b.ex.mechanics === "multiarticular" ? 1 : 0;
-            if (aIso !== bIso) return aIso - bIso;
-            return (b.day.exercises || []).length - (a.day.exercises || []).length;
-          });
-        if (!removable.length) break;
-        const r = removable[0];
-        r.day.exercises.splice(r.day.exercises.indexOf(r.ex), 1);
-        entries.splice(entries.indexOf(r), 1);
-        current -= Number(r.ex.sets) || 0;
-        continue;
-      }
-      // Reducir primero ejercicios con más series; en empate, monoarticulares/sóleo antes que multiarticulares
-      reducible.sort((a, b) => {
-        const diffSets = (Number(b.ex.sets) || 0) - (Number(a.ex.sets) || 0);
-        if (diffSets !== 0) return diffSets;
-        if (group === "Gemelos") {
-          const aBent = a.ex.pattern === "calf_bent_knee" ? 1 : 0;
-          const bBent = b.ex.pattern === "calf_bent_knee" ? 1 : 0;
-          if (bBent !== aBent) return bBent - aBent;
-        }
-        const aIso = a.ex.mechanics === "multiarticular" ? 0 : 1;
-        const bIso = b.ex.mechanics === "multiarticular" ? 0 : 1;
-        if (bIso !== aIso) return bIso - aIso;
-        return b.dIdx - a.dIdx;
-      });
-      reducible[0].ex.sets -= 1;
-      current -= 1;
-    }
-  });
-
-  // Paso 2: completar el volumen semanal objetivo de cada grupo.
-  // El objetivo sale del objetivo, el nivel y la semana (volumeFactor). Las series por ejercicio y la cantidad
-  // de ejercicios por grupo no son fijas: se crece hasta 3, luego se suma una variante con patrón nuevo,
-  // luego más series hasta el techo flexible y, si aún falta, otra variante. Así se completa el volumen sin repetir.
   const SMALL_GROUPS_V2 = new Set(["Bíceps", "Tríceps", "Gemelos"]);
-  const targetFor = (group, eff) => {
+  const targetFor = group => {
     const band = volumeBandForGoalV2(goal, group);
     if (!band[1]) return null;
     let target = nonlinearVolumeTargetV2(band, level, readinessFactor);
@@ -2739,32 +3019,290 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     // Abdomen: recibe mucho trabajo indirecto de los multiarticulares; basta el extremo bajo de la banda.
     if (group === "Abdomen") target = band[0];
     if (isDeload) target = Math.max(2, Math.round(target * 0.6));
-    // Mínimo directo para grupos pequeños: el trabajo indirecto de los multiarticulares no reemplaza toda la variedad.
-    // Con poco tiempo (30 min) se priorizan multiarticulares: el trabajo indirecto cubre los brazos (Iversen 2021, Gentil 2017).
-    const timeLimited = profile.time === "30 min";
+    // Con poco tiempo (30 min) se priorizan multiarticulares: el trabajo indirecto cubre los brazos (timeEfficient2021, singleMultiJoint2017).
     const minDirect = SMALL_GROUPS_V2.has(group) && !timeLimited ? Math.min(target, isDeload ? 2 : Math.max(3, Math.round(band[0] / 2))) : 0;
-    return { band, target, minDirect };
+    // Techo: banda superior (+2 si es el énfasis). Se mide en series EFECTIVAS (directas + indirectas).
+    const ceiling = isDeload ? Math.ceil(target * 1.25) : band[1] + (matchesFocusGroupV2(group, focus) ? 2 : 0);
+    return { band, target, minDirect, ceiling };
   };
-  const groupsInPlan = () => {
+  const groupEntries = group => {
+    const list = [];
+    plan.forEach((day, dIdx) => (day.exercises || []).forEach(ex => { if (ex.group === group) list.push({ ex, day, dIdx }); }));
+    return list;
+  };
+  const allGroups = () => {
     const gs = new Set();
     plan.forEach(day => (day.exercises || []).forEach(e => gs.add(e.group)));
     ["Pecho", "Espalda", "Pierna anterior", "Pierna posterior/glúteo", "Hombro", "Bíceps", "Tríceps", "Gemelos"].forEach(g => {
       if (plan.some(day => isGroupCompatibleWithSessionV2(g, day.title))) gs.add(g);
     });
-    return [...gs];
+    return [...gs].filter(g => targetFor(g));
   };
+  /** Una región principal del ejercicio que quedaría sin su mínimo si el ejercicio se retira o baja. */
+  const coversRegionAlone = (ex, setsAfter = 0) => {
+    const cov = calculateRegionCoverageV2(plan);
+    const { primary } = exerciseRegionsV2(ex);
+    const sets = Number(ex.sets) || 0;
+    return primary.some(r => {
+      const tier = ANATOMY_REGIONS_V2[r]?.tier;
+      if (!tier || tier === "C") return false;
+      const directAfter = cov[r].direct - sets + setsAfter;
+      return cov[r].direct >= regionMin(r) && directAfter < regionMin(r);
+    });
+  };
+  const dayRoomFor = (day, group, addSets) =>
+    dayTotalSetsV2(day) + addSets <= maxSessionSets &&
+    dayGroupFractionalSetsV2(day, group) + addSets <= PER_SESSION_MUSCLE_CAP_V2;
+  const newExerciseFrom = (candidate, day) => {
+    const ex = makeExerciseFromLibraryV2(candidate, { goal, level, weekIndex });
+    hydrateExerciseV2(ex, { goal, level, weekIndex });
+    ex.sets = MIN_SETS_PER_EXERCISE_V2;
+    ex.loadLevel = periodizationForWeekV2(goal, weekIndex).loadLevel;
+    ex.weekIndex = weekIndex;
+    ex.planGoal = goal;
+    ex.planLevel = level;
+    ex.variantBlock = Math.floor(weekIndex / 2) + 1;
+    ex.sourceVariant = day.exercises?.[0]?.sourceVariant || day.title;
+    ex.expandedComplementary = true;
+    ex.restrictionNote = exerciseRestrictionNoteV2(ex, profile);
+    return ex;
+  };
+  /** Candidatos del grupo que cubren una región, compatibles con el perfil y sin repetir estímulo en ese día. */
+  const candidatesFor = (group, day, wantRegion = null) => {
+    const usedDayNames = new Set((day.exercises || []).map(x => x.group + "::" + x.name));
+    const usedDayFam = new Set((day.exercises || []).map(x => x.group + "::" + patternFamilyV2(x.pattern)));
+    return (EXERCISE_LIBRARY_V2[group] || []).filter(c => {
+      if (usedDayNames.has(c.group + "::" + c.name)) return false;
+      if (usedDayFam.has(c.group + "::" + patternFamilyV2(c.pattern))) return false;
+      if (!isExerciseCompatibleV2(c, profile)) return false;
+      if (shouldSubstitutePain && exerciseRestrictionNoteV2(c, profile)) return false;
+      if (c.mechanics === "cardio" || c.pattern === "general") return false;
+      if (wantRegion && !exerciseRegionsV2(c).primary.includes(wantRegion)) return false;
+      return true;
+    }).sort((a, b) => {
+      // Preferir lo no usado en la semana (variedad planificada) y, en igualdad, el orden de la biblioteca.
+      const ua = usedWeekNames.has(a.group + "::" + a.name) ? 1 : 0, ub = usedWeekNames.has(b.group + "::" + b.name) ? 1 : 0;
+      return ua - ub;
+    });
+  };
+
+  // Paso 1: consolidar redundancias. Dos ejercicios del mismo grupo con el mismo patrón (o familia de patrón)
+  // repiten el estímulo: se conserva uno y se le pasan las series (variation2022: la variación aleatoria o
+  // redundante no suma). El volumen que no quepa lo vuelve a completar el Paso 4 con una región distinta.
+  allGroups().forEach(group => {
+    let guard = 0;
+    while (guard++ < 20) {
+      const entries = groupEntries(group);
+      const byFam = {};
+      entries.forEach(it => { const f = patternFamilyV2(it.ex.pattern); (byFam[f] = byFam[f] || []).push(it); });
+      const dupFam = Object.values(byFam).find(list => list.length > 1);
+      if (!dupFam) break;
+      // Retirar el de menos series en el día con más ejercicios; nunca dejar un día con menos de 3 ejercicios (4 en casa).
+      const removable = dupFam
+        .filter(it => (it.day.exercises || []).length > minDayExercises)
+        .sort((a, b) => (Number(a.ex.sets) || 0) - (Number(b.ex.sets) || 0) || (b.day.exercises.length - a.day.exercises.length));
+      if (!removable.length) {
+        // Sin poder retirar: intentar cambiar el duplicado por una región sin cubrir del mismo grupo.
+        const cov = calculateRegionCoverageV2(plan);
+        const missing = regionsOfGroupV2(group)
+          .filter(r => ANATOMY_REGIONS_V2[r].tier !== "C" && cov[r].direct < regionMin(r))
+          .sort((a, b) => REGION_TIER_WEIGHT_V2[ANATOMY_REGIONS_V2[b].tier] - REGION_TIER_WEIGHT_V2[ANATOMY_REGIONS_V2[a].tier]);
+        let swapped = false;
+        for (const it of dupFam.slice(1)) {
+          for (const r of missing) {
+            const cand = candidatesFor(group, it.day, r)[0];
+            if (!cand) continue;
+            const ex = newExerciseFrom(cand, it.day);
+            ex.sets = Math.max(minOf(ex), Math.min(capOf(ex), Number(it.ex.sets) || 2));
+            it.day.exercises[it.day.exercises.indexOf(it.ex)] = ex;
+            usedWeekNames.add(ex.group + "::" + ex.name);
+            swapped = true;
+            break;
+          }
+          if (swapped) break;
+        }
+        if (!swapped) break;
+        continue;
+      }
+      const drop = removable[0];
+      const keepers = dupFam.filter(it => it !== drop);
+      let toMove = Number(drop.ex.sets) || 0;
+      drop.day.exercises.splice(drop.day.exercises.indexOf(drop.ex), 1);
+      keepers.sort((a, b) => (Number(a.ex.sets) || 0) - (Number(b.ex.sets) || 0));
+      for (const k of keepers) {
+        while (toMove > 0 && (Number(k.ex.sets) || 0) < capOf(k.ex) && dayRoomFor(k.day, group, 1)) { k.ex.sets += 1; toMove -= 1; }
+      }
+    }
+  });
+
+  // Paso 2: techo de volumen EFECTIVO. Si el trabajo indirecto ya llena el grupo (p. ej. hombro con muchos
+  // presses y remos), se bajan series directas sin dejar ninguna región principal bajo su mínimo.
+  const enforceEffectiveCeiling = () => { allGroups().forEach(group => {
+    const t = targetFor(group);
+    let guard = 0;
+    while (guard++ < 40) {
+      const eff = calculateEffectiveWeeklySetsV2(plan);
+      const effective = eff.effective[group] || 0;
+      if (effective <= t.ceiling) break;
+      const entries = groupEntries(group)
+        .filter(it => (Number(it.ex.sets) || 0) > minOf(it.ex))
+        .filter(it => (eff.direct[group] || 0) - 1 >= t.minDirect)
+        .filter(it => !coversRegionAlone(it.ex, (Number(it.ex.sets) || 0) - 1))
+        .sort((a, b) => (Number(b.ex.sets) || 0) - (Number(a.ex.sets) || 0) || ((a.ex.mechanics === "multiarticular" ? 1 : 0) - (b.ex.mechanics === "multiarticular" ? 1 : 0)));
+      if (entries.length) { entries[0].ex.sets -= 1; continue; }
+      // Todo en el mínimo: retirar un ejercicio cuya región ya está cubierta por otro (si el día lo permite).
+      const removable = groupEntries(group)
+        .filter(it => (it.day.exercises || []).length > minDayExercises)
+        .filter(it => effective - (Number(it.ex.sets) || 0) >= t.target)
+        .filter(it => (eff.direct[group] || 0) - (Number(it.ex.sets) || 0) >= t.minDirect)
+        .filter(it => !coversRegionAlone(it.ex, 0));
+      if (!removable.length) break;
+      const r = removable[0];
+      r.day.exercises.splice(r.day.exercises.indexOf(r.ex), 1);
+    }
+  }); };
+  enforceEffectiveCeiling();
+
+  // Paso 3: cobertura regional. Cada región con evidencia (A: hipertrofia regional medida; B: biomecánica,
+  // EMG o consenso) de un grupo entrenado debe recibir su mínimo. Se agrega una variante que la cubra o se
+  // cambia un ejercicio cuya región ya esté cubierta. Con 30 min solo se buscan las regiones A.
+  const coverRegion = (group, region) => {
+    const tier = ANATOMY_REGIONS_V2[region].tier;
+    const days = plan.filter(day => isGroupCompatibleWithSessionV2(group, day.title))
+      .sort((a, b) => (a.exercises || []).length - (b.exercises || []).length || dayTotalSetsV2(a) - dayTotalSetsV2(b));
+    // a) agregar en un día con espacio
+    for (const day of days) {
+      if ((day.exercises || []).length >= maxExpandedEx || !dayRoomFor(day, group, MIN_SETS_PER_EXERCISE_V2)) continue;
+      const cand = candidatesFor(group, day, region)[0];
+      if (!cand) continue;
+      const ex = newExerciseFrom(cand, day);
+      ex.sets = Math.max(minOf(ex), Math.min(capOf(ex), regionMin(region)));
+      ex.coverageAdded = region;
+      day.exercises.push(ex);
+      usedWeekNames.add(ex.group + "::" + ex.name);
+      return true;
+    }
+    // b) cambiar un ejercicio del mismo grupo cuya región principal ya está cubierta por otro
+    for (const day of days) {
+      const own = (day.exercises || []).filter(e => e.group === group && !coversRegionAlone(e, 0));
+      for (const victim of own) {
+        const cand = candidatesFor(group, day, region)[0];
+        if (!cand) continue;
+        const ex = newExerciseFrom(cand, day);
+        ex.sets = Math.max(minOf(ex), Math.min(capOf(ex), Number(victim.sets) || 2));
+        ex.coverageAdded = region;
+        day.exercises[day.exercises.indexOf(victim)] = ex;
+        usedWeekNames.add(ex.group + "::" + ex.name);
+        return true;
+      }
+    }
+    // c) con un día lleno, cambiar un ejercicio de OTRO grupo que esté sobre su objetivo y no cubra solo una región
+    if (tier === "A") {
+      const eff = calculateEffectiveWeeklySetsV2(plan);
+      for (const day of days) {
+        const victims = (day.exercises || []).filter(e => {
+          if (e.group === group || e.mechanics === "cardio") return false;
+          const t = targetFor(e.group);
+          if (!t) return false;
+          return (eff.effective[e.group] || 0) - (Number(e.sets) || 0) >= t.target && !coversRegionAlone(e, 0);
+        });
+        for (const victim of victims) {
+          const cand = candidatesFor(group, day, region)[0];
+          if (!cand) continue;
+          const ex = newExerciseFrom(cand, day);
+          ex.sets = Math.max(minOf(ex), Math.min(capOf(ex), Number(victim.sets) || 2));
+          ex.coverageAdded = region;
+          day.exercises[day.exercises.indexOf(victim)] = ex;
+          usedWeekNames.add(ex.group + "::" + ex.name);
+          return true;
+        }
+      }
+    }
+    // d) músculo sin ningún trabajo directo (o región A sin cubrir) y el día no tiene espacio: se baja 1 serie a
+    //    grupos que siguen sobre el mínimo de su banda, para que ningún músculo quede fuera (ACSM 2026: todos los
+    //    grandes grupos; variation2022 / regionalVar2021: variar regiones). Si no se logra, se revierte.
+    const groupHasDirect = groupEntries(group).length > 0;
+    if (allowTrimV2 && (tier === "A" || !groupHasDirect)) {
+      for (const day of days) {
+        if ((day.exercises || []).length >= maxExpandedEx) continue;
+        if (dayGroupFractionalSetsV2(day, group) + MIN_SETS_PER_EXERCISE_V2 > PER_SESSION_MUSCLE_CAP_V2) continue;
+        const cand = candidatesFor(group, day, region)[0];
+        if (!cand) continue;
+        const snapshot = (day.exercises || []).map(e => [e, e.sets]);
+        let guard = 0;
+        while (!dayRoomFor(day, group, MIN_SETS_PER_EXERCISE_V2) && guard++ < 12) {
+          const eff = calculateEffectiveWeeklySetsV2(plan);
+          const donors = (day.exercises || []).filter(e => {
+            if (e.group === group || e.mechanics === "cardio") return false;
+            const t = targetFor(e.group);
+            if (!t) return false;
+            const floor = Math.min(t.band[0], t.target);
+            return (Number(e.sets) || 0) > minOf(e) &&
+              (eff.effective[e.group] || 0) - 1 >= floor &&
+              (eff.direct[e.group] || 0) - 1 >= t.minDirect &&
+              !coversRegionAlone(e, (Number(e.sets) || 0) - 1);
+          }).sort((a, b) => {
+            const ra = (eff.effective[a.group] || 0) / Math.max(1, targetFor(a.group).target);
+            const rb = (eff.effective[b.group] || 0) / Math.max(1, targetFor(b.group).target);
+            return rb - ra || (Number(b.sets) || 0) - (Number(a.sets) || 0);
+          });
+          if (!donors.length) break;
+          donors[0].sets -= 1;
+          donors[0].trimmedForCoverage = true;
+        }
+        if (!dayRoomFor(day, group, MIN_SETS_PER_EXERCISE_V2)) {
+          snapshot.forEach(([e, sets]) => { e.sets = sets; delete e.trimmedForCoverage; });
+          continue;
+        }
+        const ex = newExerciseFrom(cand, day);
+        ex.sets = Math.max(minOf(ex), Math.min(capOf(ex), regionMin(region)));
+        ex.coverageAdded = region;
+        day.exercises.push(ex);
+        usedWeekNames.add(ex.group + "::" + ex.name);
+        return true;
+      }
+    }
+    return false;
+  };
+  {
+    const groupsTrained = allGroups().filter(g => groupEntries(g).length > 0 || g === "Abdomen");
+    if (!groupsTrained.includes("Abdomen") && plan.some(day => isGroupCompatibleWithSessionV2("Abdomen", day.title))) groupsTrained.push("Abdomen");
+    const tiers = timeLimited ? ["A"] : ["A", "B"];
+    for (const tier of tiers) {
+      for (const group of groupsTrained) {
+        for (const region of regionsOfGroupV2(group)) {
+          if (ANATOMY_REGIONS_V2[region].tier !== tier) continue;
+          // Abdomen sin ejercicios: se agrega solo si hay tiempo (3+ días y más de 30 min).
+          if (group === "Abdomen" && !groupEntries(group).length && (timeLimited || daysCount < 3)) continue;
+          const cov = calculateRegionCoverageV2(plan)[region];
+          const enough = tier === "A" ? cov.direct >= regionMin(region) : cov.effective >= regionMin(region);
+          if (enough) continue;
+          if (tier === "B" && group === "Abdomen" && daysCount < 3 && groupEntries(group).length >= 2) continue;
+          coverRegion(group, region);
+        }
+      }
+    }
+  }
+
+  // Paso 4: completar el volumen semanal objetivo de cada grupo.
+  // Orden de decisión (la semana y el volumen mandan, no un número fijo):
+  //   a1) subir a 3 series el ejercicio de la región menos cubierta;
+  //   b1) agregar una variante que cubra una región del grupo con menos estímulo;
+  //   a2) subir series hasta el techo preferente (4 multiarticulares, 3 aislamiento/core y principiantes);
+  //   b2) agregar cualquier variante compatible (en otro día);
+  //   c)  pasar series desde grupos sobrados;
+  //   d)  último recurso: 1 serie sobre el techo preferente, solo si no cabe otra variante (se informa).
   const blocked = new Set();
   let guardFill = 0;
-  while (guardFill++ < 200) {
+  while (guardFill++ < 240) {
     const eff = calculateEffectiveWeeklySetsV2(plan);
-    // Elegir el grupo con mayor déficit relativo (énfasis primero en empate)
     let pick = null;
-    for (const group of groupsInPlan()) {
+    for (const group of allGroups()) {
       if (blocked.has(group)) continue;
-      const t = targetFor(group, eff);
-      if (!t) continue;
+      const t = targetFor(group);
       const effective = eff.effective[group] || 0;
       const direct = eff.direct[group] || 0;
+      if (effective >= t.ceiling) continue;
       let deficit = Math.max(t.target - effective, t.minDirect - direct);
       if (group === "Hombro" && direct >= 6) {
         // deltoidEmg2020: los presses y remos ya estimulan el deltoides; con 6 series directas basta la parte faltante.
@@ -2776,98 +3314,99 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     }
     if (!pick) break;
     const group = pick.group;
-
-    // Orden de decisión (la semana y el volumen mandan, no un número fijo):
-    //   a1) subir a 3 series un ejercicio existente;
-    //   b1) agregar una variante que aporte un patrón NUEVO en la semana para ese grupo;
-    //   a2) subir series hasta el techo flexible (4 multiarticulares, 3 aislamiento/core);
-    //   b2) agregar cualquier variante compatible;
-    //   c)  reequilibrar desde grupos sobrados.
-    const entries = [];
-    plan.forEach((day, dIdx) => (day.exercises || []).forEach(ex => { if (ex.group === group) entries.push({ ex, day, dIdx }); }));
-    const weekPatterns = new Set(entries.map(it => it.ex.pattern));
-    // Kinoshita 2023: en Gemelos el trabajo con rodilla flexionada nunca supera al de rodilla extendida.
+    const entries = groupEntries(group);
+    const regionCov = calculateRegionCoverageV2(plan);
+    const exRegionScore = ex => {
+      const { primary } = exerciseRegionsV2(ex);
+      return primary.length ? Math.min(...primary.map(r => regionCov[r]?.effective ?? 0)) : 99;
+    };
+    // Kinoshita 2023 (calves): la rodilla flexionada nunca supera a la extendida.
     const calfTotal = pat => entries.filter(it => it.ex.pattern === pat).reduce((t, it) => t + (Number(it.ex.sets) || 0), 0);
     const bentAllowed = add => group !== "Gemelos" || calfTotal("calf_bent_knee") + add <= calfTotal("calf_straight_knee");
-    const growTo = limit => {
+    const growTo = (limitFn, relaxed = false) => {
       const growable = entries
-        .filter(item => (Number(item.ex.sets) || 0) < Math.min(limit(item.ex), maxSetsForExerciseV2(item.ex, goal, level, daysCount, isDeload)) && dayTotalSetsV2(item.day) < maxSessionSets)
-        .filter(item => dayGroupFractionalSetsV2(item.day, group) + 1 <= PER_SESSION_MUSCLE_CAP_V2)
-        .filter(item => item.ex.pattern !== "calf_bent_knee" || bentAllowed(1))
+        .filter(it => (Number(it.ex.sets) || 0) < limitFn(it.ex))
+        .filter(it => dayTotalSetsV2(it.day) < maxSessionSets)
+        .filter(it => dayGroupFractionalSetsV2(it.day, group) + 1 <= PER_SESSION_MUSCLE_CAP_V2)
+        .filter(it => it.ex.pattern !== "calf_bent_knee" || bentAllowed(1))
         .sort((x, y) => {
           const d = (Number(x.ex.sets) || 0) - (Number(y.ex.sets) || 0);
           if (d) return d;
-          if (group === "Gemelos") {
-            const xs = x.ex.pattern === "calf_straight_knee" ? 0 : 1, ys = y.ex.pattern === "calf_straight_knee" ? 0 : 1;
-            if (xs !== ys) return xs - ys;
-          }
+          const r = exRegionScore(x.ex) - exRegionScore(y.ex);
+          if (r) return r;
           const xm = x.ex.mechanics === "multiarticular" ? 0 : 1, ym = y.ex.mechanics === "multiarticular" ? 0 : 1;
           if (xm !== ym) return xm - ym;
           return dayTotalSetsV2(x.day) - dayTotalSetsV2(y.day);
         });
       if (!growable.length) return false;
       growable[0].ex.sets += 1;
+      if (relaxed) {
+        growable[0].ex.capRelaxed = true;
+      }
       return true;
     };
-    const addVariant = requireNewPattern => {
-      const candidateDays = plan
-        .map((day, dIdx) => ({ day, dIdx }))
-        .filter(({ day }) => isGroupCompatibleWithSessionV2(group, day.title))
-        .filter(({ day }) => (day.exercises || []).length < maxExpandedEx && dayTotalSetsV2(day) + MIN_SETS_PER_EXERCISE_V2 <= maxSessionSets)
-        .filter(({ day }) => dayGroupFractionalSetsV2(day, group) + MIN_SETS_PER_EXERCISE_V2 <= PER_SESSION_MUSCLE_CAP_V2)
+    const addVariant = onlyUnderServed => {
+      const groupRegions = regionsOfGroupV2(group).filter(r => ANATOMY_REGIONS_V2[r].tier !== "C");
+      const median = groupRegions.length
+        ? groupRegions.map(r => regionCov[r].effective).sort((a, b) => a - b)[Math.floor(groupRegions.length / 2)]
+        : 0;
+      const days = plan
+        .filter(day => isGroupCompatibleWithSessionV2(group, day.title))
+        .filter(day => (day.exercises || []).length < maxExpandedEx && dayRoomFor(day, group, MIN_SETS_PER_EXERCISE_V2))
         .sort((x, y) => {
-          const xc = (x.day.exercises || []).filter(e => e.group === group).length;
-          const yc = (y.day.exercises || []).filter(e => e.group === group).length;
-          if (xc !== yc) return xc - yc;
-          return dayTotalSetsV2(x.day) - dayTotalSetsV2(y.day);
+          const xc = (x.exercises || []).filter(e => e.group === group).length;
+          const yc = (y.exercises || []).filter(e => e.group === group).length;
+          return xc - yc || dayTotalSetsV2(x) - dayTotalSetsV2(y);
         });
-      for (const { day } of candidateDays) {
-        const usedDayNames = new Set((day.exercises || []).map(x => x.group + "::" + x.name));
-        const usedDayPP = new Set((day.exercises || []).map(x => x.pattern + "::" + x.portion));
-        const preferred = (COMPLEMENTARY_PATTERNS_BY_GROUP_V2[group] || []).filter(p => !requireNewPattern || !weekPatterns.has(p));
-        const candidate = pickComplementaryForGroupV2(group, profile, usedDayNames, usedWeekNames, usedDayPP, shouldSubstitutePain, preferred);
-        if (!candidate) continue;
-        if (requireNewPattern && weekPatterns.has(candidate.pattern)) continue;
-        if (candidate.pattern === "calf_bent_knee" && !bentAllowed(MIN_SETS_PER_EXERCISE_V2)) continue;
-        const newEx = makeExerciseFromLibraryV2(candidate, { goal, level, weekIndex });
-        hydrateExerciseV2(newEx, { goal, level, weekIndex });
-        newEx.sets = MIN_SETS_PER_EXERCISE_V2;
-        newEx.loadLevel = periodizationForWeekV2(goal, weekIndex).loadLevel;
-        newEx.weekIndex = weekIndex;
-        newEx.planGoal = goal;
-        newEx.planLevel = level;
-        newEx.variantBlock = Math.floor(weekIndex / 2) + 1;
-        newEx.sourceVariant = day.exercises?.[0]?.sourceVariant || day.title;
-        newEx.expandedComplementary = true;
-        newEx.restrictionNote = exerciseRestrictionNoteV2(newEx, profile);
-        day.exercises.push(newEx);
-        usedWeekNames.add(newEx.group + "::" + newEx.name);
+      const weekFam = new Set(entries.map(it => patternFamilyV2(it.ex.pattern)));
+      for (const day of days) {
+        const scored = candidatesFor(group, day)
+          .filter(c => c.pattern !== "calf_bent_knee" || bentAllowed(MIN_SETS_PER_EXERCISE_V2))
+          .map(c => {
+            const { primary } = exerciseRegionsV2(c);
+            const need = primary.reduce((s, r) => {
+              const info = ANATOMY_REGIONS_V2[r];
+              if (!info || info.tier === "C") return s;
+              return s + REGION_TIER_WEIGHT_V2[info.tier] / (1 + (regionCov[r]?.effective || 0));
+            }, 0);
+            const under = primary.some(r => ANATOMY_REGIONS_V2[r] && ANATOMY_REGIONS_V2[r].tier !== "C" && (regionCov[r]?.effective || 0) <= median);
+            const repeat = weekFam.has(patternFamilyV2(c.pattern)) ? 1 : 0;
+            return { c, need: need - repeat * 0.5, under, repeat };
+          })
+          // Regiones C (lumbares, trapecio, antebrazo) se cubren de forma indirecta: no se usan para sumar volumen.
+          .filter(x => exerciseRegionsV2(x.c).primary.some(r => ANATOMY_REGIONS_V2[r] && ANATOMY_REGIONS_V2[r].tier !== "C"))
+          .filter(x => !onlyUnderServed || (x.under && !x.repeat))
+          .sort((a, b) => b.need - a.need);
+        if (!scored.length) continue;
+        const ex = newExerciseFrom(scored[0].c, day);
+        day.exercises.push(ex);
+        usedWeekNames.add(ex.group + "::" + ex.name);
         return true;
       }
       return false;
     };
     if (growTo(() => COMFORT_SETS_PER_EXERCISE_V2)) continue;
     if (addVariant(true)) continue;
-    if (growTo(() => 99)) continue;
+    if (growTo(e => capOf(e))) continue;
     if (addVariant(false)) continue;
 
     // c) sin espacio en la sesión: tomar series de un grupo que ya está sobre su objetivo
     //    (o retirar una variante sobrante) en un día compatible; la siguiente vuelta usa ese espacio.
     let moved = false;
     for (const day of plan.filter(day => isGroupCompatibleWithSessionV2(group, day.title) && dayGroupFractionalSetsV2(day, group) + 1 <= PER_SESSION_MUSCLE_CAP_V2)) {
-      const ownGrowable = (day.exercises || []).some(ex => ex.group === group && (Number(ex.sets) || 0) < maxSetsForExerciseV2(ex, goal, level, daysCount, isDeload));
+      const ownGrowable = (day.exercises || []).some(ex => ex.group === group && (Number(ex.sets) || 0) < capOf(ex));
       const needSlot = !ownGrowable && (day.exercises || []).length >= maxExpandedEx;
       const donors = (day.exercises || [])
         .filter(ex => ex.group !== group)
         .map(ex => {
-          const t = targetFor(ex.group, eff);
+          const t = targetFor(ex.group);
           if (!t) return null;
           const sets = Number(ex.sets) || 0;
           const surplus = (eff.effective[ex.group] || 0) - t.target;
-          const removeWhole = needSlot || sets <= MIN_SETS_PER_EXERCISE_V2;
+          const removeWhole = needSlot || sets <= minOf(ex);
           const loss = removeWhole ? sets : 1;
           if (surplus < loss || (eff.direct[ex.group] || 0) - loss < t.minDirect) return null;
-          if (removeWhole && isOnlyPatternInWeekV2(plan, ex)) return null;
+          if (coversRegionAlone(ex, removeWhole ? 0 : sets - 1)) return null;
           return { ex, surplus, removeWhole };
         })
         .filter(Boolean)
@@ -2879,12 +3418,19 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
       moved = true;
       break;
     }
-    if (!moved) blocked.add(group);
+    if (moved) continue;
+    // d) último recurso (sesiones cortas o pocos días): 1 serie más que el techo preferente, informado.
+    if (allowCapRelax && growTo(e => capOf(e) + 1, true)) continue;
+    blocked.add(group);
   }
 
-  // Paso 3: notas de dosis y reglas finas por grupo
-  grouped = collectGrouped();
-  Object.entries(grouped).forEach(([group, entries]) => {
+  // El relleno pudo sumar trabajo indirecto (p. ej. presses → tríceps): se vuelve a aplicar el techo efectivo.
+  enforceEffectiveCeiling();
+
+  // Paso 5: notas de dosis y reglas finas por grupo
+  const finalGroups = {};
+  plan.forEach((day, dIdx) => (day.exercises || []).forEach(e => { (finalGroups[e.group] = finalGroups[e.group] || []).push({ ex: e, day, dIdx }); }));
+  Object.entries(finalGroups).forEach(([group, entries]) => {
     const band = volumeBandForGoalV2(goal, group);
     if (!band[1]) return;
 
@@ -2892,17 +3438,15 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     if (group === "Gemelos") {
       const straight = entries.filter(x => x.ex.pattern === "calf_straight_knee");
       const bent = entries.filter(x => x.ex.pattern === "calf_bent_knee");
-      if (straight.length && bent.length) {
-        const minStraight = Math.min(...straight.map(x => Number(x.ex.sets) || 0));
-        bent.forEach(b => {
-          if ((Number(b.ex.sets) || 0) > minStraight) {
-            b.ex.sets = Math.max(minSetsForExerciseV2(b.ex, isDeload), minStraight);
-          }
-        });
+      const total = list => list.reduce((s, x) => s + (Number(x.ex.sets) || 0), 0);
+      let guard = 0;
+      while (straight.length && bent.length && total(bent) > total(straight) && guard++ < 10) {
+        const b = bent.sort((x, y) => (Number(y.ex.sets) || 0) - (Number(x.ex.sets) || 0))[0];
+        if ((Number(b.ex.sets) || 0) <= minOf(b.ex)) break;
+        b.ex.sets -= 1;
       }
     }
 
-    // Etiqueta de retorno marginal actualizada
     const finalTotal = entries.reduce((s, item) => s + (Number(item.ex.sets) || 0), 0);
     const ratio = finalTotal / band[1];
     const mg = marginalGainForSetV2(finalTotal, band[1]);
@@ -2916,13 +3460,28 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     entries.forEach(({ ex }) => { ex.marginalDoseNote = doseNote; });
   });
 
-  // Paso 4: Red de seguridad final de topes por ejercicio
+  // Paso 6a: tope por sesión (perSession2026). Si un músculo pasa de ~11 series fraccionales en un día, se bajan
+  // series directas de ese día (sin romper el mínimo de cada región). Mover a otro día ya se intentó al repartir.
   plan.forEach(day => {
-    (day.exercises || []).forEach(e => {
-      const cap = maxSetsForExerciseV2(e, goal, level, daysCount, isDeload);
-      if (Number(e.sets) > cap) e.sets = cap;
+    ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos"].forEach(group => {
+      let guard = 0;
+      while (dayGroupFractionalSetsV2(day, group) > PER_SESSION_MUSCLE_CAP_V2 && guard++ < 12) {
+        const own = (day.exercises || [])
+          .filter(e => e.group === group && (Number(e.sets) || 0) > minOf(e) && !coversRegionAlone(e, (Number(e.sets) || 0) - 1))
+          .sort((a, b) => (Number(b.sets) || 0) - (Number(a.sets) || 0));
+        if (!own.length) break;
+        own[0].sets -= 1;
+      }
     });
   });
+
+  // Paso 6: red de seguridad de topes por ejercicio (el último recurso permite +1 y queda marcado)
+  plan.forEach(day => (day.exercises || []).forEach(e => {
+    const cap = capOf(e) + (e.capRelaxed ? 1 : 0);
+    if (Number(e.sets) > cap) e.sets = cap;
+    if (e.capRelaxed && Number(e.sets) <= capOf(e)) delete e.capRelaxed;
+    if (e.capRelaxed) e.capRelaxedNote = "Una serie sobre el rango habitual: con el tiempo disponible no cabía otra variante para completar el volumen semanal.";
+  }));
 
   return plan;
 }
@@ -3066,6 +3625,17 @@ const PrimeBiomechanicsV2 = {
   PER_SESSION_MUSCLE_CAP_V2,
   MIN_SETS_PER_EXERCISE_V2,
   COMFORT_SETS_PER_EXERCISE_V2,
+  ANATOMY_REGIONS_V2,
+  LEGACY_PORTION_MAP_V2,
+  PATTERN_REGIONS_V2,
+  PATTERN_FAMILY_V2,
+  normalizePortionV2,
+  patternFamilyV2,
+  exerciseRegionsV2,
+  calculateRegionCoverageV2,
+  regionsOfGroupV2,
+  regionMinimumV2,
+  buildCoverageReportV2,
   minSetsForExerciseV2,
   dayGroupFractionalSetsV2,
   BIOMECH_ENGINE_VERSION,
