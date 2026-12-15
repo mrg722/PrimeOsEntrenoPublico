@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "proposito": "Resúmenes amigables de las 34 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
+    "proposito": "Resúmenes amigables de las 41 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
     "autor": "Prime OS",
-    "version": "2026-12-14",
+    "version": "2026-12-15",
     "comoSeUsa": "Cada entrada se une al EVIDENCE_REGISTRY existente por su campo 'key', que coincide con las claves de EVIDENCE_KEYS en app.js. NO se modifica el registro original: se añade este archivo como capa de contenido.",
-    "aviso": "Las 34 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
+    "aviso": "Las 41 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
     "licencia": "Texto original redactado para Prime OS. No reproduce los artículos."
   },
   "fuentes": [
@@ -21,7 +21,10 @@
       "queNoDice": "No dice que exista una única rutina óptima, ni un número mágico de series.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "marco", "nota": "Diagrama de 3 anillos: volumen, intensidad, frecuencia, con la zona de solape marcada como 'donde funciona casi todo'." }
+      "grafico": {
+        "tipo": "marco",
+        "nota": "Diagrama de 3 anillos: volumen, intensidad, frecuencia, con la zona de solape marcada como 'donde funciona casi todo'."
+      }
     },
     {
       "key": "dose2026",
@@ -36,7 +39,42 @@
       "queNoDice": "No fija un máximo fisiológico universal ni dice que todo el mundo deba llegar al tope del rango.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "curva-rendimientos-decrecientes", "x": "Series por semana", "y": "Ganancia", "puntos": [[0,0],[4,38],[8,66],[12,83],[16,92],[20,97],[24,100]], "anotacion": "La curva se aplana: el beneficio por serie extra baja." }
+      "grafico": {
+        "tipo": "curva-rendimientos-decrecientes",
+        "x": "Series por semana",
+        "y": "Ganancia",
+        "puntos": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            8,
+            66
+          ],
+          [
+            12,
+            83
+          ],
+          [
+            16,
+            92
+          ],
+          [
+            20,
+            97
+          ],
+          [
+            24,
+            100
+          ]
+        ],
+        "anotacion": "La curva se aplana: el beneficio por serie extra baja."
+      }
     },
     {
       "key": "bjsm2023",
@@ -51,7 +89,28 @@
       "queNoDice": "No dice que da igual lo que hagas: las dosis muy bajas siguen rindiendo menos.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Carga alta · fuerza", 92], ["Carga moderada · fuerza", 71], ["Múltiples series · hipertrofia", 88], ["Serie única · hipertrofia", 64]], "nota": "Valores ilustrativos del orden relativo, no cifras del estudio." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Carga alta · fuerza",
+            92
+          ],
+          [
+            "Carga moderada · fuerza",
+            71
+          ],
+          [
+            "Múltiples series · hipertrofia",
+            88
+          ],
+          [
+            "Serie única · hipertrofia",
+            64
+          ]
+        ],
+        "nota": "Valores ilustrativos del orden relativo, no cifras del estudio."
+      }
     },
     {
       "key": "rir2024",
@@ -66,7 +125,65 @@
       "queNoDice": "No dice que haya que llegar al fallo. Dice que la proximidad importa, no que el fallo sea obligatorio.",
       "certeza": "moderada-alta",
       "verificado": true,
-      "grafico": { "tipo": "doble-curva", "x": "Repeticiones en reserva (RIR)", "series": { "Hipertrofia": [[5,52],[4,63],[3,76],[2,87],[1,95],[0,100]], "Fuerza": [[5,84],[4,88],[3,91],[2,94],[1,96],[0,97]] }, "anotacion": "La curva de fuerza es mucho más plana." }
+      "grafico": {
+        "tipo": "doble-curva",
+        "x": "Repeticiones en reserva (RIR)",
+        "series": {
+          "Hipertrofia": [
+            [
+              5,
+              52
+            ],
+            [
+              4,
+              63
+            ],
+            [
+              3,
+              76
+            ],
+            [
+              2,
+              87
+            ],
+            [
+              1,
+              95
+            ],
+            [
+              0,
+              100
+            ]
+          ],
+          "Fuerza": [
+            [
+              5,
+              84
+            ],
+            [
+              4,
+              88
+            ],
+            [
+              3,
+              91
+            ],
+            [
+              2,
+              94
+            ],
+            [
+              1,
+              96
+            ],
+            [
+              0,
+              97
+            ]
+          ]
+        },
+        "anotacion": "La curva de fuerza es mucho más plana."
+      }
     },
     {
       "key": "failure2023",
@@ -81,7 +198,28 @@
       "queNoDice": "No dice que entrenar muy lejos del fallo (RIR 5+) dé los mismos resultados.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Al fallo", 100], ["RIR 1-2", 97], ["RIR 3-4", 88], ["RIR 5+", 70]], "nota": "Orden relativo ilustrativo." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Al fallo",
+            100
+          ],
+          [
+            "RIR 1-2",
+            97
+          ],
+          [
+            "RIR 3-4",
+            88
+          ],
+          [
+            "RIR 5+",
+            70
+          ]
+        ],
+        "nota": "Orden relativo ilustrativo."
+      }
     },
     {
       "key": "failure2022",
@@ -96,7 +234,13 @@
       "queNoDice": "No dice que el fallo sea inútil ni que esté prohibido.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "balanza", "izquierda": "Al fallo", "derecha": "Sin fallo", "inclinacion": 0.05, "nota": "Prácticamente equilibrada." }
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "Al fallo",
+        "derecha": "Sin fallo",
+        "inclinacion": 0.05,
+        "nota": "Prácticamente equilibrada."
+      }
     },
     {
       "key": "rest2024",
@@ -111,7 +255,15 @@
       "queNoDice": "No dice que el descanso sea irrelevante.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "banda", "x": "Descanso entre series (min)", "banda": [1.5, 3], "nota": "Zona de partida típica; se ajusta al ejercicio y al objetivo." }
+      "grafico": {
+        "tipo": "banda",
+        "x": "Descanso entre series (min)",
+        "banda": [
+          1.5,
+          3
+        ],
+        "nota": "Zona de partida típica; se ajusta al ejercicio y al objetivo."
+      }
     },
     {
       "key": "periodization2022",
@@ -126,7 +278,65 @@
       "queNoDice": "No demuestra la misma ventaja clara para hipertrofia.",
       "certeza": "moderada-alta",
       "verificado": true,
-      "grafico": { "tipo": "lineas-semanas", "series": { "Periodizado": [[1,100],[2,104],[3,108],[4,106],[5,112],[6,116]], "No periodizado": [[1,100],[2,103],[3,105],[4,106],[5,107],[6,108]] }, "x": "Semana", "y": "Fuerza relativa" }
+      "grafico": {
+        "tipo": "lineas-semanas",
+        "series": {
+          "Periodizado": [
+            [
+              1,
+              100
+            ],
+            [
+              2,
+              104
+            ],
+            [
+              3,
+              108
+            ],
+            [
+              4,
+              106
+            ],
+            [
+              5,
+              112
+            ],
+            [
+              6,
+              116
+            ]
+          ],
+          "No periodizado": [
+            [
+              1,
+              100
+            ],
+            [
+              2,
+              103
+            ],
+            [
+              3,
+              105
+            ],
+            [
+              4,
+              106
+            ],
+            [
+              5,
+              107
+            ],
+            [
+              6,
+              108
+            ]
+          ]
+        },
+        "x": "Semana",
+        "y": "Fuerza relativa"
+      }
     },
     {
       "key": "fullbody2024",
@@ -141,7 +351,20 @@
       "queNoDice": "No dice que cualquier reparto sirva si deja un músculo con una sola exposición pobre a la semana.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Full Body", 97], ["Split", 100]], "nota": "Diferencia pequeña cuando el volumen semanal se iguala." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Full Body",
+            97
+          ],
+          [
+            "Split",
+            100
+          ]
+        ],
+        "nota": "Diferencia pequeña cuando el volumen semanal se iguala."
+      }
     },
     {
       "key": "load2021",
@@ -156,7 +379,20 @@
       "queNoDice": "No dice que las cargas bajas sean igual de buenas para fuerza máxima.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "doble-barra-rango", "rangos": { "Fuerza": [1, 8], "Hipertrofia": [5, 30] }, "x": "Repeticiones por serie" }
+      "grafico": {
+        "tipo": "doble-barra-rango",
+        "rangos": {
+          "Fuerza": [
+            1,
+            8
+          ],
+          "Hipertrofia": [
+            5,
+            30
+          ]
+        },
+        "x": "Repeticiones por serie"
+      }
     },
     {
       "key": "order2021",
@@ -171,7 +407,28 @@
       "queNoDice": "No dice que lo último no sirva, ni que el orden importe más que el volumen total.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-orden", "series": [["1.º de la sesión", 100], ["2.º", 92], ["3.º", 85], ["Último", 76]], "nota": "Tendencia relativa en ganancias de fuerza del ejercicio." }
+      "grafico": {
+        "tipo": "barras-orden",
+        "series": [
+          [
+            "1.º de la sesión",
+            100
+          ],
+          [
+            "2.º",
+            92
+          ],
+          [
+            "3.º",
+            85
+          ],
+          [
+            "Último",
+            76
+          ]
+        ],
+        "nota": "Tendencia relativa en ganancias de fuerza del ejercicio."
+      }
     },
     {
       "key": "concurrent2026",
@@ -186,7 +443,14 @@
       "queNoDice": "No dice que puedas meter cardio ilimitado sin consecuencias.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "matriz", "ejes": ["Proximidad a la sesión de fuerza", "Volumen de cardio"], "nota": "Zona verde: separado y moderado. Zona ámbar: mucho volumen pegado a la sesión." }
+      "grafico": {
+        "tipo": "matriz",
+        "ejes": [
+          "Proximidad a la sesión de fuerza",
+          "Volumen de cardio"
+        ],
+        "nota": "Zona verde: separado y moderado. Zona ámbar: mucho volumen pegado a la sesión."
+      }
     },
     {
       "key": "screening2015",
@@ -201,7 +465,19 @@
       "queNoDice": "Pasar el cribado de Prime OS NO es una autorización médica.",
       "certeza": "alta",
       "verificado": true,
-      "grafico": { "tipo": "diagrama-decision", "nodos": ["¿Entrenas ya?", "¿Síntomas?", "¿Enfermedad conocida?", "¿Intensidad prevista?"], "salidas": ["Puedes empezar", "Consulta antes"] }
+      "grafico": {
+        "tipo": "diagrama-decision",
+        "nodos": [
+          "¿Entrenas ya?",
+          "¿Síntomas?",
+          "¿Enfermedad conocida?",
+          "¿Intensidad prevista?"
+        ],
+        "salidas": [
+          "Puedes empezar",
+          "Consulta antes"
+        ]
+      }
     },
     {
       "key": "volumeModel2024",
@@ -216,7 +492,10 @@
       "queNoDice": "No fija un número óptimo universal.",
       "certeza": "moderada-alta",
       "verificado": true,
-      "grafico": { "tipo": "curva-suave", "nota": "Comparación entre una curva continua y una escalera de escalones, para enseñar por qué el motor usa la primera." }
+      "grafico": {
+        "tipo": "curva-suave",
+        "nota": "Comparación entre una curva continua y una escalera de escalones, para enseñar por qué el motor usa la primera."
+      }
     },
     {
       "key": "autoregulation2022",
@@ -231,7 +510,65 @@
       "queNoDice": "No dice que planificar sobre sea innecesario: la autorregulación ajusta un plan, no lo sustituye.",
       "certeza": "moderada-alta",
       "verificado": true,
-      "grafico": { "tipo": "lineas-semanas", "series": { "Autorregulado": [[1,100],[2,105],[3,103],[4,110],[5,114],[6,119]], "Porcentaje fijo": [[1,100],[2,104],[3,108],[4,112],[5,110],[6,113]] }, "x": "Semana", "y": "Rendimiento" }
+      "grafico": {
+        "tipo": "lineas-semanas",
+        "series": {
+          "Autorregulado": [
+            [
+              1,
+              100
+            ],
+            [
+              2,
+              105
+            ],
+            [
+              3,
+              103
+            ],
+            [
+              4,
+              110
+            ],
+            [
+              5,
+              114
+            ],
+            [
+              6,
+              119
+            ]
+          ],
+          "Porcentaje fijo": [
+            [
+              1,
+              100
+            ],
+            [
+              2,
+              104
+            ],
+            [
+              3,
+              108
+            ],
+            [
+              4,
+              112
+            ],
+            [
+              5,
+              110
+            ],
+            [
+              6,
+              113
+            ]
+          ]
+        },
+        "x": "Semana",
+        "y": "Rendimiento"
+      }
     },
     {
       "key": "volumeProgression2025",
@@ -246,7 +583,20 @@
       "queNoDice": "No dice que nunca haya que subir volumen.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Subir volumen", 100], ["Mantener volumen", 94]], "nota": "Diferencia menor de lo que suele asumirse." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Subir volumen",
+            100
+          ],
+          [
+            "Mantener volumen",
+            94
+          ]
+        ],
+        "nota": "Diferencia menor de lo que suele asumirse."
+      }
     },
     {
       "key": "setProgression2025",
@@ -261,7 +611,19 @@
       "queNoDice": "No establece un protocolo óptimo de progresión.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Progresión cada 2 semanas", 100], ["Volumen mantenido", 96]] }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Progresión cada 2 semanas",
+            100
+          ],
+          [
+            "Volumen mantenido",
+            96
+          ]
+        ]
+      }
     },
     {
       "key": "individualDose2026",
@@ -276,7 +638,15 @@
       "queNoDice": "No convierte esas mesetas en límites universales para todas las personas.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "multi-curva", "series": ["Volumen", "Intensidad", "Frecuencia"], "nota": "Tres curvas que se aplanan en puntos distintos." }
+      "grafico": {
+        "tipo": "multi-curva",
+        "series": [
+          "Volumen",
+          "Intensidad",
+          "Frecuencia"
+        ],
+        "nota": "Tres curvas que se aplanan en puntos distintos."
+      }
     },
     {
       "key": "perSession2026",
@@ -291,7 +661,42 @@
       "queNoDice": "No fija un máximo por ejercicio, y los propios autores advierten que hay pocos datos con volúmenes por sesión muy altos y que contar las series indirectas como 0,5 no está validado.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "curva-rendimientos-decrecientes", "x": "Series por sesión (por músculo)", "y": "Ganancia relativa", "puntos": [[0,0], [2,40], [4,64], [6,79], [8,89], [10,95], [12,98]], "anotacion": "Forma ilustrativa: cada serie extra en la misma sesión aporta menos." }
+      "grafico": {
+        "tipo": "curva-rendimientos-decrecientes",
+        "x": "Series por sesión (por músculo)",
+        "y": "Ganancia relativa",
+        "puntos": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            40
+          ],
+          [
+            4,
+            64
+          ],
+          [
+            6,
+            79
+          ],
+          [
+            8,
+            89
+          ],
+          [
+            10,
+            95
+          ],
+          [
+            12,
+            98
+          ]
+        ],
+        "anotacion": "Forma ilustrativa: cada serie extra en la misma sesión aporta menos."
+      }
     },
     {
       "key": "volumeReview2022",
@@ -306,7 +711,24 @@
       "queNoDice": "No prohíbe más de 20 series ni aplica igual a todas las personas: la muestra fue de hombres jóvenes entrenados y en tríceps el volumen alto sí ganó.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["<12 series/sem", 80], ["12-20 series/sem", 100], [">20 series/sem", 101]], "nota": "Orden relativo ilustrativo en cuádriceps y bíceps." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "<12 series/sem",
+            80
+          ],
+          [
+            "12-20 series/sem",
+            100
+          ],
+          [
+            ">20 series/sem",
+            101
+          ]
+        ],
+        "nota": "Orden relativo ilustrativo en cuádriceps y bíceps."
+      }
     },
     {
       "key": "variation2022",
@@ -321,7 +743,24 @@
       "queNoDice": "No dice cuántos ejercicios distintos son óptimos, y los estudios incluyeron solo hombres jóvenes.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Variación planificada", 100], ["Ejercicio fijo", 90], ["Variación aleatoria", 84]], "nota": "Orden relativo ilustrativo, no cifras del estudio." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Variación planificada",
+            100
+          ],
+          [
+            "Ejercicio fijo",
+            90
+          ],
+          [
+            "Variación aleatoria",
+            84
+          ]
+        ],
+        "nota": "Orden relativo ilustrativo, no cifras del estudio."
+      }
     },
     {
       "key": "regionalVar2021",
@@ -336,7 +775,20 @@
       "queNoDice": "Es un estudio pequeño en hombres desentrenados; no dice que haya que cambiar de ejercicio cada día.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Zonas que crecieron · variando", 100], ["Zonas que crecieron · sin variar", 55]], "nota": "Ilustrativo: el grupo que variaba creció en todas las zonas medidas." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Zonas que crecieron · variando",
+            100
+          ],
+          [
+            "Zonas que crecieron · sin variar",
+            55
+          ]
+        ],
+        "nota": "Ilustrativo: el grupo que variaba creció en todas las zonas medidas."
+      }
     },
     {
       "key": "rectusFemoris2021",
@@ -351,7 +803,20 @@
       "queNoDice": "No dice que la sentadilla sea peor ejercicio: trabaja otras zonas y otras capacidades.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Recto femoral · extensión", 100], ["Recto femoral · sentadilla", 35]], "nota": "Ilustrativo: solo la extensión hizo crecer todas sus regiones." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Recto femoral · extensión",
+            100
+          ],
+          [
+            "Recto femoral · sentadilla",
+            35
+          ]
+        ],
+        "nota": "Ilustrativo: solo la extensión hizo crecer todas sus regiones."
+      }
     },
     {
       "key": "squatDepth2019",
@@ -366,7 +831,28 @@
       "queNoDice": "No obliga a bajar al máximo si hay dolor o poca movilidad.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Aductores · completa", 62], ["Aductores · media", 27], ["Glúteo · completa", 67], ["Glúteo · media", 22]], "nota": "Aumento de volumen ×10 (%): 6,2 vs 2,7 y 6,7 vs 2,2." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Aductores · completa",
+            62
+          ],
+          [
+            "Aductores · media",
+            27
+          ],
+          [
+            "Glúteo · completa",
+            67
+          ],
+          [
+            "Glúteo · media",
+            22
+          ]
+        ],
+        "nota": "Aumento de volumen ×10 (%): 6,2 vs 2,7 y 6,7 vs 2,2."
+      }
     },
     {
       "key": "hamstringsLength2021",
@@ -381,7 +867,20 @@
       "queNoDice": "No dice que el curl acostado no sirva: también hizo crecer y protegió igual frente al daño muscular.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Curl sentado", 14], ["Curl acostado", 9]], "nota": "Aumento del volumen de isquiosurales (%)." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Curl sentado",
+            14
+          ],
+          [
+            "Curl acostado",
+            9
+          ]
+        ],
+        "nota": "Aumento del volumen de isquiosurales (%)."
+      }
     },
     {
       "key": "tricepsOverhead2023",
@@ -396,7 +895,20 @@
       "queNoDice": "No dice que el tríceps en polea con el brazo abajo sea inútil: también hizo crecer.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Sobre la cabeza", 19.9], ["Brazo abajo", 13.9]], "nota": "Aumento del volumen total del tríceps (%)." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Sobre la cabeza",
+            19.9
+          ],
+          [
+            "Brazo abajo",
+            13.9
+          ]
+        ],
+        "nota": "Aumento del volumen total del tríceps (%)."
+      }
     },
     {
       "key": "calvesLength2023",
@@ -411,7 +923,28 @@
       "queNoDice": "No dice que el gemelo sentado sobre: sirve para el sóleo. El estudio fue con personas no entrenadas.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Gemelo lateral · de pie", 12.4], ["Gemelo lateral · sentado", 1.7], ["Gemelo medial · de pie", 9.2], ["Gemelo medial · sentado", 0.6]], "nota": "Aumento de volumen (%)." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Gemelo lateral · de pie",
+            12.4
+          ],
+          [
+            "Gemelo lateral · sentado",
+            1.7
+          ],
+          [
+            "Gemelo medial · de pie",
+            9.2
+          ],
+          [
+            "Gemelo medial · sentado",
+            0.6
+          ]
+        ],
+        "nota": "Aumento de volumen (%)."
+      }
     },
     {
       "key": "inclineBench2020",
@@ -426,7 +959,28 @@
       "queNoDice": "Solo una de tres zonas medidas mostró diferencias, y fue con personas sin experiencia.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Pecho superior · inclinado", 100], ["Pecho superior · plano", 55], ["Fuerza · inclinado", 100], ["Fuerza · plano", 100]], "nota": "Ilustrativo: igual fuerza, más pecho superior con inclinado." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Pecho superior · inclinado",
+            100
+          ],
+          [
+            "Pecho superior · plano",
+            55
+          ],
+          [
+            "Fuerza · inclinado",
+            100
+          ],
+          [
+            "Fuerza · plano",
+            100
+          ]
+        ],
+        "nota": "Ilustrativo: igual fuerza, más pecho superior con inclinado."
+      }
     },
     {
       "key": "gluteHipThrust2023",
@@ -441,7 +995,13 @@
       "queNoDice": "No dice que la mayor activación del hip thrust en el electromiograma se traduzca en más crecimiento: en este estudio no lo hizo.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "balanza", "izquierda": "Hip thrust", "derecha": "Sentadilla", "inclinacion": 0.03, "nota": "Crecimiento de glúteo prácticamente igual." }
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "Hip thrust",
+        "derecha": "Sentadilla",
+        "inclinacion": 0.03,
+        "nota": "Crecimiento de glúteo prácticamente igual."
+      }
     },
     {
       "key": "deltoidEmg2020",
@@ -456,11 +1016,360 @@
       "queNoDice": "La activación eléctrica no mide crecimiento muscular directamente; es una guía para elegir ejercicios.",
       "certeza": "moderada",
       "verificado": true,
-      "grafico": { "tipo": "barras-comparativas", "series": [["Deltoide medio · elevación lateral", 30], ["Deltoide medio · press banca", 5], ["Deltoide medio · aperturas", 3]], "nota": "Activación aproximada (% de la contracción máxima) en Campos 2020." }
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Deltoide medio · elevación lateral",
+            30
+          ],
+          [
+            "Deltoide medio · press banca",
+            5
+          ],
+          [
+            "Deltoide medio · aperturas",
+            3
+          ]
+        ],
+        "nota": "Activación aproximada (% de la contracción máxima) en Campos 2020."
+      }
     },
-    {"key": "weeklyDose2017", "pmid": "27433992", "orden": 31, "etiqueta": "Más series semanales, más músculo", "tema": "volumen", "icono": "grafico", "queDice": "Meta-análisis de 15 estudios (34 grupos). Cada serie semanal adicional se asoció a un poco más de crecimiento muscular (cerca de +0,37 % por serie); los grupos con más volumen crecieron alrededor de 3,9 % más que los de menos volumen.", "queSignifica": "El volumen semanal por músculo es una palanca real. Si te quedas corto de series en la semana, dejas resultados sobre la mesa.", "comoLoUsaPrimeOS": "El motor no recorta el volumen semanal para que quepa en pocos ejercicios: completa las series objetivo de cada grupo agregando variantes.", "queNoDice": "No fija un número máximo de series, y la categoría de 10 o más series semanales mostró solo una tendencia, no una diferencia segura.", "certeza": "moderada", "verificado": true, "grafico": {"tipo": "curva-rendimientos-decrecientes", "x": "Series semanales por músculo", "y": "Crecimiento relativo", "puntos": [[0, 0], [5, 40], [10, 70], [15, 88], [20, 96]], "anotacion": "Forma ilustrativa: más series suman, con rendimientos decrecientes."}},
-    {"key": "frequency2019", "pmid": "30558493", "orden": 32, "etiqueta": "Con el mismo volumen, la frecuencia pesa poco", "tema": "volumen", "icono": "calendario", "queDice": "Meta-análisis de 25 estudios. Con el volumen semanal igualado, entrenar un músculo 1, 2 o 3+ veces por semana dio una hipertrofia similar.", "queSignifica": "Lo que importa es juntar las series de la semana. Puedes repartirlas en los días que te acomoden.", "comoLoUsaPrimeOS": "Por eso el motor reparte el volumen de cada músculo en varios días y ejercicios, en vez de concentrarlo en una sesión larga.", "queNoDice": "No dice que la frecuencia no sirva cuando el volumen no está igualado: entrenar más días suele permitir hacer más series en total.", "certeza": "alta", "verificado": true, "grafico": {"tipo": "barras-comparativas", "series": [["1 día/semana", 96], ["2 días/semana", 100], ["3+ días/semana", 100]], "nota": "Orden relativo ilustrativo con volumen igualado, no cifras del estudio."}},
-    {"key": "exerciseVariation2014", "pmid": "24832974", "orden": 33, "etiqueta": "Variar ejercicios hace crecer todas las porciones", "tema": "seleccion", "icono": "red", "queDice": "Ensayo de 12 semanas con resonancia. El cuádriceps creció parecido en todos los grupos, pero solo los que variaron los ejercicios lograron hipertrofia en todas sus cabezas; con un único ejercicio no crecieron el vasto medial ni el recto femoral.", "queSignifica": "Repetir siempre el mismo ejercicio puede dejar porciones del músculo sin estímulo, aunque el tamaño total aumente.", "comoLoUsaPrimeOS": "El motor completa el volumen con variantes de distinto patrón o porción (por ejemplo prensa, sentadilla y extensión de rodilla) en lugar de sumar series a un solo ejercicio.", "queNoDice": "No mostró más crecimiento total del músculo con la variación, y la muestra fue pequeña (49 personas).", "certeza": "moderada", "verificado": true, "grafico": {"tipo": "barras-comparativas", "series": [["Porciones que crecieron · ejercicios variados", 4], ["Porciones que crecieron · un solo ejercicio", 2]], "nota": "Cabezas del cuádriceps con hipertrofia significativa (de 4)."}},
-    {"key": "variedExercises2025", "pmid": "39388663", "orden": 34, "etiqueta": "Rotar ejercicios no cuesta resultados", "tema": "seleccion", "icono": "red", "queDice": "Ensayo de 10 semanas en 70 mujeres jóvenes con 2 series por ejercicio. Cambiar los ejercicios de pierna en cada sesión de la semana dio el mismo crecimiento muscular y la misma fuerza que repetir siempre los mismos.", "queSignifica": "Con 2-3 series por ejercicio y variedad planificada se progresa igual de bien. Puedes variar sin miedo a perder resultados.", "comoLoUsaPrimeOS": "Respalda usar 2-3 series por ejercicio y repartir el volumen del músculo entre variantes de distintos días de la semana.", "queNoDice": "No mostró que la variación sea superior; mostró que es igual de efectiva. Solo estudió pierna en mujeres jóvenes.", "certeza": "moderada", "verificado": true, "grafico": {"tipo": "balanza", "izquierda": "Ejercicios rotados", "derecha": "Ejercicios fijos", "inclinacion": 0.0, "nota": "Hipertrofia y fuerza similares en ambos grupos."}}
+    {
+      "key": "weeklyDose2017",
+      "pmid": "27433992",
+      "orden": 31,
+      "etiqueta": "Más series semanales, más músculo",
+      "tema": "volumen",
+      "icono": "grafico",
+      "queDice": "Meta-análisis de 15 estudios (34 grupos). Cada serie semanal adicional se asoció a un poco más de crecimiento muscular (cerca de +0,37 % por serie); los grupos con más volumen crecieron alrededor de 3,9 % más que los de menos volumen.",
+      "queSignifica": "El volumen semanal por músculo es una palanca real. Si te quedas corto de series en la semana, dejas resultados sobre la mesa.",
+      "comoLoUsaPrimeOS": "El motor no recorta el volumen semanal para que quepa en pocos ejercicios: completa las series objetivo de cada grupo agregando variantes.",
+      "queNoDice": "No fija un número máximo de series, y la categoría de 10 o más series semanales mostró solo una tendencia, no una diferencia segura.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "curva-rendimientos-decrecientes",
+        "x": "Series semanales por músculo",
+        "y": "Crecimiento relativo",
+        "puntos": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            40
+          ],
+          [
+            10,
+            70
+          ],
+          [
+            15,
+            88
+          ],
+          [
+            20,
+            96
+          ]
+        ],
+        "anotacion": "Forma ilustrativa: más series suman, con rendimientos decrecientes."
+      }
+    },
+    {
+      "key": "frequency2019",
+      "pmid": "30558493",
+      "orden": 32,
+      "etiqueta": "Con el mismo volumen, la frecuencia pesa poco",
+      "tema": "volumen",
+      "icono": "calendario",
+      "queDice": "Meta-análisis de 25 estudios. Con el volumen semanal igualado, entrenar un músculo 1, 2 o 3+ veces por semana dio una hipertrofia similar.",
+      "queSignifica": "Lo que importa es juntar las series de la semana. Puedes repartirlas en los días que te acomoden.",
+      "comoLoUsaPrimeOS": "Por eso el motor reparte el volumen de cada músculo en varios días y ejercicios, en vez de concentrarlo en una sesión larga.",
+      "queNoDice": "No dice que la frecuencia no sirva cuando el volumen no está igualado: entrenar más días suele permitir hacer más series en total.",
+      "certeza": "alta",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "1 día/semana",
+            96
+          ],
+          [
+            "2 días/semana",
+            100
+          ],
+          [
+            "3+ días/semana",
+            100
+          ]
+        ],
+        "nota": "Orden relativo ilustrativo con volumen igualado, no cifras del estudio."
+      }
+    },
+    {
+      "key": "exerciseVariation2014",
+      "pmid": "24832974",
+      "orden": 33,
+      "etiqueta": "Variar ejercicios hace crecer todas las porciones",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "Ensayo de 12 semanas con resonancia. El cuádriceps creció parecido en todos los grupos, pero solo los que variaron los ejercicios lograron hipertrofia en todas sus cabezas; con un único ejercicio no crecieron el vasto medial ni el recto femoral.",
+      "queSignifica": "Repetir siempre el mismo ejercicio puede dejar porciones del músculo sin estímulo, aunque el tamaño total aumente.",
+      "comoLoUsaPrimeOS": "El motor completa el volumen con variantes de distinto patrón o porción (por ejemplo prensa, sentadilla y extensión de rodilla) en lugar de sumar series a un solo ejercicio.",
+      "queNoDice": "No mostró más crecimiento total del músculo con la variación, y la muestra fue pequeña (49 personas).",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Porciones que crecieron · ejercicios variados",
+            4
+          ],
+          [
+            "Porciones que crecieron · un solo ejercicio",
+            2
+          ]
+        ],
+        "nota": "Cabezas del cuádriceps con hipertrofia significativa (de 4)."
+      }
+    },
+    {
+      "key": "variedExercises2025",
+      "pmid": "39388663",
+      "orden": 34,
+      "etiqueta": "Rotar ejercicios no cuesta resultados",
+      "tema": "seleccion",
+      "icono": "red",
+      "queDice": "Ensayo de 10 semanas en 70 mujeres jóvenes con 2 series por ejercicio. Cambiar los ejercicios de pierna en cada sesión de la semana dio el mismo crecimiento muscular y la misma fuerza que repetir siempre los mismos.",
+      "queSignifica": "Con 2-3 series por ejercicio y variedad planificada se progresa igual de bien. Puedes variar sin miedo a perder resultados.",
+      "comoLoUsaPrimeOS": "Respalda usar 2-3 series por ejercicio y repartir el volumen del músculo entre variantes de distintos días de la semana.",
+      "queNoDice": "No mostró que la variación sea superior; mostró que es igual de efectiva. Solo estudió pierna en mujeres jóvenes.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "Ejercicios rotados",
+        "derecha": "Ejercicios fijos",
+        "inclinacion": 0.0,
+        "nota": "Hipertrofia y fuerza similares en ambos grupos."
+      }
+    },
+    {
+      "key": "setsStrength2009",
+      "pmid": "19661829",
+      "orden": 35,
+      "etiqueta": "Series por ejercicio: fuerza",
+      "tema": "volumen",
+      "icono": "escalera",
+      "queDice": "Meta-regresión de 14 estudios: hacer 2 a 3 series por ejercicio dio 46% más fuerza que hacer 1 sola. Subir a 4-6 series no fue distinto de 2-3.",
+      "queSignifica": "Pasar de 1 a 2-3 series por ejercicio es el gran salto; más allá, el beneficio extra es pequeño o incierto.",
+      "comoLoUsaPrimeOS": "El motor lleva cada ejercicio a 2-3 series y solo pasa a 4 en multiarticulares cuando la semana aún necesita volumen.",
+      "queNoDice": "No fija un número exacto de series; el rango de 4-6 tenía pocos estudios y mucha incertidumbre.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "1 serie",
+            100
+          ],
+          [
+            "2-3 series",
+            146
+          ],
+          [
+            "4-6 series",
+            155
+          ]
+        ],
+        "nota": "Fuerza relativa a 1 serie; 4-6 no difirió de 2-3 (ilustrativo)."
+      }
+    },
+    {
+      "key": "setsHypertrophy2010",
+      "pmid": "20300012",
+      "orden": 36,
+      "etiqueta": "Series por ejercicio: músculo",
+      "tema": "volumen",
+      "icono": "escalera",
+      "queDice": "Meta-análisis de 8 estudios: varias series dieron un 40% más de efecto en hipertrofia que una sola. El efecto subió con más series (0,24 con 1; 0,34 con 2-3; 0,44 con 4-6), pero 2-3 y 4-6 no se diferenciaron.",
+      "queSignifica": "Más series ayudan, aunque con menos retorno; las series por ejercicio pueden variar según el volumen que falta.",
+      "comoLoUsaPrimeOS": "Las series por ejercicio no son fijas: se ajustan entre 2 y 4 según el volumen semanal que hay que completar.",
+      "queNoDice": "No dice cuántos ejercicios usar ni cómo repartir las series; mide series por ejercicio, no por semana.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "1 serie",
+            0.24
+          ],
+          [
+            "2-3 series",
+            0.34
+          ],
+          [
+            "4-6 series",
+            0.44
+          ]
+        ],
+        "nota": "Tamaño del efecto en hipertrofia según el estudio."
+      }
+    },
+    {
+      "key": "weeklySets2017",
+      "pmid": "28755103",
+      "orden": 37,
+      "etiqueta": "Series semanales y fuerza",
+      "tema": "volumen",
+      "icono": "curva",
+      "queDice": "Meta-análisis de 9 estudios: hacer un volumen semanal medio o alto de series dio más fuerza que un volumen bajo, tanto en multiarticulares como en aislamiento.",
+      "queSignifica": "Lo que se suma en la semana importa: no basta con hacer pocas series aunque se entrene seguido.",
+      "comoLoUsaPrimeOS": "El volumen de cada músculo se define por semana según objetivo, nivel y fase del bloque, y el motor completa ese total.",
+      "queNoDice": "No indica un máximo de series ni aplica igual a todos: los estudios fueron mayormente en hombres.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Series semanales bajas",
+            0.82
+          ],
+          [
+            "Medias",
+            0.98
+          ],
+          [
+            "Altas",
+            1.01
+          ]
+        ],
+        "nota": "Tamaño del efecto en fuerza (antes vs después)."
+      }
+    },
+    {
+      "key": "timeEfficient2021",
+      "pmid": "34125411",
+      "orden": 38,
+      "etiqueta": "Entrenar con poco tiempo",
+      "tema": "seleccion",
+      "icono": "reloj",
+      "queDice": "Revisión sobre programas eficientes: priorizar ejercicios multiarticulares (al menos un empuje, una tracción y una prensa o sentadilla), hacer mínimo 4 series semanales por músculo, y el volumen semanal pesa más que la frecuencia.",
+      "queSignifica": "Si tienes 30 minutos, conviene dedicarlos a los grandes ejercicios con buenas series, en vez de muchos ejercicios cortos.",
+      "comoLoUsaPrimeOS": "En sesiones de 30 minutos el motor prioriza multiarticulares con más series y no obliga a sumar aislamientos de brazo.",
+      "queNoDice": "Es una revisión narrativa, no un meta-análisis; da recomendaciones mínimas, no óptimas.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Multiarticulares",
+            100
+          ],
+          [
+            "Aislamiento",
+            60
+          ]
+        ],
+        "nota": "Prioridad relativa con poco tiempo (ilustrativo)."
+      }
+    },
+    {
+      "key": "deload2024",
+      "pmid": "38274324",
+      "orden": 39,
+      "etiqueta": "Descargar no es parar",
+      "tema": "periodizacion",
+      "icono": "calendario",
+      "queDice": "Ensayo en personas entrenadas: parar por completo una semana a mitad de un programa de 9 semanas no cambió el crecimiento muscular, pero dejó menos fuerza que seguir entrenando.",
+      "queSignifica": "Una semana sin entrenar no da un impulso extra; para aliviar fatiga es mejor bajar la dosis que cortar.",
+      "comoLoUsaPrimeOS": "En la semana de descarga el motor baja el volumen (×0,65) pero mantiene todos los ejercicios activos.",
+      "queNoDice": "No estudió una descarga con volumen reducido, solo la pausa completa; se midió sobre todo pierna.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Fuerza · seguir entrenando",
+            100
+          ],
+          [
+            "Fuerza · pausa 1 semana",
+            85
+          ],
+          [
+            "Músculo · seguir",
+            100
+          ],
+          [
+            "Músculo · pausa",
+            100
+          ]
+        ],
+        "nota": "Ilustrativo: igual músculo, menos fuerza con la pausa."
+      }
+    },
+    {
+      "key": "maintenance2011",
+      "pmid": "21131862",
+      "orden": 40,
+      "etiqueta": "Dosis para mantener",
+      "tema": "periodizacion",
+      "icono": "escudo",
+      "queDice": "Tras 16 semanas de fuerza, reducir a un tercio o a un noveno de la dosis mantuvo el músculo ganado en jóvenes (20-35 años), pero no en mayores (60-75 años).",
+      "queSignifica": "Bajar volumen un tiempo no hace perder lo ganado si eres joven; los mayores necesitan mantener más dosis.",
+      "comoLoUsaPrimeOS": "Respalda que la descarga reduzca series sin miedo a perder músculo, y que con menos tiempo se mantengan los multiarticulares.",
+      "queNoDice": "No probó cuál es la dosis óptima para progresar; midió mantenimiento.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "barras-comparativas",
+        "series": [
+          [
+            "Jóvenes · 1/3 de dosis",
+            100
+          ],
+          [
+            "Jóvenes · 1/9 de dosis",
+            100
+          ],
+          [
+            "Mayores · 1/3 de dosis",
+            70
+          ]
+        ],
+        "nota": "Ilustrativo: músculo mantenido según grupo."
+      }
+    },
+    {
+      "key": "singleMultiJoint2017",
+      "pmid": "27677913",
+      "orden": 41,
+      "etiqueta": "Multiarticular vs aislamiento",
+      "tema": "seleccion",
+      "icono": "balanza",
+      "queDice": "Revisión de 23 estudios: en brazos, los multiarticulares activan los músculos principales igual que los aislamientos, y añadir aislamientos a un programa de multiarticulares no dio más tamaño ni fuerza a largo plazo.",
+      "queSignifica": "Los grandes ejercicios ya trabajan tus brazos; los aislamientos son un complemento, no una obligación.",
+      "comoLoUsaPrimeOS": "El motor cuenta el trabajo indirecto de los multiarticulares y solo exige series directas de brazo cuando hay tiempo para ello.",
+      "queNoDice": "No dice que los aislamientos sean inútiles: pueden servir en lumbares, desequilibrios o zonas concretas del músculo.",
+      "certeza": "moderada",
+      "verificado": true,
+      "grafico": {
+        "tipo": "balanza",
+        "izquierda": "Solo multiarticulares",
+        "derecha": "Multi + aislamiento",
+        "inclinacion": 0.0,
+        "nota": "Brazos: resultados similares a largo plazo."
+      }
+    }
   ]
 }

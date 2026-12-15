@@ -43,8 +43,8 @@ function check(condition, label, detail = "") {
 
 console.log("=== [0] Evidencia, metadatos, retrocompatibilidad y limpieza ===");
 
-check(NEW_EVIDENCE_ENTRIES.length === 16, "Evidencia: 16 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
-check(Object.keys(NEW_EVIDENCE_KEYS).length === 16, "Evidencia: 16 claves en NEW_EVIDENCE_KEYS");
+check(NEW_EVIDENCE_ENTRIES.length === 23, "Evidencia: 23 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
+check(Object.keys(NEW_EVIDENCE_KEYS).length === 23, "Evidencia: 23 claves en NEW_EVIDENCE_KEYS");
 for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumenPorSesion", "coberturaArticular"]) {
   check(
     Boolean(NEW_EVIDENCE_IMPACT[param]?.fuentes?.length),
@@ -52,7 +52,7 @@ for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumen
   );
 }
 const merged = mergeEvidenceV2([{ id: "PMID 41843416" }], { acsm2026: "PMID 41843416" }, { orden: { fuentes: ["order2021"] } });
-check(merged.registry.length === 17, "mergeEvidenceV2 conserva base y agrega 16 nuevas fuentes");
+check(merged.registry.length === 24, "mergeEvidenceV2 conserva base y agrega 23 nuevas fuentes");
 
 // Verificar que TODOS los ejercicios en EXERCISE_LIBRARY_V2 tienen metadatos completos y sin duplicado "Búlgaras"
 let totalLibExercises = 0;
@@ -130,11 +130,13 @@ for (let days = 1; days <= 6; days++) {
             const tag = `[${days}d ${dist.value} | ${place} | ${time} | ${goal} | S${weekIndex + 1}]`;
             const stats = calculateEffectiveWeeklySetsV2(plan);
 
-            // C0: 2-3 series por ejercicio (perSession2026, volumeReview2022); el volumen se completa con variantes
+            // C0: series por ejercicio flexibles según semana y volumen (Krieger 2009/2010): mínimo 2 (1 en aislamiento de descarga)
+            const deloadWeek = weekIndex === 5;
             for (const day of plan) {
               for (const ex of day.exercises) {
                 if (ex.mechanics === "cardio") continue;
-                check(ex.sets >= 2 && ex.sets <= 3, `C0 2-3 series por ejercicio ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
+                const minS = deloadWeek && ex.mechanics !== "multiarticular" ? 1 : 2;
+                check(ex.sets >= minS && ex.sets <= motor.maxSetsForExerciseV2(ex, goal, "Intermedio", days, deloadWeek), `C0 series flexibles dentro de rango ${tag}`, `${day.title} ${ex.name}: ${ex.sets}s`);
               }
             }
             // C0b: con 3+ días y 45+ min no se deja corto el volumen semanal de los grupos principales
