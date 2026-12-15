@@ -384,6 +384,72 @@ const NEW_EVIDENCE_ENTRIES = [
     id: "PMID 43081354 · DOI 10.3390/jfmk11040454",
     url: "https://pubmed.ncbi.nlm.nih.gov/43081354/",
     use: "Marco orientativo: 12–20 series semanales por grupo como punto de partida, RIR 1–3 sin fallo obligatorio, tensión en estiramiento y ajuste del volumen según fatiga."
+  },
+  {
+    key: "bicepsDose2019",
+    source: "PubMed / Int J Sports Physiol Perform",
+    type: "Randomized controlled trial",
+    year: 2019,
+    authors: "Heaselgrave SR, Blacker J, Smeuninx B, et al.",
+    title: "Dose-Response Relationship of Weekly Resistance-Training Volume and Frequency on Muscular Adaptations in Trained Men",
+    id: "PMID 30160627 · DOI 10.1123/ijspp.2018-0427",
+    url: "https://pubmed.ncbi.nlm.nih.gov/30160627/",
+    use: "Bíceps: 9, 18 o 27 series semanales hicieron crecer el músculo sin diferencias significativas; 9 series en una sesión bastaron."
+  },
+  {
+    key: "quadDose2022",
+    source: "PubMed / J Strength Cond Res",
+    type: "Randomized trial",
+    year: 2022,
+    authors: "Aube D, Wadhi T, Rauch J, et al.",
+    title: "Progressive Resistance Training Volume: Effects on Muscle Thickness, Mass, and Strength Adaptations in Resistance-Trained Individuals",
+    id: "PMID 32058362 · DOI 10.1519/JSC.0000000000003524",
+    url: "https://pubmed.ncbi.nlm.nih.gov/32058362/",
+    use: "Pierna en personas muy entrenadas: 12, 18 o 24 series semanales dieron crecimiento similar; 18 tendió a dar más fuerza que 24."
+  },
+  {
+    key: "highVolume2022",
+    source: "PubMed / J Strength Cond Res",
+    type: "Randomized controlled trial",
+    year: 2022,
+    authors: "Brigatto FA, Lima LEM, Germano MD, et al.",
+    title: "High Resistance-Training Volume Enhances Muscle Thickness in Resistance-Trained Men",
+    id: "PMID 31868813 · DOI 10.1519/JSC.0000000000003413",
+    url: "https://pubmed.ncbi.nlm.nih.gov/31868813/",
+    use: "Con 32 series semanales hubo algo más de grosor y fuerza de pierna que con 16, con muestras muy pequeñas (9 por grupo)."
+  },
+  {
+    key: "setProgression2024",
+    source: "PubMed / Med Sci Sports Exerc",
+    type: "Randomized trial",
+    year: 2024,
+    authors: "Enes A, De Souza EO, Souza-Junior TP",
+    title: "Effects of Different Weekly Set Progressions on Muscular Adaptations in Trained Males: Is There a Dose-Response Effect?",
+    id: "PMID 37796222 · DOI 10.1249/MSS.0000000000003317",
+    url: "https://pubmed.ncbi.nlm.nih.gov/37796222/",
+    use: "Sumar +4 o +6 series cada 2 semanas dio más 1RM que mantener el volumen; la hipertrofia no difirió entre grupos."
+  },
+  {
+    key: "progressionFreq2026",
+    source: "PubMed / J Strength Cond Res",
+    type: "Within-subject trial",
+    year: 2026,
+    authors: "Enes A, Macedo ACG, Nass G, et al.",
+    title: "How Often Should Volume Increase? Effects of Different Volume-Progression Frequencies on Strength and Hypertrophy Adaptations in Women",
+    id: "PMID 43044063 · DOI 10.1519/JSC.0000000000005747",
+    url: "https://pubmed.ncbi.nlm.nih.gov/43044063/",
+    use: "Sumar 2 series cada 2 o cada 4 semanas dio la misma fuerza y el mismo crecimiento del cuádriceps en mujeres entrenadas."
+  },
+  {
+    key: "calfDose2024",
+    source: "PubMed / Int J Sports Med",
+    type: "Randomized controlled trial",
+    year: 2024,
+    authors: "Kassiano W, Costa BDV, Kunevaliki G, et al.",
+    title: "Bigger Calves from Doing Higher Resistance Training Volume?",
+    id: "PMID 38684187 · DOI 10.1055/a-2316-7885",
+    url: "https://pubmed.ncbi.nlm.nih.gov/38684187/",
+    use: "Gemelos: 12 series semanales hicieron crecer más el tríceps sural que 6 en mujeres no entrenadas; 9 no difirió de ninguna."
   }
 ];
 
@@ -405,6 +471,12 @@ const NEW_EVIDENCE_KEYS = {
   deltoidRaise2020: "PMID 32824894",
   gluteMeta2025: "PMID 40276368",
   fatigueFramework2026: "PMID 43081354",
+  bicepsDose2019: "PMID 30160627",
+  quadDose2022: "PMID 32058362",
+  highVolume2022: "PMID 31868813",
+  setProgression2024: "PMID 37796222",
+  progressionFreq2026: "PMID 43044063",
+  calfDose2024: "PMID 38684187",
   weeklyDose2017: "PMID 27433992",
   frequency2019: "PMID 30558493",
   exerciseVariation2014: "PMID 24832974",
@@ -432,7 +504,7 @@ const NEW_EVIDENCE_IMPACT = {
     porQue: "Los músculos biarticulares (recto femoral, isquiosurales, cabeza larga del tríceps y gastrocnemio) se benefician de ángulos y longitudes específicas que los compuestos solos no cubren por completo."
   },
   volumenPorSesion: {
-    fuentes: ["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026"],
+    fuentes: ["perSession2026", "weeklyDose2017", "weeklySets2017", "setsStrength2009", "setsHypertrophy2010", "frequency2019", "variedExercises2025", "exerciseVariation2014", "timeEfficient2021", "singleMultiJoint2017", "deload2024", "maintenance2011", "volumeReview2022", "dose2026", "bicepsDose2019", "quadDose2022", "calfDose2024", "progressionFreq2026"],
     porQue: "Conclusión de la evidencia: no hay un número fijo de series por ejercicio ni de ejercicios por músculo. Manda el volumen semanal de cada músculo (weeklyDose2017, weeklySets2017, dose2026), que sale del objetivo, el nivel y la semana del bloque; repartirlo en más o menos días rinde parecido (frequency2019). Por ejercicio, 2-3 series dan la mayor parte del beneficio y 4-6 no difieren de 2-3 (setsStrength2009, setsHypertrophy2010), y en una misma sesión cada serie extra rinde menos (perSession2026: ~11 series fraccionales por músculo). Por eso el motor sube primero cada ejercicio a 3 series, luego suma una variante que aporte un patrón o porción nueva (exerciseVariation2014, variedExercises2025) y solo si aún falta volumen llega a 4 series en multiarticulares (3 en aislamiento y en principiantes). Con poco tiempo prioriza multiarticulares con más series (timeEfficient2021, singleMultiJoint2017) y en la descarga reduce volumen sin dejar de entrenar (deload2024, maintenance2011)."
   },
   coberturaRegional: {

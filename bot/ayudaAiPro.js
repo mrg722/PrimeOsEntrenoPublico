@@ -2448,7 +2448,7 @@
         <div class="aip-chat" id="aip-chat" role="dialog" aria-label="ayudaAiPro" aria-hidden="true">
           <div class="aip-head">
             <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#38bdf8" opacity=".2"/><rect x="8" y="10.5" width="14" height="10" rx="4" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="12.2" cy="15.5" r="1.4" fill="#38bdf8"/><circle cx="17.8" cy="15.5" r="1.4" fill="#38bdf8"/></svg>
-            <div><strong>ayudaAiPro</strong><small>asistente local · 50 fuentes de Prime OS</small></div>
+            <div><strong>ayudaAiPro</strong><small>asistente local · 56 fuentes de Prime OS</small></div>
             <button class="aip-x" id="aip-close" type="button" aria-label="Cerrar">×</button>
           </div>
           <div class="aip-log" id="aip-log"></div>

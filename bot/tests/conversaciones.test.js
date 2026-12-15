@@ -252,7 +252,7 @@ caso('respuesta de salud en el paso de prioridad se anota', [...inicioFlujo, '1'
 for (const [q, key] of [['evidencia sobre el tríceps sobre la cabeza', 'tricepsOverhead2023'], ['qué dice la evidencia de hip thrust vs sentadilla para glúteo', 'gluteHipThrust2023'], ['estudio de gemelos', 'calvesLength2023'], ['Evidencia sobre selección de ejercicios', 'variation2022']]) {
   caso(`evidencia nueva: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
 }
-caso('el bot habla de 50 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/50 fuentes/.test(plano(r.texto)), 'no menciona 50 fuentes'));
+caso('el bot habla de 56 fuentes', ['¿Qué fuentes usa Prime OS?'], r => check(/56 fuentes/.test(plano(r.texto)), 'no menciona 56 fuentes'));
 
 caso('series: flexibles según volumen semanal y variantes', ['¿Cuántas series hago por músculo?'], r =>
   check(/No hay un número fijo de series por ejercicio/.test(plano(r.texto)) && /variante/.test(plano(r.texto)) && plano(r.fuente).includes('setsHypertrophy2010'), plano(r.texto).slice(0, 160)));
@@ -260,7 +260,7 @@ caso('evidencia de la descarga', ['evidencia de la semana de descarga'], r => ch
 caso('evidencia con poco tiempo', ['evidencia de entrenar con poco tiempo'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('timeEfficient2021'), `intent ${r.intent} ${plano(r.fuente)}`));
 caso('evidencia de variar ejercicios', ['evidencia de variar ejercicios'], r => check(r.intent === 'evidencia' && plano(r.fuente).includes('exerciseVariation2014'), `intent ${r.intent} ${plano(r.fuente)}`));
 
-/* ======================= Estudios nuevos (50 fuentes) y cobertura por región ======================= */
+/* ======================= Estudios nuevos (56 fuentes) y cobertura por región ======================= */
 for (const [q, key] of [
   ['evidencia de las aperturas en pec deck', 'pecDeck2025'],
   ['qué dice el estudio de extensión de piernas vs sentadilla para cuádriceps', 'quadSquatLE2026'],
@@ -324,9 +324,14 @@ caso('progresión: reps primero, no series por calendario', ['¿Cómo progreso s
 for (const [q, key] of [
   ['¿qué dice el estudio de subir mucho el volumen?', 'volumeJump2026'],
   ['evidencia del glúteo mayor', 'gluteMeta2025'],
-  ['evidencia de las elevaciones laterales', 'deltoidRaise2020']
+  ['evidencia de las elevaciones laterales', 'deltoidRaise2020'],
+  ['¿cuántas series de gemelos según la evidencia?', 'calfDose2024'],
+  ['evidencia de series de bíceps', 'bicepsDose2019'],
+  ['estudio: ¿cada cuánto subo las series?', 'progressionFreq2026'],
+  ['¿es verdad que 18-20 series es el estancamiento? evidencia', 'acsm2026'],
+  ['evidencia de volumen alto, 32 series', 'highVolume2022']
 ]) {
-  caso(`evidencia 50: "${q}"`, [q], r => check(r.intent === 'evidencia' && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
+  caso(`evidencia 56: "${q}"`, [q], r => check(['evidencia', 'cuantas_series'].includes(r.intent) && plano(r.fuente).includes(key), `intent ${r.intent} fuente ${plano(r.fuente)}`));
 }
 
 /* ======================= Robustez ======================= */

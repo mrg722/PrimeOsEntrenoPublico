@@ -43,8 +43,8 @@ function check(condition, label, detail = "") {
 
 console.log("=== [0] Evidencia, metadatos, retrocompatibilidad y limpieza ===");
 
-check(NEW_EVIDENCE_ENTRIES.length === 32, "Evidencia: 32 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
-check(Object.keys(NEW_EVIDENCE_KEYS).length === 32, "Evidencia: 32 claves en NEW_EVIDENCE_KEYS");
+check(NEW_EVIDENCE_ENTRIES.length === 38, "Evidencia: 38 fuentes biomecánicas verificadas", `count=${NEW_EVIDENCE_ENTRIES.length}`);
+check(Object.keys(NEW_EVIDENCE_KEYS).length === 38, "Evidencia: 38 claves en NEW_EVIDENCE_KEYS");
 for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumenPorSesion", "coberturaArticular"]) {
   check(
     Boolean(NEW_EVIDENCE_IMPACT[param]?.fuentes?.length),
@@ -52,7 +52,7 @@ for (const param of ["variedadRegional", "longitudMuscularBiarticular", "volumen
   );
 }
 const merged = mergeEvidenceV2([{ id: "PMID 41843416" }], { acsm2026: "PMID 41843416" }, { orden: { fuentes: ["order2021"] } });
-check(merged.registry.length === 33, "mergeEvidenceV2 conserva base y agrega 32 nuevas fuentes");
+check(merged.registry.length === 39, "mergeEvidenceV2 conserva base y agrega 38 nuevas fuentes");
 
 // Verificar que TODOS los ejercicios en EXERCISE_LIBRARY_V2 tienen metadatos completos y sin duplicado "Búlgaras"
 let totalLibExercises = 0;
@@ -378,9 +378,9 @@ console.log("=== [R] Mapa anatómico y cobertura regional ===");
   const groupsAll = ["Pecho", "Espalda", "Hombro", "Bíceps", "Tríceps", "Pierna anterior", "Pierna posterior/glúteo", "Gemelos", "Abdomen"];
   // R1: ningún músculo fuera del mapa; cada región con nivel de certeza y evidencia existente
   for (const g of groupsAll) check(regionsOfGroupV2(g).length > 0, `R1 ${g} tiene regiones en el mapa`);
-  // Las 50 fuentes publicadas en la app (data/evidencia-resumenes.json)
+  // Las 56 fuentes publicadas en la app (data/evidencia-resumenes.json)
   const fichas = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "evidencia-resumenes.json"), "utf8"));
-  check(fichas.fuentes.length === 50, "R0 50 fuentes en las fichas", `n=${fichas.fuentes.length}`);
+  check(fichas.fuentes.length === 56, "R0 56 fuentes en las fichas", `n=${fichas.fuentes.length}`);
   fichas.fuentes.forEach(f => check(["estudio", "ilustrativo"].includes(f.grafico?.datos), `R0 gráfico de ${f.key} marcado como estudio o ilustrativo`));
   const evidenceKeys = new Set([...Object.keys(NEW_EVIDENCE_KEYS), ...fichas.fuentes.map(f => f.key)]);
   const registryKeys = evidenceKeys;

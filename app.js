@@ -39,6 +39,12 @@ const EVIDENCE_REGISTRY=[
 {source:"PubMed / J Appl Physiol",type:"Ensayo aleatorizado intra-sujeto",year:2026,title:"Large increases in resistance training volume do not impair muscle hypertrophy or anabolic-catabolic molecular signaling in trained individuals",id:"PMID 42461790 · DOI 10.1152/japplphysiol.00284.2026",url:"https://pubmed.ncbi.nlm.nih.gov/42461790/",use:"Subir el volumen +120% no dio más hipertrofia que +20%: el motor progresa con reps y carga y solo suma 1–2 series al músculo estancado."},
 {source:"PubMed / IJERPH",type:"Estudio EMG transversal",year:2020,title:"An Electromyographic Analysis of Lateral Raise Variations and Frontal Raise in Competitive Bodybuilders",id:"PMID 32824894 · DOI 10.3390/ijerph17176015",url:"https://pubmed.ncbi.nlm.nih.gov/32824894/",use:"Activación (EMG, no hipertrofia medida): la elevación lateral con rotación neutra es el estímulo más directo del deltoide medio; la frontal activa sobre todo anterior y pectoral."},
 {source:"PubMed / Front Physiol",type:"Systematic review + meta-analysis",year:2025,title:"The impact of resistance training on gluteus maximus hypertrophy: a systematic review and meta-analysis",id:"PMID 40276368 · DOI 10.3389/fphys.2025.1542334",url:"https://pubmed.ncbi.nlm.nih.gov/40276368/",use:"Ejercicios de extensión de cadera, solos o combinados, hipertrofian el glúteo mayor (SMD 0,71): el motor combina sentadilla/prensa con hip thrust o patada según material."},
+{source:"PubMed / Int J Sports Physiol Perform",type:"Randomized controlled trial",year:2019,title:"Dose-Response Relationship of Weekly Resistance-Training Volume and Frequency on Muscular Adaptations in Trained Men",id:"PMID 30160627 · DOI 10.1123/ijspp.2018-0427",url:"https://pubmed.ncbi.nlm.nih.gov/30160627/",use:"Bíceps: 9, 18 o 27 series semanales hicieron crecer el músculo sin diferencias significativas; 9 series en una sesión bastaron."},
+{source:"PubMed / J Strength Cond Res",type:"Randomized trial",year:2022,title:"Progressive Resistance Training Volume: Effects on Muscle Thickness, Mass, and Strength Adaptations in Resistance-Trained Individuals",id:"PMID 32058362 · DOI 10.1519/JSC.0000000000003524",url:"https://pubmed.ncbi.nlm.nih.gov/32058362/",use:"Pierna en personas muy entrenadas: 12, 18 o 24 series semanales dieron crecimiento similar; 18 tendió a dar más fuerza que 24."},
+{source:"PubMed / J Strength Cond Res",type:"Randomized controlled trial",year:2022,title:"High Resistance-Training Volume Enhances Muscle Thickness in Resistance-Trained Men",id:"PMID 31868813 · DOI 10.1519/JSC.0000000000003413",url:"https://pubmed.ncbi.nlm.nih.gov/31868813/",use:"Con 32 series semanales hubo algo más de grosor y fuerza de pierna que con 16, con muestras muy pequeñas (9 por grupo)."},
+{source:"PubMed / Med Sci Sports Exerc",type:"Randomized trial",year:2024,title:"Effects of Different Weekly Set Progressions on Muscular Adaptations in Trained Males: Is There a Dose-Response Effect?",id:"PMID 37796222 · DOI 10.1249/MSS.0000000000003317",url:"https://pubmed.ncbi.nlm.nih.gov/37796222/",use:"Sumar +4 o +6 series cada 2 semanas dio más 1RM que mantener el volumen; la hipertrofia no difirió entre grupos."},
+{source:"PubMed / J Strength Cond Res",type:"Within-subject trial",year:2026,title:"How Often Should Volume Increase? Effects of Different Volume-Progression Frequencies on Strength and Hypertrophy Adaptations in Women",id:"PMID 43044063 · DOI 10.1519/JSC.0000000000005747",url:"https://pubmed.ncbi.nlm.nih.gov/43044063/",use:"Sumar 2 series cada 2 o cada 4 semanas dio la misma fuerza y el mismo crecimiento del cuádriceps en mujeres entrenadas."},
+{source:"PubMed / Int J Sports Med",type:"Randomized controlled trial",year:2024,title:"Bigger Calves from Doing Higher Resistance Training Volume?",id:"PMID 38684187 · DOI 10.1055/a-2316-7885",url:"https://pubmed.ncbi.nlm.nih.gov/38684187/",use:"Gemelos: 12 series semanales hicieron crecer más el tríceps sural que 6 en mujeres no entrenadas; 9 no difirió de ninguna."},
 {source:"PubMed / J Funct Morphol Kinesiol",type:"Narrative review",year:2026,title:"Resistance Training for Hypertrophy in Trained Populations: A Narrative Review and Fatigue-Management Framework (2020-2026)",id:"PMID 43081354 · DOI 10.3390/jfmk11040454",url:"https://pubmed.ncbi.nlm.nih.gov/43081354/",use:"Marco orientativo: 12–20 series semanales por grupo como punto de partida, RIR 1–3 sin fallo obligatorio, tensión en estiramiento y ajuste del volumen según fatiga."},
 {source:"PubMed / J Sports Sci",type:"Systematic review + meta-analysis",year:2017,title:"Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis",id:"PMID 27433992 · DOI 10.1080/02640414.2016.1210197",url:"https://pubmed.ncbi.nlm.nih.gov/27433992/",use:"Cada serie semanal adicional se asoció a más crecimiento muscular (relación dosis-respuesta graduada): por eso el motor completa el volumen semanal objetivo en vez de recortarlo."},
 {source:"PubMed / J Sports Sci",type:"Systematic review + meta-analysis",year:2019,title:"How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency",id:"PMID 30558493 · DOI 10.1080/02640414.2018.1555906",url:"https://pubmed.ncbi.nlm.nih.gov/30558493/",use:"Con el mismo volumen semanal, la frecuencia no cambió de forma relevante la hipertrofia: el motor puede repartir las series de un músculo en varios días y variantes sin perder estímulo."},
@@ -74,7 +80,7 @@ const EVIDENCE_KEYS={
  acsm2026:"PMID 41843416",dose2026:"PMID 41343037",bjsm2023:"PMID 37414459",rir2024:"PMID 38970765",
  failure2023:"PMID 36334240",failure2022:"PMID 33497853",rest2024:"PMID 39205815",periodization2022:"PMID 35044672",
  fullbody2024:"PMID 38595233",load2021:"PMID 33874848",order2021:"PMID 32077380",concurrent2026:"PMID 41762427",screening2015:"PMID 26473759",volumeModel2024:"PMCID PMC11239729",autoregulation2022:"PMID 35038063",setProgression2025:"PMID 39869076",individualDose2026:"PMCID PMC13457492",volumeProgression2025:"PMID 39665246",
- perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291",individualVolume2022:"PMID 32108724",volumeJump2026:"PMID 42461790",deltoidRaise2020:"PMID 32824894",gluteMeta2025:"PMID 40276368",fatigueFramework2026:"PMID 43081354",
+ perSession2026:"PMID 43155272",volumeReview2022:"PMID 35291645",variation2022:"PMID 35438660",regionalVar2021:"PMID 33440446",rectusFemoris2021:"PMID 34743671",squatDepth2019:"PMID 31230110",hamstringsLength2021:"PMID 33009197",tricepsOverhead2023:"PMID 35819335",calvesLength2023:"PMID 38156065",inclineBench2020:"PMID 32922646",gluteHipThrust2023:"PMID 37877099",deltoidEmg2020:"PMID 33312291",individualVolume2022:"PMID 32108724",volumeJump2026:"PMID 42461790",deltoidRaise2020:"PMID 32824894",gluteMeta2025:"PMID 40276368",fatigueFramework2026:"PMID 43081354",bicepsDose2019:"PMID 30160627",quadDose2022:"PMID 32058362",highVolume2022:"PMID 31868813",setProgression2024:"PMID 37796222",progressionFreq2026:"PMID 43044063",calfDose2024:"PMID 38684187",
  weeklyDose2017:"PMID 27433992",frequency2019:"PMID 30558493",exerciseVariation2014:"PMID 24832974",variedExercises2025:"PMID 39388663",
  setsStrength2009:"PMID 19661829",setsHypertrophy2010:"PMID 20300012",weeklySets2017:"PMID 28755103",timeEfficient2021:"PMID 34125411",deload2024:"PMID 38274324",maintenance2011:"PMID 21131862",singleMultiJoint2017:"PMID 27677913",
  pecDeck2025:"PMID 40266636",quadSquatLE2026:"PMID 41379528",gluteRegional2026:"PMID 42842490",elbowFlexors2026:"PMID 42829982"
@@ -84,11 +90,11 @@ const EVIDENCE_IMPACT={
  repRange:{fuentes:["load2021","acsm2026"],porQue:"Cargas altas favorecen fuerza máxima; hipertrofia responde a un espectro amplio de repeticiones."},
  targetRir:{fuentes:["rir2024","failure2023","failure2022", "fatigueFramework2026"],porQue:"Proximidad al fallo controlada mediante RIR sin exigir fallo muscular obligatorio."},
  rest:{fuentes:["rest2024"],porQue:"Descanso entre series como objetivo adaptable al contexto y al nivel de carga."},
- volumeDose:{fuentes:["dose2026","volumeModel2024","individualDose2026","weeklyDose2017","weeklySets2017","volumeReview2022", "individualVolume2022", "fatigueFramework2026"],porQue:"Dosis semanal modelada con rendimientos decrecientes y ajuste no lineal según nivel."},
+ volumeDose:{fuentes:["dose2026","volumeModel2024","individualDose2026","weeklyDose2017","weeklySets2017","volumeReview2022", "individualVolume2022", "fatigueFramework2026", "bicepsDose2019", "quadDose2022", "highVolume2022", "calfDose2024"],porQue:"Dosis semanal modelada con rendimientos decrecientes y ajuste no lineal según nivel."},
  distribucion:{fuentes:["fullbody2024","frequency2019","bjsm2023"],porQue:"Full Body o Split según días y preferencias manteniendo una dosis semanal equivalente."},
  orden:{fuentes:["order2021"],porQue:"Ejercicios prioritarios al inicio de la sesión cuando el objetivo es fuerza."},
  faseSemanal:{fuentes:["periodization2022"],porQue:"Estructura progresiva de 6 semanas para modular carga, RIR y fatiga."},
- progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022", "volumeJump2026", "individualVolume2022"],porQue:"Progresión primero con repeticiones y carga (doble progresión). Las semanas 3 y 5 son puntos de revisión: solo se suma +1 serie al grupo que se estancó con el RIR objetivo; si faltan registros queda pendiente."},
+ progresionSeries:{fuentes:["setProgression2025","volumeProgression2025","autoregulation2022", "volumeJump2026", "individualVolume2022", "setProgression2024", "progressionFreq2026"],porQue:"Progresión primero con repeticiones y carga (doble progresión). Las semanas 3 y 5 son puntos de revisión: solo se suma +1 serie al grupo que se estancó con el RIR objetivo; si faltan registros queda pendiente."},
  descargaFatiga:{fuentes:["autoregulation2022","periodization2022","failure2022","deload2024","maintenance2011"],porQue:"Reducción de dosis (×0.65) y RIR conservador en Semana 6 para disipar fatiga sin fallo."},
  cardioConcurrente:{fuentes:["concurrent2026"],porQue:"Cardio de bajo impacto con modalidad, volumen semanal y separación respecto a fuerza."},
  cribado:{fuentes:["screening2015"],porQue:"Cribado orientativo de salud y síntomas previos; no constituye autorización médica."},
@@ -1330,7 +1336,7 @@ function go(view){
   $("#weekSelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#daySelect")?.classList.toggle("context-hidden",!showPlannerSelectors);
   $("#addWeekBtn")?.classList.toggle("context-hidden",!(showPlannerSelectors&&!state.planMeta?.generated));
-  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Series por grupo, rendimiento por ejercicio y tu próxima carga."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 50 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
+  const titles={inicio:["Inicio","Plataforma pública de entrenamiento inteligente."],formulario:["Formulario inicial","Anamnesis básica para orientar tu rutina."],crear:["Crear rutina","Generador de rutina base según días, objetivo y énfasis."],rutina:["Mi rutina","Revisa y edita tu planificación semanal."],registrar:["Registrar","Anota tu entrenamiento real."],progreso:["Progreso","Series por grupo, rendimiento por ejercicio y tu próxima carga."],importar:["Importar rutina","Importa rutinas personalizadas preparadas por Martin o una planificación externa."],personalizado:["Personalizado","Solicita una rutina adaptada a ti."],evidencia:["Evidencia","Explora las 56 fuentes científicas que sustentan Prime OS."],ajustes:["Ajustes","Gestión local de la app."]};
   $("#pageTitle").textContent=titles[view]?.[0]||"Prime OS"; $("#pageSubtitle").textContent=titles[view]?.[1]||""; $("#sidebar")?.classList.remove("open"); document.body.classList.remove("mobile-menu-open"); renderAll();
 }
 function bindLaunch(){const l=$("#launchScreen"),b=$("#launchBtn"); if(sessionStorage.getItem("prime_os_public_launch_seen")==="1")l?.classList.add("hidden");else document.body.classList.add("launch-active"); b?.addEventListener("click",()=>{sessionStorage.setItem("prime_os_public_launch_seen","1");l.classList.add("hidden");document.body.classList.remove("launch-active");});}
@@ -1558,13 +1564,53 @@ function registerCard(e,idx,opts={}){
     </div>
   </div>`;
 }
+function rtCue(t){const s=String(t||"").trim();const m=s.match(/^.{20,140}?[.;](\s|$)/);return m?m[0].trim():(s.length>140?s.slice(0,137).trim()+"…":s);}
+function rtRestSeconds(rest){const t=String(rest||"").toLowerCase();const n=(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>Number(x.replace(",",".")));if(!n.length)return 90;const avg=n.reduce((a,b)=>a+b,0)/n.length;return /min/.test(t)?avg*60:avg;}
+function rtDayStats(ex){const sets=ex.reduce((a,e)=>a+(Number(e.sets)||0),0);const sec=ex.reduce((a,e)=>a+(Number(e.sets)||0)*(40+rtRestSeconds(e.rest)),0)+480;return {sets,min:Math.round(sec/60/5)*5};}
+function rtEvidenceHtml(ex){
+  const keys=[...new Set(ex.flatMap(e=>Array.isArray(e.evidenceRefs)?e.evidenceRefs:[]))];
+  if(!keys.length)return "";
+  const notes=[...new Set(ex.map(e=>e.marginalDoseNote).filter(Boolean))];
+  const why=[...new Set(ex.map(e=>e.trainingRationale).filter(Boolean))];
+  const traces=ex.filter(e=>Array.isArray(e.evidenceTrace)&&e.evidenceTrace.length).map(e=>`<details class="evidence-trace-details"><summary>${escapeHtml(e.name)}</summary><ul class="evidence-trace-list">${e.evidenceTrace.map(t=>`<li><strong>${escapeHtml(t.param)}</strong> (${escapeHtml(t.value)}) — ${escapeHtml(evidenceRefText(t.fuentes))}: <span class="small-muted">${escapeHtml(t.porQue)}</span></li>`).join("")}</ul></details>`).join("");
+  return `<details class="rt-why" id="rtWhy"><summary><span>Por qué esta rutina</span><span class="rt-count">${keys.length} fuentes</span></summary><div class="rt-why-body">
+    ${why.slice(0,3).map(w=>`<p>${escapeHtml(w)}</p>`).join("")}
+    ${notes.length?`<p class="small-muted"><strong>Curva de dosis:</strong> ${notes.map(escapeHtml).join(" ")}</p>`:""}
+    <div class="rt-chips">${window.PrimeEvidenceUI?window.PrimeEvidenceUI.renderChips(keys):escapeHtml(evidenceRefText(keys))}</div>
+    ${traces?`<p class="rt-trace-title">Trazabilidad por ejercicio</p>${traces}`:""}
+  </div></details>`;
+}
+function rtRest(v){const t=String(v||"").trim();if(!t)return {v:"—",u:"descanso"};const m=t.match(/^([\d.,\s\-–]+)\s*(min|s|seg)/i);if(!m)return {v:t,u:"descanso"};return {v:m[1].trim().replace(/\./g,",").replace(/\s*-\s*/,"–"),u:/min/i.test(m[2])?"min":"seg"};}
+function rtShort(v){return String(v||"—").replace(/\s*min\b/," min").replace(/(\d)\.(\d)/g,"$1,$2");}
 function libraryCard(e,idx,mode="routine"){
   hydrateExercise(e);
   if(mode==="register") return registerCard(e,idx);
-  return `<div class="exercise-row" data-index="${idx}">
-    <h4>${idx+1}. ${escapeHtml(e.name)}</h4>
-    <div class="exercise-meta"><span class="pill">${escapeHtml(e.group)}</span><span class="pill">Propuesto: ${e.sets} series</span><span class="pill">${escapeHtml(e.reps)}</span><span class="pill">${escapeHtml(e.rest)}</span><span class="pill">RIR objetivo: ${escapeHtml(e.targetRir||"—")}</span></div>
-    ${mode==="register"?`<div class="register-prescription"><strong>Prescripción propuesta</strong><span>${e.sets} series · ${escapeHtml(e.reps)} reps · RIR objetivo ${escapeHtml(e.targetRir||"—")} · descanso ${escapeHtml(e.rest)} · ${escapeHtml(e.periodizationNote||e.phase||"fase del programa")}</span></div>`:""}
+  const refs=Array.isArray(e.evidenceRefs)?e.evidenceRefs:[];
+  let next=null;try{next=nextDoseFor(e,state.selectedWeek);}catch(err){}
+  const nextTxt=next&&next.status!=="pendiente"&&next.weight?`${String(next.weight).replace(".",",")} kg × ${next.status==="sumar_reps"?`${next.reps}–${next.repsRange[1]}`:`${next.repsRange[0]}–${next.repsRange[1]}`}`:"";
+  const sub=[e.group,e.equipment].filter(Boolean).map(escapeHtml).join(" · ");
+  return `<div class="exercise-row rt-card" data-index="${idx}" style="--i:${idx}">
+    <div class="rt-top"><span class="rt-num" aria-hidden="true">${idx+1}</span><div class="rt-title"><h4>${escapeHtml(e.name)}</h4><span class="rt-sub">${sub}</span></div></div>
+    <div class="rt-dose" role="list">
+      <div role="listitem"><b>${escapeHtml(String(e.sets))}</b><small>series</small></div>
+      <div role="listitem"><b>${escapeHtml(e.reps)}</b><small>reps</small></div>
+      <div role="listitem"><b>${escapeHtml(e.targetRir||"—")}</b><small>RIR</small></div>
+      ${(()=>{const r=rtRest(e.rest);return `<div role="listitem"><b>${escapeHtml(r.v)}</b><small>${escapeHtml(r.u)}</small></div>`;})()}
+    </div>
+    ${nextTxt?`<div class="rt-next"><span>Próxima vez</span><strong>${escapeHtml(nextTxt)}</strong><small>${escapeHtml(next.reason)}</small></div>`:""}
+    ${e.volumeProgression?`<div class="rt-flag">＋1 serie · ${escapeHtml(e.volumeProgression)}</div>`:""}
+    ${e.restrictionNote?`<div class="rt-flag rt-warn">${escapeHtml(e.restrictionNote)}</div>`:""}
+    ${e.how?`<p class="rt-cue">${escapeHtml(rtCue(e.how))}</p>`:""}
+    <details class="rt-more"><summary>Detalles y técnica</summary>
+      <div class="rt-more-body">
+        ${e.how?`<p><strong>Técnica:</strong> ${escapeHtml(e.how)}</p>`:""}
+        ${e.recommendation?`<p><strong>Consejo:</strong> ${escapeHtml(e.recommendation)}</p>`:""}
+        ${e.objective?`<p><strong>Objetivo:</strong> ${escapeHtml(e.objective)}</p>`:""}
+        <p><strong>Carga:</strong> ${escapeHtml(e.loadGuide||"Punto de partida adaptable al objetivo y RIR.")}</p>
+        ${e.note?`<p><strong>Nota:</strong> ${escapeHtml(e.note)}</p>`:""}
+      </div>
+    </details>
+    <details class="rt-edit" data-rt-edit="${idx}" ${state.ui?.rtEditOpen===idx?"open":""}><summary>Editar</summary>
     <div class="library-card">
       <div class="library-grid three">
         <label>Grupo muscular
@@ -1581,15 +1627,7 @@ function libraryCard(e,idx,mode="routine"){
           </select>
         </label>
       </div>
-      <div class="library-info">
-        <div class="library-info-row"><strong>Aparato</strong><span>${escapeHtml(e.equipment)}</span></div>
-        <div class="library-info-row"><strong>Objetivo</strong><span>${escapeHtml(e.objective)}</span></div>
-        <div class="library-info-row"><strong>Series / reps</strong><span>${e.sets} series · ${escapeHtml(e.reps)} · descanso ${escapeHtml(e.rest)}</span></div>
-        <div class="library-info-row"><strong>RIR objetivo</strong><span>${escapeHtml(e.targetRir||"—")}</span></div><div class="library-info-row"><strong>Intensidad</strong><span>${escapeHtml(e.loadGuide || "Punto de partida adaptable al objetivo y RIR.")}</span></div>${e.marginalDoseNote?`<div class="library-info-row"><strong>Curva de dosis</strong><span>${escapeHtml(e.marginalDoseNote)}</span></div>`:""}<div class="library-info-row"><strong>Fundamento del motor</strong><span>${escapeHtml(e.trainingRationale||"Prescripción adaptable según objetivo, carga y contexto.")}</span></div><div class="library-info-row"><strong>Fuentes aplicadas</strong><span>${window.PrimeEvidenceUI ? window.PrimeEvidenceUI.renderChips(e.evidenceRefs||[]) : escapeHtml(evidenceRefText(e.evidenceRefs||[]))}</span></div>${Array.isArray(e.evidenceTrace)&&e.evidenceTrace.length?`<details class="evidence-trace-details"><summary>Trazabilidad parámetro → fuente (${e.evidenceTrace.length})</summary><ul class="evidence-trace-list">${e.evidenceTrace.map(t=>`<li><strong>${escapeHtml(t.param)}</strong> (${escapeHtml(t.value)}) — ${escapeHtml(evidenceRefText(t.fuentes))}: <span class="small-muted">${escapeHtml(t.porQue)}</span></li>`).join("")}</ul></details>`:""}${e.restrictionNote?`<div class="library-info-row"><strong>Revisión por restricciones</strong><span>${escapeHtml(e.restrictionNote)}</span></div>`:""}
-        <div class="library-info-row"><strong>Cómo hacerlo</strong><span>${escapeHtml(e.how)}</span></div>
-        <div class="library-info-row"><strong>Recomendación</strong><span>${escapeHtml(e.recommendation)}</span></div>
-      </div>
-      <button class="ghost manual-toggle" type="button">Editar detalles manualmente</button>
+      <button class="ghost manual-toggle" type="button">Editar series, reps y textos</button>
       <div class="manual-fields">
         <div class="field-labels"><span>Ejercicio</span><span>Grupo</span><span>Series</span><span>Reps</span><span>Descanso</span></div>
         <div class="exercise-edit">
@@ -1605,9 +1643,9 @@ function libraryCard(e,idx,mode="routine"){
         <textarea data-field="recommendation" placeholder="Recomendación">${escapeHtml(e.recommendation)}</textarea>
         <textarea data-field="note" placeholder="Nota extra">${escapeHtml(e.note||"")}</textarea>
       </div>
+      <div class="actions-row"><button class="danger remove-exercise">Quitar ejercicio</button></div>
     </div>
-    ${mode==="register" ? `<div class="register-sets">${Array.from({length:Number(e.sets)||1},(_,s)=>`<div class="set-line" data-set-index="${s}"><span>Serie ${s+1}<small>Objetivo: ${escapeHtml(e.reps)} · RIR ${escapeHtml(e.targetRir||"—")}</small></span><input data-set="${s}" data-field="weight" placeholder="Peso real"><input data-set="${s}" data-field="repsDone" placeholder="Reps reales"><input data-set="${s}" data-field="rir" placeholder="RIR real"><input data-set="${s}" data-field="pain" placeholder="Dolor 0-10"><label><input data-set="${s}" data-field="done" type="checkbox"> Hecha</label><button type="button" class="ghost set-remove" data-set-index="${s}">Quitar serie</button></div>`).join("")}</div><div class="set-actions"><button type="button" class="ghost set-add">+ Añadir serie</button></div><textarea data-field="sessionNotes" placeholder="Observaciones del ejercicio"></textarea>` : ""}
-    <div class="actions-row"><button class="danger ${mode==="register"?"remove-register-exercise":"remove-exercise"}">Quitar</button></div>
+    </details>
   </div>`;
 }
 function attachLibraryEvents(container, mode="routine"){
@@ -1821,11 +1859,14 @@ function renderRoutine(){
   const cardioMeta=state.planMeta?.concurrentCardio;
   const cardioToday=cardioMeta?.active&&Array.isArray(cardioMeta.recommendedDays)&&cardioMeta.recommendedDays.includes(state.selectedDay);
   const cardioBanner=cardioMeta?.active?`<div class="preview-cardio-card ${cardioToday?"is-today":""}"><h4>${cardioToday?"Cardio concurrente recomendado hoy":"Cardio concurrente del plan"} (${escapeHtml(cardioMeta.goal)})</h4><p class="small-muted"><strong>${escapeHtml(cardioMeta.modality)}</strong> · ${cardioMeta.sessionsPerWeek} sesiones/sem de ${escapeHtml(cardioMeta.durationMin)} · ${escapeHtml(cardioMeta.intensity)}. Días sugeridos: ${cardioMeta.recommendedDays.length?escapeHtml(cardioMeta.recommendedDays.join(" · ")):"separado ≥6 h de fuerza"}. ${escapeHtml(cardioMeta.separationRule)}</p></div>`:"";
-  const header=`<div class="split-day"><h4>${escapeHtml(state.selectedWeek)} · ${escapeHtml(state.selectedDay)} · ${escapeHtml(day.title)}</h4><p class="small-muted">${day.isRestDay?"No hay una sesión planificada para este día. Selecciona un día marcado como Entrenamiento.":"Rutina generada con prescripción de series, reps, RIR, descanso, fase y fuentes aplicadas. Los cambios aquí afectan la planificación, no borran el historial."}</p></div>`;
+  const exs=day.exercises||[];const st=rtDayStats(exs);
+  const header=`<div class="rt-head"><span class="rt-kicker">${escapeHtml(state.selectedWeek)} · ${escapeHtml(state.selectedDay)}</span><h3>${escapeHtml(day.title||"Sesión")}</h3>${day.isRestDay?"":`<div class="rt-stats"><span><b>${exs.length}</b> ejercicios</span><span><b>${st.sets}</b> series</span><span>≈ <b>${st.min}</b> min</span></div>`}</div>`;
   const body=day.isRestDay
     ? `${cardioBanner}<div class="decision"><strong>${escapeHtml(state.selectedDay)} es un día de descanso en esta planificación.</strong><br><span class="small-muted">La sesión está disponible en el día marcado como Entrenamiento.</span></div>`
-    : `${cardioBanner}${routineExerciseAdder()}${rows||`<div class="warning card"><strong>Este día no tiene ejercicios.</strong><span>La rutina generada se puede reparar desde el motor.</span></div>`}`;
-  box.innerHTML=routineMigrationBanner()+header+coverageReportHtml(state.selectedWeek)+body;
+    : `${cardioBanner}<div class="rt-list">${rows||`<div class="warning card"><strong>Este día no tiene ejercicios.</strong><span>La rutina generada se puede reparar desde el motor.</span></div>`}</div><details class="rt-add" ${state.ui?.rtAddOpen?"open":""}><summary>＋ Añadir ejercicio</summary>${routineExerciseAdder()}</details>${rtEvidenceHtml(exs)}${coverageReportHtml(state.selectedWeek)}`;
+  box.innerHTML=routineMigrationBanner()+header+body;
+  box.querySelectorAll("details.rt-edit").forEach(d=>d.addEventListener("toggle",()=>{state.ui=state.ui||{};if(d.open)state.ui.rtEditOpen=Number(d.dataset.rtEdit);else if(state.ui.rtEditOpen===Number(d.dataset.rtEdit))state.ui.rtEditOpen=null;}));
+  box.querySelector("details.rt-add")?.addEventListener("toggle",e=>{state.ui=state.ui||{};state.ui.rtAddOpen=e.target.open;});
   attachMigrationBanner(box);
   if(!day.isRestDay){
     attachRoutineExerciseAdder(box);
