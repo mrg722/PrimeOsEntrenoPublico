@@ -1938,7 +1938,7 @@
     const sessionId = getSessionId();
     const base = apiBase !== undefined
       ? apiBase
-      : (global.location && /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(global.location.origin) ? global.location.origin : '');
+      : '';
     let remoteAvailable = Boolean(base);
 
     function readLocal() {
@@ -2445,10 +2445,10 @@
       root.innerHTML = `
         <div class="aip-mascot" id="aip-mascot" role="button" tabindex="0" aria-label="Abrir chat ayudaAiPro"><div class="aip-stage" id="aip-stage">${mascotSvg()}</div></div>
         <div class="aip-bubble" id="aip-bubble" aria-live="polite"></div>
-        <div class="aip-chat" id="aip-chat" role="dialog" aria-label="ayudaAiPro">
+        <div class="aip-chat" id="aip-chat" role="dialog" aria-label="ayudaAiPro" aria-hidden="true">
           <div class="aip-head">
             <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#38bdf8" opacity=".2"/><rect x="8" y="10.5" width="14" height="10" rx="4" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="12.2" cy="15.5" r="1.4" fill="#38bdf8"/><circle cx="17.8" cy="15.5" r="1.4" fill="#38bdf8"/></svg>
-            <div><strong>ayudaAiPro</strong><small>asistente local · 18 fuentes de Prime OS</small></div>
+            <div><strong>ayudaAiPro</strong><small>asistente local · 34 fuentes de Prime OS</small></div>
             <button class="aip-x" id="aip-close" type="button" aria-label="Cerrar">×</button>
           </div>
           <div class="aip-log" id="aip-log"></div>
@@ -2533,6 +2533,7 @@
         visitasChat += 1;
         mascota.pausar(true);
         chat.classList.add('on');
+        chat.setAttribute('aria-hidden', 'false');
         mascotEl.style.opacity = '0';
         mascotEl.style.pointerEvents = 'none';
         bubble.classList.remove('on');
@@ -2559,6 +2560,7 @@
       const cerrar = () => {
         abierto = false;
         chat.classList.remove('on');
+        chat.setAttribute('aria-hidden', 'true');
         mascotEl.style.opacity = '1';
         mascotEl.style.pointerEvents = 'auto';
         mascota.pausar(false);

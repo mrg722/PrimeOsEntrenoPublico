@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  const DATA_URL = "data/evidencia-resumenes.json";
+  const DATA_URL = "data/evidencia-resumenes.json?v=34";
 
   const TOPIC_LABELS = {
     marco: "Marco general",
@@ -19,7 +19,8 @@
     cardio: "Cardio",
     seguridad: "Seguridad",
     autorregulacion: "Autorregulación",
-    progresion: "Progresión"
+    progresion: "Progresión",
+    seleccion: "Selección de ejercicios"
   };
 
   const CERTAINTY_META = {
