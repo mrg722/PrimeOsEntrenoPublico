@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  const DATA_URL = "data/evidencia-resumenes.json?v=56";
+  const DATA_URL = "data/evidencia-resumenes.json?v=57";
 
   const TOPIC_LABELS = {
     marco: "Marco general",
