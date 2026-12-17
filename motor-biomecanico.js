@@ -2523,10 +2523,16 @@ function sourceVariantForV2(type, weekIndex = 0, dayIndex = 0) {
 }
 
 /**
- * Rotación segura cada 2 semanas dentro del MISMO pattern y portion
+ * Rotación opcional (desactivada por defecto) dentro del MISMO pattern y portion
  * (solo en objetivos no centrados en fuerza máxima, respetando variation2022).
  */
 function rotateWithinPatternV2(item, weekIndex, goal, profile, usedDayNames, usedWeekNames, usedDayPatternPortions, shouldAvoidPain) {
+  // Los ejercicios se mantienen fijos durante todo el bloque de 6 semanas: así cada carga
+  // registrada sirve para calcular la siguiente (doble progresión). La variedad se logra
+  // entre los días de la misma semana (variation2022: la variación excesiva o aleatoria puede
+  // perjudicar; variedExercises2025: repetir los mismos ejercicios rinde igual).
+  // La rotación por bloques solo se activa si se pide explícitamente (profile.rotateWithinBlock).
+  if (!profile?.rotateWithinBlock) return item;
   const block = Math.floor(Math.max(0, Number(weekIndex) || 0) / 2);
   if (block === 0 || goal === "Ganar fuerza general") return item;
 
@@ -2680,7 +2686,7 @@ function exercisesForV2(type, level, focus, context = {}) {
       }
     }
 
-    // 1. Rotar dentro del mismo pattern cada 2 semanas (si aplica)
+    // 1. Ejercicio fijo en el bloque (rotación solo si se pide explícitamente)
     item = rotateWithinPatternV2(
       item, weekIndex, currentGoal, profile,
       usedDayNames, usedWeekNames, usedDayPatternPortions, shouldSubstitutePain
@@ -2783,7 +2789,7 @@ function exercisesForV2(type, level, focus, context = {}) {
     e.weekIndex = weekIndex;
     e.planGoal = currentGoal;
     e.planLevel = level;
-    e.variantBlock = Math.floor(weekIndex / 2) + 1;
+    e.variantBlock = 1;
     e.sourceVariant = sourceType;
     e.restrictionNote = e.restrictionNote || exerciseRestrictionNoteV2(e, profile);
     if (level === "Principiante") {
@@ -3193,7 +3199,7 @@ function distributeWeeklySetsV2(plan, goal, level = "Intermedio", readinessFacto
     ex.weekIndex = weekIndex;
     ex.planGoal = goal;
     ex.planLevel = level;
-    ex.variantBlock = Math.floor(weekIndex / 2) + 1;
+    ex.variantBlock = 1;
     ex.sourceVariant = day.exercises?.[0]?.sourceVariant || day.title;
     ex.expandedComplementary = true;
     ex.restrictionNote = exerciseRestrictionNoteV2(ex, profile);

@@ -2,7 +2,7 @@
   "_meta": {
     "proposito": "Resúmenes amigables de las 56 fuentes del EVIDENCE_REGISTRY de Prime OS, para que al pulsar una fuente el usuario entienda qué dice, qué NO dice y cómo la usa el motor.",
     "autor": "Prime OS",
-    "version": "2026-12-15e",
+    "version": "2026-12-17a",
     "comoSeUsa": "Cada entrada se une al EVIDENCE_REGISTRY existente por su campo 'key', que coincide con las claves de EVIDENCE_KEYS en app.js. NO se modifica el registro original: se añade este archivo como capa de contenido.",
     "aviso": "Las 56 fuentes han sido contrastadas con sus registros en PubMed/PMC. Los resúmenes tienen carácter divulgativo y no sustituyen el texto original ni el criterio profesional.",
     "licencia": "Texto original redactado para Prime OS. No reproduce los artículos."
@@ -759,7 +759,7 @@
       "icono": "red",
       "queDice": "Revisión sistemática de 8 estudios (241 hombres jóvenes). Cierta variación sistemática de ejercicios mejora la hipertrofia regional y la fuerza dinámica; la variación excesiva o aleatoria puede perjudicar.",
       "queSignifica": "Combinar ejercicios que trabajan el músculo de forma distinta suma. Cambiar de ejercicio cada sesión al azar, o repetir dos casi iguales, no.",
-      "comoLoUsaPrimeOS": "El motor elige ejercicios complementarios (distinto patrón o porción del músculo), evita duplicados dentro del día y mantiene la variante 2 semanas para poder comparar tu rendimiento.",
+      "comoLoUsaPrimeOS": "El motor elige ejercicios complementarios (distinto patrón o porción del músculo) repartidos entre los días de la semana, evita duplicados dentro del día y mantiene los mismos ejercicios las 6 semanas del bloque para poder comparar tu rendimiento y progresar las cargas.",
       "queNoDice": "No dice cuántos ejercicios distintos son óptimos, y los estudios incluyeron solo hombres jóvenes.",
       "certeza": "moderada",
       "verificado": true,

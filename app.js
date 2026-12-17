@@ -860,7 +860,7 @@ function exercisesFor(type,level,focus,context={}){
     e.weekIndex=weekIndex;
     e.planGoal=currentGoal;
     e.planLevel=level;
-    e.variantBlock=Math.floor(weekIndex/2)+1;
+    e.variantBlock=1;
     e.sourceVariant=sourceType;
     e.restrictionNote=e.restrictionNote||exerciseRestrictionNote(e,profile);
     if(level==="Principiante")e.recommendation=(e.recommendation||"")+" Parte con esfuerzo conservador y prioriza técnica.";
@@ -971,7 +971,7 @@ function generateRoutine(days,level,goal,focus,distribution,weekdaySchedule,opts
       directSetFactor:1,indirectSetFactor:INDIRECT_SET_FACTOR,
       autoregulation:"RIR + rendimiento registrado",volumeProgression:"Primero reps y carga (doble progresión). En las semanas 3 y 5 se revisa cada grupo: +1 serie solo si no mejoró en 2 sesiones con el RIR objetivo; si faltan registros queda pendiente.",
       periodization:"6 semanas: Base → Progresión → Progresión de dosis → Intensificación → Consolidación → Reducción de fatiga",
-      structure:"Combinaciones acotadas por días; no se mezclan macroestructuras arbitrariamente.",variantCadence:"La variante de ejercicios se mantiene 2 semanas para permitir comparación de rendimiento; las variables de dosis/esfuerzo cambian cada semana.",
+      structure:"Combinaciones acotadas por días; no se mezclan macroestructuras arbitrariamente.",variantCadence:"Los ejercicios se mantienen las 6 semanas del bloque para poder progresar las cargas; la variedad está entre los días de la semana y la dosis/esfuerzo cambian cada semana.",
       note:"La literatura respalda variables y principios; la secuencia exacta de seis semanas es una implementación transparente y no una prescripción universal de un solo estudio."
     }
   };
@@ -1395,12 +1395,12 @@ function renderSplitPreview(){
    ...preview.flatMap(day=>(day.exercises||[]).flatMap(e=>Array.isArray(e.evidenceRefs)?e.evidenceRefs:[])),
    ...(cardioPlan?.evidenceRefs||[])
  ]));
- const top=`<div class="decision ${complete?"green":"yellow"}"><strong>Propuesta de Semana 1</strong><br><span class="small-muted">${escapeHtml(opt.label)} · ${escapeHtml(opt.basis)}</span><br><span class="small-muted">${complete?"Días elegidos: "+schedule.map(i=>WEEKDAYS_ES[i]).join(" · "):"Selecciona exactamente "+days+" días de entrenamiento."}</span><br><span class="small-muted">La vista previa usa el mismo motor que materializa las 6 semanas y muestra la prescripción de la primera semana.</span></div>`;
+ const top=`<div class="decision ${complete?"green":"yellow"}"><strong>Propuesta de Semana 1</strong><br><span class="small-muted">${escapeHtml(opt.label)} · ${escapeHtml(opt.basis)}</span><br><span class="small-muted">${complete?"Días elegidos: "+schedule.map(i=>WEEKDAYS_ES[i]).join(" · "):"Marca en la lista los días en que vas a entrenar (de 1 a 6)."}</span><br><span class="small-muted">La vista previa usa el mismo motor que materializa las 6 semanas y muestra la prescripción de la primera semana.</span></div>`;
  const body=complete?preview.map((day,i)=>{
    const weekday=WEEKDAYS_ES[schedule[i]]||`Sesión ${i+1}`;
    const exercises=(day.exercises||[]).map(e=>`<div class="preview-exercise"><strong>${escapeHtml(e.name)}</strong><span>${e.sets} series · ${escapeHtml(e.reps)} reps · RIR ${escapeHtml(e.targetRir||"—")} · descanso ${escapeHtml(e.rest)}</span>${e.restrictionNote?`<small class="preview-restriction">${escapeHtml(e.restrictionNote)}</small>`:""}</div>`).join("");
    return `<div class="split-day"><h4>${escapeHtml(weekday)} · ${escapeHtml(day.title||`Sesión ${i+1}`)}</h4><p>${summaryForSplit(day.title||"")}</p>${exercises||`<div class="warning"><strong>Sin ejercicios compatibles en la vista previa.</strong></div>`}</div>`;
- }).join(""):`<div class="decision"><strong>La generación está bloqueada hasta seleccionar exactamente ${days} días.</strong></div>`;
+ }).join(""):`<div class="decision"><strong>Marca al menos un día de entrenamiento para ver tu propuesta.</strong></div>`;
  const cardioBlock=cardioPlan?`<div class="preview-cardio-card"><h4>Cardio concurrente sugerido (${escapeHtml(cardioPlan.goal)})</h4><div class="preview-cardio-grid"><div><strong>Modalidad</strong><span>${escapeHtml(cardioPlan.modality)}</span></div><div><strong>Volumen</strong><span>${cardioPlan.sessionsPerWeek} sesiones/sem · ${escapeHtml(cardioPlan.durationMin)}</span></div><div><strong>Intensidad</strong><span>${escapeHtml(cardioPlan.intensity)}</span></div><div><strong>Días recomendados</strong><span>${cardioPlan.recommendedDays.length?escapeHtml(cardioPlan.recommendedDays.join(" · ")):"Separado ≥6 h de fuerza"}</span></div></div><p class="small-muted">${escapeHtml(cardioPlan.separationRule)}</p><div class="preview-cardio-chips">${window.PrimeEvidenceUI?window.PrimeEvidenceUI.renderChips(cardioPlan.evidenceRefs):escapeHtml(evidenceRefText(cardioPlan.evidenceRefs))}</div></div>`:"";
  const evidenceFooter=(complete&&allUniqueRefs.length)?`<details class="preview-evidence-details"><summary>Evidencia aplicada en esta rutina (${allUniqueRefs.length} fuentes) — pulsar para ver fichas</summary><div class="preview-evidence-body">${window.PrimeEvidenceUI ? window.PrimeEvidenceUI.renderChips(allUniqueRefs) : escapeHtml(allUniqueRefs.map(k=>EVIDENCE_KEYS[k]||k).join(", "))}</div></details>`:"";
  box.innerHTML=top+body+cardioBlock+evidenceFooter+`<div class="decision"><strong>Bloque de 6 semanas:</strong> Semana 1 Base · Semana 2 Progresión · Semana 3 Progresión de dosis · Semana 4 Intensificación · Semana 5 Consolidación · Semana 6 Reducción de fatiga.</div>`;
@@ -2705,15 +2705,24 @@ function bindControls(){
   $("#generatorWeekdayChoices")?.addEventListener("change",e=>{
     const input=e.target.closest("[data-generator-weekday]");
     if(!input)return;
-    const days=Number($("#generatorDays").value||3);
     const selected=$$("#generatorWeekdayChoices [data-generator-weekday]:checked").map(x=>Number(x.dataset.generatorWeekday));
-    if(selected.length>days){
+    const MAX_DAYS=Math.max(...Object.keys(DISTRIBUTION_POLICIES).map(Number));
+    if(selected.length>MAX_DAYS){
       input.checked=false;
       input.closest(".weekday-choice")?.classList.toggle("selected",false);
+      alert(`Prime OS planifica hasta ${MAX_DAYS} días por semana: deja al menos un día de descanso para recuperar.`);
       return;
     }
     state.ui=state.ui||{};state.ui.generator=state.ui.generator||{};
     state.ui.generator.weekdaySchedule=selected;
+    // Los días marcados mandan: el número de días y la distribución se ajustan solos.
+    const daysSel=$("#generatorDays");
+    if(selected.length>=1&&daysSel&&Number(daysSel.value)!==selected.length){
+      daysSel.value=String(selected.length);
+      renderDistributionOptions();
+      const value=$("#generatorDistribution")?.value;
+      if(value){state.planMeta=state.planMeta||{};state.planMeta.distribution=value;state.planMeta.distributionLabel=distributionLabel(selected.length,value);state.profile=state.profile||{};state.profile.distribution=value;}
+    }
     saveState();
     renderGeneratorWeekdayOptions();
     renderSplitPreview();
@@ -2732,7 +2741,7 @@ function bindControls(){
       const distribution=$("#generatorDistribution")?.value;
       const rawSchedule=Array.isArray(state.ui?.generator?.weekdaySchedule)?state.ui.generator.weekdaySchedule:[];
       if(rawSchedule.length!==days){
-        alert(`Selecciona exactamente ${days} días de entrenamiento antes de generar la rutina.`);
+        alert("Marca los días en que vas a entrenar (de 1 a 6) antes de generar la rutina.");
         return;
       }
       const ok=generateRoutine(days,level,goal,focus,distribution,rawSchedule);
